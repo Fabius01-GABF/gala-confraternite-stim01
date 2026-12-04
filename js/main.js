@@ -69,11 +69,7 @@ function headerHTML(content, currentPath) {
   <header class="site-header" data-header>
     <div class="container">
       <a class="brand" href="/index.html" aria-label="Accueil Gala de Confraternité des STIM">
-        <span class="brand__mark">STIM</span>
-        <span class="brand__text">
-          <span class="brand__name">Gala des STIM</span>
-          <span class="brand__sub">Édition 1.0</span>
-        </span>
+        <img class="brand__logo" src="/assets/images/header-logo.png" alt="Gala de Confraternité des STIM" width="96" height="56" style="height:54px;width:auto;max-width:150px;display:block;object-fit:contain;border-radius:8px">
       </a>
       <nav class="nav" aria-label="Navigation principale">${navLinks}</nav>
       <div class="header-actions">
