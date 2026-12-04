@@ -221,6 +221,99 @@ function initCardSpotlight() {
   }, { passive: true });
 }
 
+function initMusicPlayer() {
+  if (document.querySelector("[data-music-player]")) return;
+  const playSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,5 19,12 7,19"/></svg>`;
+  const pauseSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
+
+  const audio = document.createElement("audio");
+  audio.loop = true;
+  audio.preload = "metadata";
+  audio.volume = 0.4;
+  audio.innerHTML = `<source src="/musique/sowa.mp3" type="audio/mpeg"><source src="/musique/sowa.mpeg" type="audio/mpeg">`;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "music-player";
+  btn.setAttribute("data-music-player", "");
+  btn.setAttribute("aria-pressed", "false");
+  btn.setAttribute("aria-label", "Lire la musique d’ambiance Sowa");
+  btn.innerHTML = `
+    <span class="music-player__btn" aria-hidden="true">${playSvg}</span>
+    <span class="music-player__meta">
+      <span class="music-player__title">Ambiance · Sowa</span>
+      <span class="music-player__sub" data-music-state>Écouter</span>
+    </span>
+    <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span></span>`;
+
+  const actions = document.querySelector(".header-actions");
+  document.body.appendChild(audio);
+  if (actions) actions.prepend(btn);
+  else document.body.appendChild(btn);
+
+  const iconWrap = btn.querySelector(".music-player__btn");
+  const stateEl = btn.querySelector("[data-music-state]");
+  const KEY_STATE = "gala-stim-music-playing";
+  const KEY_TIME = "gala-stim-music-time";
+
+  const syncUI = (playing) => {
+    btn.classList.toggle("is-playing", playing);
+    btn.setAttribute("aria-pressed", playing ? "true" : "false");
+    btn.setAttribute("aria-label", playing ? "Mettre en pause la musique d’ambiance Sowa" : "Lire la musique d’ambiance Sowa");
+    iconWrap.innerHTML = playing ? pauseSvg : playSvg;
+    stateEl.textContent = playing ? "En lecture" : "Écouter";
+  };
+
+  const savedTime = parseFloat(sessionStorage.getItem(KEY_TIME) || "0");
+  if (Number.isFinite(savedTime) && savedTime > 0) {
+    audio.addEventListener("loadedmetadata", () => {
+      if (savedTime < (audio.duration || Infinity)) audio.currentTime = savedTime;
+    }, { once: true });
+  }
+  window.addEventListener("pagehide", () => {
+    if (!audio.paused) sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0));
+  });
+
+  const startPlayback = async () => {
+    try {
+      await audio.play();
+      sessionStorage.setItem(KEY_STATE, "1");
+      syncUI(true);
+      return true;
+    } catch {
+      syncUI(false);
+      return false;
+    }
+  };
+
+  const pausePlayback = () => {
+    audio.pause();
+    sessionStorage.setItem(KEY_STATE, "0");
+    sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0));
+    syncUI(false);
+  };
+
+  btn.addEventListener("click", () => {
+    if (audio.paused) startPlayback();
+    else pausePlayback();
+  });
+
+  const pref = sessionStorage.getItem(KEY_STATE);
+  if (pref !== "0") {
+    startPlayback().then((ok) => {
+      if (ok) return;
+      const unlock = (e) => {
+        if (btn.contains(e.target)) return;
+        document.removeEventListener("pointerdown", unlock);
+        document.removeEventListener("keydown", unlock);
+        if (sessionStorage.getItem(KEY_STATE) !== "0" && audio.paused) startPlayback();
+      };
+      document.addEventListener("pointerdown", unlock, { passive: true });
+      document.addEventListener("keydown", unlock, { passive: true });
+    });
+  }
+}
+
 export function mountShell(content) {
   const mountHeader = document.querySelector("[data-mount-header]");
   const mountFooter = document.querySelector("[data-mount-footer]");
@@ -230,6 +323,7 @@ export function mountShell(content) {
   setupMenu();
   mountAmbientMotes();
   initCardSpotlight();
+  initMusicPlayer();
 
   let progress = document.querySelector(".scroll-progress");
   if (!progress) {

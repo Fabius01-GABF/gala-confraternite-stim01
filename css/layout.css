@@ -142,3 +142,47 @@
 }
 
 .site-header.scrolled{background:rgba(30,8,4,.97);box-shadow:0 8px 24px rgba(0,0,0,.18);}
+
+.music-player {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  height: 40px; padding: 0.25rem 0.7rem 0.25rem 0.28rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 166, 35, 0.38);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--blanc);
+  cursor: pointer; flex-shrink: 0;
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.music-player:hover {
+  transform: translateY(-1px);
+  border-color: var(--or);
+  background: rgba(245, 166, 35, 0.08);
+  box-shadow: 0 6px 18px rgba(245, 166, 35, 0.16);
+}
+.music-player__btn {
+  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--or-clair), var(--or));
+  color: var(--bordeaux);
+  box-shadow: 0 3px 10px rgba(245, 166, 35, 0.28);
+}
+.music-player__btn svg { width: 13px; height: 13px; fill: currentColor; stroke: none; }
+.music-player__meta { display: flex; flex-direction: column; text-align: left; line-height: 1.1; }
+.music-player__title { font-size: 0.74rem; font-weight: 700; color: var(--blanc); white-space: nowrap; }
+.music-player__sub { font-size: 0.62rem; font-weight: 600; color: var(--or-clair); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.music-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.music-eq span {
+  width: 2.5px; height: 4px; border-radius: 2px; background: var(--or);
+  transition: height 0.2s ease;
+}
+.music-player.is-playing .music-eq span:nth-child(1) { animation: eqBar 0.75s ease-in-out infinite alternate; }
+.music-player.is-playing .music-eq span:nth-child(2) { animation: eqBar 0.55s ease-in-out 0.18s infinite alternate; }
+.music-player.is-playing .music-eq span:nth-child(3) { animation: eqBar 0.68s ease-in-out 0.34s infinite alternate; }
+@keyframes eqBar { from { height: 4px; } to { height: 12px; } }
+@media (max-width: 1240px) {
+  .music-player { padding-right: 0.55rem; }
+  .music-player__meta { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-player.is-playing .music-eq span { animation: none !important; height: 10px; }
+}
