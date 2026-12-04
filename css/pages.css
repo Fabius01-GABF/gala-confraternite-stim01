@@ -7,13 +7,11 @@
 }
 .loader.is-done { opacity: 0; transform: scale(1.03); visibility: hidden; pointer-events: none; }
 .loader__inner { text-align: center; width: min(100%, 460px); }
-.loader__mark { font-weight: 800; font-size: 1.5rem; letter-spacing: 0.1em; color: var(--blanc); margin-bottom: 0.25rem; }
-.loader__mark span { color: var(--or-clair); }
 .loader__schools {
   position: relative;
   display: grid; grid-template-columns: repeat(4, minmax(64px, 88px)); justify-content: center;
   gap: clamp(0.65rem, 2.5vw, 1.15rem);
-  margin: 1.5rem auto 1.25rem;
+  margin: 0 auto 1.25rem;
 }
 @media (max-width: 420px) { .loader__schools { grid-template-columns: repeat(2, 84px); gap: 0.9rem; } }
 .loader__schools::before {

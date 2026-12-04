@@ -1,5 +1,4 @@
 import { CONFIG, whatsappLink } from "../config.js";
-import { validateEmail, validatePhone } from "./forms.js";
 import { buildTicketCardHtml } from "./main.js";
 
 const fmt = (n) => new Intl.NumberFormat("fr-FR").format(n) + " F CFA";
@@ -87,14 +86,10 @@ function validateStep2(content) {
   clearErrs();
   const form = $("#buyer-form");
   let bad = false;
-  const req = ["fullname","phone","email","status"];
+  const req = ["fullname","status"];
   const qty = selectedQty();
   if ((qty.groupe||0)>0) req.push("groupe_lead","groupe_members");
   for (const n of req) { const v = (form.elements[n]?.value||"").trim(); if(!v){ fieldErr(n,"Ce champ est obligatoire."); bad=true; } }
-  const email = (form.elements.email.value||"").trim();
-  const phone = (form.elements.phone.value||"").trim();
-  if (email && !validateEmail(email)) { fieldErr("email","Adresse e-mail invalide."); bad=true; }
-  if (phone && !validatePhone(phone)) { fieldErr("phone","Numéro de téléphone invalide."); bad=true; }
   const hp = (form.elements.company?.value||"").trim();
   if (hp) bad = true;
   if (bad) { form.querySelector('[aria-invalid="true"]')?.focus(); setFlowStatus("Vérifie les champs indiqués.", "error"); return false; }
@@ -112,8 +107,6 @@ function orderPayload(content) {
     deliveryAddress: delivery === "Livraison" ? (form.elements.delivery_address?.value || "").trim() : "",
     buyer: {
       fullname: form.elements.fullname.value.trim(),
-      phone: form.elements.phone.value.trim(),
-      email: form.elements.email.value.trim(),
       status: form.elements.status.value,
       establishment: form.elements.establishment.value.trim(),
       groupeLead: form.elements.groupe_lead.value.trim(),
@@ -137,8 +130,6 @@ function buildWhatsappTicketMessage(order) {
     "",
     "Mes informations :",
     `- Nom complet : ${order.buyer.fullname}`,
-    `- Téléphone : ${order.buyer.phone}`,
-    `- E-mail : ${order.buyer.email}`,
     `- Statut : ${order.buyer.status}`,
   ];
   if (order.buyer.establishment) {
