@@ -162,12 +162,7 @@
     radial-gradient(ellipse 50% 50% at 50% 100%, rgba(245,166,35,0.05), transparent 60%),
     var(--bg);
 }
-.site-bg::before {
-  content: ""; position: absolute; inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23F5A623' stroke-width='1.5'%3E%3Cpolygon points='48,6 90,48 48,90 6,48'/%3E%3Cpolygon points='48,22 74,48 48,74 22,48'/%3E%3Cpath d='M0 24 L24 0 M72 0 L96 24 M0 72 L24 96 M72 96 L96 72'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 96px 96px;
-  opacity: 0.055;
-}
+.site-bg::before { content: none; }
  .site-bg::after {
   content: ""; position: absolute; top: -20vh; right: -10vw; width: 60vw; height: 60vw; max-width: 700px; max-height: 700px;
   background: radial-gradient(circle, rgba(245,166,35,0.07), transparent 70%);
