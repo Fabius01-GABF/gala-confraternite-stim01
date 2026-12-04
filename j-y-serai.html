@@ -1,23 +1,121 @@
 <!doctype html>
 <html lang="fr-BJ">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>J’y serai — Gala des STIM</title>
-  <meta name="description" content="Crée ton affiche personnalisée pour le Gala de Confraternité des STIM.">
+  <meta name="description" content="Crée ton affiche personnalisée pour le Gala de Confraternité des STIM. Ajoute ta photo, écris ton nom et télécharge ton affiche.">
   <meta name="theme-color" content="#1E0804">
-  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/floating-tickets.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_BJ">
+  <meta property="og:title" content="J’y serai — Gala des STIM">
+  <meta property="og:description" content="Crée ton affiche personnalisée et montre que tu seras au Gala de Confraternité des STIM.">
+  <meta property="og:image" content="/assets/affiches/J_Y_SERAI.jpg">
+  <link rel="preload" href="/assets/fonts/Autography.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/floating-tickets.css">
+  <link rel="stylesheet" href="/css/generator.css">
 </head>
 <body>
   <div data-mount-header></div>
+
   <main id="main">
-    <section class="page-hero"><div class="container"><p class="eyebrow">Générateur d’affiche</p><h1>J’y <span class="gold-text">serai</span></h1><p class="lead">Le générateur d’affiche canvas (chroma-key, export PNG 1080×1080) sera livré en Phase 3.</p></div></section>
-    <section class="section"><div class="container"><div class="card" style="max-width:760px"><span class="badge-status badge-status--soon" style="margin-bottom:.75rem;width:fit-content">À venir / en construction</span><p class="card__text">Cette section sera complétée lors des phases suivantes, conformément au document de référence. Aucune donnée factice ne sera ajoutée.</p><div style="margin-top:1.25rem"><a class="btn btn--ghost" href="/index.html">Retour à l’accueil</a></div></div></div></section>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Générateur d’affiche</p>
+        <h1>J’y <span class="gold-text">serai</span></h1>
+        <p class="lead">Ajoute ta photo, écris ton nom, télécharge ton affiche et partage-la : montre à tous que tu y seras.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container gen-layout">
+        <div class="gen-preview" data-reveal>
+          <div class="gen-canvas-wrap" id="gen-canvas-wrap" aria-label="Aperçu de l’affiche personnalisée">
+            <canvas id="gen-canvas" width="1080" height="1080"></canvas>
+          </div>
+          <p class="gen-hint">Glisse la photo pour la repositionner. Utilise la molette ou le curseur pour zoomer.</p>
+        </div>
+
+        <div class="gen-panel" data-reveal>
+          <div class="gen-step">
+            <div class="gen-step__head"><span class="gen-step__num">1</span><h2 class="gen-step__title">Importe ta photo</h2></div>
+            <div class="gen-controls">
+              <div class="gen-file">
+                <input type="file" id="gen-file" accept="image/jpeg,image/png,image/webp">
+                <label class="gen-file__label" for="gen-file">Choisir une photo</label>
+              </div>
+              <p class="gen-note">JPG, PNG ou WebP. La photo reste sur ton appareil : aucun envoi à un serveur.</p>
+            </div>
+          </div>
+
+          <div class="gen-step">
+            <div class="gen-step__head"><span class="gen-step__num">2</span><h2 class="gen-step__title">Ajuste et personnalise</h2></div>
+            <div class="gen-controls">
+              <div class="field">
+                <label for="gen-name">Ton nom</label>
+                <input class="input" id="gen-name" type="text" maxlength="40" autocomplete="name" placeholder="Écris ton nom">
+              </div>
+              <div class="gen-control">
+                <label for="gen-zoom">Zoom <output id="gen-zoom-val">100 %</output></label>
+                <input class="gen-range" id="gen-zoom" type="range" min="1" max="4" step="0.01" value="1">
+              </div>
+              <div class="gen-control">
+                <label for="gen-x">Position horizontale <output id="gen-x-val">0</output></label>
+                <input class="gen-range" id="gen-x" type="range" min="-400" max="400" step="1" value="0">
+              </div>
+              <div class="gen-control">
+                <label for="gen-y">Position verticale <output id="gen-y-val">0</output></label>
+                <input class="gen-range" id="gen-y" type="range" min="-400" max="400" step="1" value="0">
+              </div>
+              <div class="field">
+                <span class="field__label">Couleur du nom</span>
+                <div class="gen-color-row" role="radiogroup" aria-label="Couleur du nom">
+                  <label class="gen-color"><input type="radio" name="nameColor" value="#2C120B" checked> Brun foncé</label>
+                  <label class="gen-color"><input type="radio" name="nameColor" value="#FFFFFF"> Blanc</label>
+                </div>
+              </div>
+              <button class="btn btn--ghost btn--sm" type="button" id="gen-reset">Réinitialiser le cadrage</button>
+            </div>
+          </div>
+
+          <div class="gen-step">
+            <div class="gen-step__head"><span class="gen-step__num">3</span><h2 class="gen-step__title">Télécharge et partage</h2></div>
+            <div class="gen-actions">
+              <button class="btn btn--primary" type="button" id="gen-download">Télécharger PNG 1080×1080</button>
+              <button class="btn btn--ghost" type="button" id="gen-share">Partager</button>
+            </div>
+            <p class="gen-status" id="gen-status" aria-live="polite" style="margin-top:.85rem"></p>
+          </div>
+
+          <div class="card card--soft">
+            <h3 class="card__title">Conseils pour une belle affiche</h3>
+            <ul class="gen-tips">
+              <li>Utilise une photo nette, visage centré, avec une lumière de face.</li>
+              <li>Évite les arrière-plans trop chargés pour un rendu plus propre.</li>
+              <li>Si ton nom est long, la taille s’ajuste automatiquement.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
   <div data-mount-footer></div>
+
   <script type="module">
-    import { loadContent, mountShell } from "/js/main.js";
+    import { loadContent, mountShell, initReveal } from "/js/main.js";
     import { mountFloatingTickets } from "/js/floating-tickets.js";
-    const content = await loadContent(); mountShell(content); mountFloatingTickets(content);
+    import { initGenerator } from "/js/generator.js";
+    const content = await loadContent();
+    mountShell(content);
+    mountFloatingTickets(content);
+    initReveal();
+    initGenerator();
   </script>
 </body>
 </html>

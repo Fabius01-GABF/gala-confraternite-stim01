@@ -141,8 +141,8 @@
       "currency": "XOF",
       "priceLabel": "55 000 F CFA",
       "color": "green",
-      "people": "Nombre de personnes à confirmer",
-      "includes": ["Accès groupe", "Composition à confirmer"],
+      "people": "10 personnes",
+      "includes": ["Accès pour 10 personnes", "Détails complémentaires à confirmer"],
       "status": "available",
       "ticketImage": "/assets/tickets/pass_groupe.jpg"
     }
@@ -255,7 +255,7 @@
   "faq": [
     { "q": "Comment acheter un pass ?", "a": "Rends-toi sur la page Billetterie, choisis ta formule, renseigne tes informations puis suis la procédure de paiement indiquée. Si le paiement en ligne n’est pas encore actif, un mode de paiement manuel sera proposé." },
     { "q": "Puis-je payer par Mobile Money ?", "a": "Le paiement Mobile Money est prévu. Les moyens de paiement exacts seront confirmés par le comité avant l’ouverture définitive des ventes." },
-    { "q": "Que couvre le pass groupe ?", "a": "Le pass groupe couvre un accès groupe à 55 000 F CFA. Le nombre exact de personnes incluses et les avantages détaillés seront confirmés par le comité." },
+    { "q": "Que couvre le pass groupe ?", "a": "Le pass groupe couvre un accès pour 10 personnes à 55 000 F CFA. Les avantages détaillés seront confirmés par le comité." },
     { "q": "Puis-je offrir ou transférer mon ticket ?", "a": "La politique de transfert sera précisée dans les conditions de vente. Avant confirmation, contacte le comité via WhatsApp ou le formulaire de contact." },
     { "q": "Quelle tenue porter ?", "a": "Le dress code est traditionnel. Les tenues de cérémonie, pagne, wax, bazin et accessoires soignés sont encouragés." },
     { "q": "Où se déroule le gala ?", "a": "Le lieu sera annoncé prochainement. Inscris-toi aux alertes pour être informé dès la confirmation." },
