@@ -1,6 +1,6 @@
 import { CONFIG, whatsappLink } from "../config.js";
 import { validateEmail, validatePhone } from "./forms.js";
-import { icon } from "./main.js";
+import { buildTicketCardHtml } from "./main.js";
 
 const fmt = (n) => new Intl.NumberFormat("fr-FR").format(n) + " F CFA";
 const $ = (s, r=document) => r.querySelector(s);
@@ -21,16 +21,9 @@ function total(content) {
 
 function renderCards(content) {
   const root = $("#ticket-cards");
-  root.innerHTML = getPasses(content).map(p => `
-    <article class="tcard tcard--${p.id}">
-      <div>
-        <h3 class="tcard__name">${p.name}</h3>
-        <p class="tcard__people">${p.people}</p>
-      </div>
-      <div class="tcard__price">${p.price.toLocaleString("fr-FR")} <small>F CFA</small></div>
-      <ul class="tcard__list">${(p.includes||[]).map(i=>`<li>${i}</li>`).join("")}</ul>
-      <button class="btn btn--primary" type="button" data-choose="${p.id}">Choisir ce pass</button>
-    </article>`).join("");
+  root.innerHTML = getPasses(content)
+    .map((p) => buildTicketCardHtml(p, `<button class="btn btn--primary" type="button" data-choose="${p.id}">Prendre ${p.name}</button>`))
+    .join("");
   root.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-choose]");
     if (!btn) return;

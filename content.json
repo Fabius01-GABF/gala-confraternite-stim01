@@ -258,6 +258,7 @@
   "passes": [
     {
       "id": "simple",
+      "codeAffiche": "PASS SOLO",
       "name": "Pass simple",
       "price": 6000,
       "currency": "XOF",
@@ -269,11 +270,12 @@
         "Détails à confirmer"
       ],
       "status": "available",
-      "ticketImage": "/assets/tickets/pass_solo.png",
-      "image": "/assets/tickets/pass_solo.png"
+      "ticketImage": "/assets/webp/ticket-solo.webp",
+      "image": "/assets/webp/ticket-solo.webp"
     },
     {
       "id": "binome",
+      "codeAffiche": "PASS BINÔME",
       "name": "Pass binôme",
       "price": 10000,
       "currency": "XOF",
@@ -285,11 +287,12 @@
         "Détails à confirmer"
       ],
       "status": "available",
-      "ticketImage": "/assets/tickets/pass_binome.jpg",
-      "image": "/assets/tickets/pass_binome.jpg"
+      "ticketImage": "/assets/webp/ticket-binome.webp",
+      "image": "/assets/webp/ticket-binome.webp"
     },
     {
       "id": "groupe",
+      "codeAffiche": "PASS GROUPE",
       "name": "Pass groupe",
       "price": 55000,
       "currency": "XOF",
@@ -301,8 +304,8 @@
         "Détails complémentaires à confirmer"
       ],
       "status": "available",
-      "ticketImage": "/assets/tickets/pass_groupe.jpg",
-      "image": "/assets/tickets/pass_groupe.jpg"
+      "ticketImage": "/assets/webp/ticket-groupe.webp",
+      "image": "/assets/webp/ticket-groupe.webp"
     }
   ],
   "ticketFlow": {

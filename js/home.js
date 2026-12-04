@@ -1,4 +1,4 @@
-import { icon } from "./main.js";
+import { icon, buildTicketCardHtml } from "./main.js";
 
 function fmt(n) { return String(n).padStart(2, "0"); }
 
@@ -118,22 +118,9 @@ function renderProgram(content) {
 function renderPasses(content) {
   const grid = document.getElementById("pass-grid");
   if (!grid) return;
-  grid.innerHTML = (content.passes || []).map((p) => `
-    <article class="pass-card pass-card--${p.id}">
-      <div class="pass-card__head">
-        <div>
-          <h3 class="pass-card__name">${p.name}</h3>
-          <p class="pass-card__people">${p.people}</p>
-        </div>
-        <span class="badge-status badge-status--ok">Disponible</span>
-      </div>
-      <div class="pass-card__price">${p.price.toLocaleString("fr-FR")} <small>F CFA</small></div>
-      <ul class="pass-card__includes">
-        ${(p.includes || []).map((i) => `<li>${i}</li>`).join("")}
-      </ul>
-      <a class="btn btn--primary" href="/billetterie.html?pass=${p.id}">Choisir ce pass</a>
-    </article>
-  `).join("");
+  grid.innerHTML = (content.passes || [])
+    .map((p) => buildTicketCardHtml(p, `<a class="btn btn--primary" href="/billetterie.html?pass=${encodeURIComponent(p.id)}">Choisir ${p.name}</a>`))
+    .join("");
 }
 
 function renderTicketInfo(content) {

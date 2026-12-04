@@ -28,6 +28,36 @@ const ICONS = {
 };
 export function icon(name) { return ICONS[name] || ""; }
 
+/** Construit la carte ticket perforee avec visuel flottant (utilisee sur #pass et billetterie). */
+export function buildTicketCardHtml(pass, actionHtml) {
+  const code = pass.codeAffiche || pass.name;
+  const art = pass.image || pass.ticketImage || "/assets/webp/ticket-solo.webp";
+  const price = pass.priceLabel || `${pass.price.toLocaleString("fr-FR")} F CFA`;
+  const list = (pass.includes || [])
+    .map((item) => `<li>${icon("check")}<span>${item}</span></li>`)
+    .join("");
+  return `
+    <article class="tcard tcard--${pass.id}" data-pass-id="${pass.id}">
+      <header class="tcard__band">
+        <span class="tcard__code">${code}</span>
+        <span class="tcard__status">Disponible</span>
+      </header>
+      <div class="tcard__stage">
+        <img class="tcard__artwork" src="${art}" alt="Visuel ${pass.name}" loading="lazy" width="220" height="280">
+      </div>
+      <div class="tcard__top">
+        <h3 class="tcard__name">${pass.name}</h3>
+        <div class="tcard__price">${price}</div>
+        <div class="tcard__people">${pass.people || ""}</div>
+      </div>
+      <div class="tcard__perforation" aria-hidden="true"><div class="tcard__perforation-line"></div></div>
+      <div class="tcard__bottom">
+        <ul class="tcard__list">${list}</ul>
+        <div class="tcard__action">${actionHtml}</div>
+      </div>
+    </article>`;
+}
+
 function headerHTML(content, currentPath) {
   const nav = content.navigation.slice(0, 7);
   const navLinks = nav.map((item) => {
