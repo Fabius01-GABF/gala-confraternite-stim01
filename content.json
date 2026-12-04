@@ -313,19 +313,19 @@
     "steps": [
       {
         "title": "Choisis ton pass",
-        "text": "Simple, binôme ou groupe, selon ta formule."
+        "text": "Sélectionne le pass simple, binôme ou groupe et ajuste tes quantités."
       },
       {
         "title": "Renseigne tes informations",
-        "text": "Nom, contact et informations nécessaires à ta commande."
+        "text": "Indique ton nom, ton contact, ton statut et, pour un groupe, les participants."
       },
       {
-        "title": "Effectue le paiement",
-        "text": "Mobile Money, carte ou paiement manuel selon la configuration active."
+        "title": "Valide sur WhatsApp",
+        "text": "Choisis ton moyen de règlement souhaité et envoie ta demande pré-remplie au comité sur WhatsApp (aucun débit sur le site)."
       },
       {
-        "title": "Reçois ton ticket",
-        "text": "Un ticket avec numéro et QR code te sera envoyé après confirmation."
+        "title": "Finalise et reçois ton ticket",
+        "text": "Règle selon les instructions du comité sur WhatsApp puis reçois la confirmation définitive de ton pass."
       }
     ]
   },
@@ -334,15 +334,15 @@
     "items": [
       {
         "title": "Identifier",
-        "text": "Chaque ticket porte un numéro unique et le nom de l’acheteur."
+        "text": "Chaque ticket validé porte une référence unique et les informations du participant."
       },
       {
         "title": "Entrer",
-        "text": "Le QR code sera présenté à l’accueil le jour de l’événement."
+        "text": "Présente ton ticket et son QR code à l’accueil le jour du gala pour accéder à la soirée."
       },
       {
         "title": "Vérifier",
-        "text": "Le ticket est contrôlé à l’entrée et ne peut pas être réutilisé après validation."
+        "text": "Le ticket est contrôlé à l’entrée et ne peut pas être réutilisé après validation ; tu peux aussi vérifier ta référence localement."
       }
     ]
   },
@@ -557,11 +557,11 @@
   "faq": [
     {
       "q": "Comment acheter un pass ?",
-      "a": "Rends-toi sur la page Billetterie, choisis ta formule, renseigne tes informations puis suis la procédure de paiement indiquée. Si le paiement en ligne n’est pas encore actif, un mode de paiement manuel sera proposé."
+      "a": "Rends-toi sur la page Billetterie, choisis ta formule, renseigne tes informations et ton moyen de règlement souhaité, puis clique sur « Valider et payer via WhatsApp » pour envoyer ta demande de paiement directement au comité."
     },
     {
       "q": "Puis-je payer par Mobile Money ?",
-      "a": "Le paiement Mobile Money est prévu. Les moyens de paiement exacts seront confirmés par le comité avant l’ouverture définitive des ventes."
+      "a": "Oui. Aucun paiement ne s’effectue directement sur le site : sélectionne MTN MoMo, Moov Money, Celtiis Cash ou un autre mode souhaité, puis finalise le règlement directement avec le comité sur WhatsApp."
     },
     {
       "q": "Que couvre le pass groupe ?",

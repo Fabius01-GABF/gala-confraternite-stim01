@@ -412,8 +412,11 @@ export function mountShell(content) {
 }
 
 export function initAccordions(root = document) {
-  root.querySelectorAll("[data-accordion]").forEach((acc) => {
+  const targets = root.matches?.("[data-accordion]") ? [root] : [...root.querySelectorAll("[data-accordion]")];
+  targets.forEach((acc) => {
     acc.querySelectorAll(".accordion__trigger").forEach((btn) => {
+      if (btn.dataset.accBound) return;
+      btn.dataset.accBound = "1";
       btn.addEventListener("click", () => {
         const expanded = btn.getAttribute("aria-expanded") === "true";
         const panel = document.getElementById(btn.getAttribute("aria-controls"));
