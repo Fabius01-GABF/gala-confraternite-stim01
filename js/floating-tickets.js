@@ -10,6 +10,14 @@ export function mountFloatingTickets(content) {
   root.className = "floating-tickets";
   root.setAttribute("data-floating-tickets", "");
   root.innerHTML = `
+    <div class="floating-tickets__visuals" aria-hidden="true">
+      ${passes.map((p, i) => `
+        <span class="ft-ticket ft-ticket--${p.id}" style="--i:${i}">
+          <img src="${p.image || p.ticketImage || ''}" alt="" loading="lazy" width="220" height="140">
+          <span class="ft-ticket__shine"></span>
+        </span>
+      `).join("")}
+    </div>
     <button class="floating-tickets__toggle" type="button" aria-expanded="false" aria-controls="floating-tickets-panel">
       ${icon("ticket")}<span>Pass dès 6 000 F</span>
     </button>
