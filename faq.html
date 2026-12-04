@@ -3,11 +3,26 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FAQ — Gala des STIM</title>
-  <meta name="description" content="Questions fréquentes sur le Gala de Confraternité des STIM : billets, paiement, dress code, lieu, affiche J’y serai.">
+  <meta name="description" content="Questions fr?quentes sur le Gala de Confraternit? des STIM.">
+  
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://gala-stim.example/faq.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_BJ">
+  <meta property="og:site_name" content="Gala de Confraternit? des STIM">
+  <meta property="og:title" content="FAQ ? Gala des STIM">
+  <meta property="og:description" content="Questions fr?quentes sur le Gala de Confraternit? des STIM.">
+  <meta property="og:url" content="https://gala-stim.example/faq.html">
+  <meta property="og:image" content="https://gala-stim.example/assets/affiches/FULL.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FAQ ? Gala des STIM">
+  <meta name="twitter:description" content="Questions fr?quentes sur le Gala de Confraternit? des STIM.">
+  <meta name="twitter:image" content="https://gala-stim.example/assets/affiches/FULL.jpg">
   <meta name="theme-color" content="#1E0804">
-  <meta property="og:title" content="FAQ — Gala des STIM">
-  <meta property="og:image" content="/assets/affiches/FULL.jpg">
   <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css"><link rel="stylesheet" href="/css/floating-tickets.css">
+  <script type="application/ld+json" data-seo>{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Comment acheter un pass ?","acceptedAnswer":{"@type":"Answer","text":"Rends-toi sur la page Billetterie, choisis ta formule, renseigne tes informations puis suis la procédure de paiement indiquée. Si le paiement en ligne n’est pas encore actif, un mode de paiement manuel sera proposé."}},{"@type":"Question","name":"Puis-je payer par Mobile Money ?","acceptedAnswer":{"@type":"Answer","text":"Le paiement Mobile Money est prévu. Les moyens de paiement exacts seront confirmés par le comité avant l’ouverture définitive des ventes."}},{"@type":"Question","name":"Que couvre le pass groupe ?","acceptedAnswer":{"@type":"Answer","text":"Le pass groupe couvre un accès pour 10 personnes à 55 000 F CFA. Les avantages détaillés seront confirmés par le comité."}},{"@type":"Question","name":"Puis-je offrir ou transférer mon ticket ?","acceptedAnswer":{"@type":"Answer","text":"La politique de transfert sera précisée dans les conditions de vente. Avant confirmation, contacte le comité via WhatsApp ou le formulaire de contact."}},{"@type":"Question","name":"Quelle tenue porter ?","acceptedAnswer":{"@type":"Answer","text":"Le dress code est traditionnel. Les tenues de cérémonie, pagne, wax, bazin et accessoires soignés sont encouragés."}},{"@type":"Question","name":"Où se déroule le gala ?","acceptedAnswer":{"@type":"Answer","text":"Le lieu sera annoncé prochainement. Inscris-toi aux alertes pour être informé dès la confirmation."}},{"@type":"Question","name":"Comment obtenir mon affiche personnalisée ?","acceptedAnswer":{"@type":"Answer","text":"Utilise la page J’y serai : importe ta photo, ajuste le cadrage, écris ton nom puis télécharge ton affiche en PNG."}},{"@type":"Question","name":"Mes photos sont-elles conservées ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le générateur traite ta photo localement dans ton navigateur. Aucune photo n’est envoyée à un serveur par l’outil."}}]}</script>
 </head>
 <body>
   <div data-mount-header></div>
@@ -31,9 +46,7 @@
     const items = content.faq || [];
     root.innerHTML = items.map((item,i)=>`<div class="accordion__item"><button class="accordion__trigger" id="faq-${i}-q" aria-expanded="false" aria-controls="faq-${i}-a"><span>${item.q}</span>${icon('plus')}</button><div class="accordion__panel" id="faq-${i}-a" role="region" aria-labelledby="faq-${i}-q" hidden><p>${item.a}</p></div></div>`).join('');
     initAccordions(root);
-    // FAQPage schema
-    const ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":items.map(i=>({"@type":"Question","name":i.q,"acceptedAnswer":{"@type":"Answer","text":i.a}}))};
-    const s = document.createElement('script'); s.type='application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
+    // FAQPage schema injected in <head> for SEO.
   </script>
 </body>
 </html>

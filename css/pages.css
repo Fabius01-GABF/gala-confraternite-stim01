@@ -32,6 +32,7 @@
 
 /* Hero */
 .hero { padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 5rem); position: relative; overflow: clip; }
+.hero::before{content:"";position:absolute;inset:-10% auto auto -10%;width:40rem;height:40rem;background:radial-gradient(circle,rgba(245,166,35,.12),transparent 65%);pointer-events:none;}
 .hero__grid { display: grid; gap: 2.5rem; align-items: center; }
 @media (min-width: 960px) { .hero__grid { grid-template-columns: 1.05fr 0.95fr; gap: 3rem; } }
 .hero__eyebrow { margin-bottom: 1rem; flex-wrap: wrap; }

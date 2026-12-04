@@ -147,6 +147,12 @@ export function mountShell(content) {
   if (mountHeader) mountHeader.innerHTML = headerHTML(content, path);
   if (mountFooter) mountFooter.innerHTML = footerHTML(content);
   setupMenu();
+  const header = document.querySelector('[data-header]');
+  if (header) {
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
 }
 
 export function initAccordions(root = document) {

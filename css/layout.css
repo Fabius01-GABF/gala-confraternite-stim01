@@ -105,3 +105,5 @@
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
   .grid-4 { grid-template-columns: repeat(4, 1fr); }
 }
+
+.site-header.scrolled{background:rgba(30,8,4,.97);box-shadow:0 8px 24px rgba(0,0,0,.18);}
