@@ -201,7 +201,8 @@
 img { transition: transform .4s var(--ease), filter .4s var(--ease); }
 a:hover img { filter: saturate(1.03); }
 @media (prefers-reduced-motion: reduce) {
-  .hero__badge, .hero__visual { animation: none !important; }
+  .hero__badge, .hero__visual, .site-bg::after { animation: none !important; }
   .card:hover, .tcard:hover, .pass-card:hover, .logo-card:hover, .program-card:hover, .timeline__item:hover, .info-card:hover { transform: none; }
   .btn::after { display: none; }
+  .site-header { transition: none !important; }
 }

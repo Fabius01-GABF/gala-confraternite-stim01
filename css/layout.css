@@ -3,9 +3,12 @@
   position: sticky; top: 0; z-index: 500;
   height: var(--header-h);
   background: rgba(30, 8, 4, 0.88);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(245,166,35,0.1);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-soft);
+  transition: transform .32s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease);
+  will-change: transform;
 }
+.site-header.is-hidden { transform: translateY(calc(-100% - 2px)); }
 .site-header .container {
   height: 100%;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;

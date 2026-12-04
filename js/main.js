@@ -134,8 +134,10 @@ function setupMenu() {
     menu.classList.remove("is-open");
     menu.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    document.querySelector("[data-header]")?.classList.remove("is-hidden");
   };
   const open = () => {
+    document.querySelector("[data-header]")?.classList.remove("is-hidden");
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Fermer le menu");
     menu.classList.add("is-open");
@@ -156,9 +158,23 @@ export function mountShell(content) {
   setupMenu();
   const header = document.querySelector('[data-header]');
   if (header) {
-    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
+    let lastY = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const down = y > lastY;
+      const delta = Math.abs(y - lastY);
+      header.classList.toggle('scrolled', y > 12);
+      if (y <= 12) {
+        header.classList.remove('is-hidden');
+      } else if (delta > 6 && !document.querySelector('[data-mobile-menu].is-open')) {
+        header.classList.toggle('is-hidden', down);
+      }
+      lastY = y;
+      ticking = false;
+    };
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
   }
 }
 

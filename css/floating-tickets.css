@@ -28,7 +28,7 @@
 .floating-tickets__toggle .icon { width: 18px; height: 18px; }
 
 .floating-tickets__panel {
-  width: min(340px, calc(100vw - 2rem));
+  width: min(340px, calc(100% - 2rem));
   background: rgba(44, 18, 11, 0.96);
   backdrop-filter: blur(12px);
   border: 1px solid var(--line);
