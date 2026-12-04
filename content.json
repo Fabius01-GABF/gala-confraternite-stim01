@@ -269,7 +269,8 @@
         "Détails à confirmer"
       ],
       "status": "available",
-      "ticketImage": "/assets/tickets/pass_solo.png"
+      "ticketImage": "/assets/tickets/pass_solo.png",
+      "image": "/assets/tickets/pass_solo.png"
     },
     {
       "id": "binome",
@@ -284,7 +285,8 @@
         "Détails à confirmer"
       ],
       "status": "available",
-      "ticketImage": "/assets/tickets/pass_binome.jpg"
+      "ticketImage": "/assets/tickets/pass_binome.jpg",
+      "image": "/assets/tickets/pass_binome.jpg"
     },
     {
       "id": "groupe",
@@ -299,7 +301,8 @@
         "Détails complémentaires à confirmer"
       ],
       "status": "available",
-      "ticketImage": "/assets/tickets/pass_groupe.jpg"
+      "ticketImage": "/assets/tickets/pass_groupe.jpg",
+      "image": "/assets/tickets/pass_groupe.jpg"
     }
   ],
   "ticketFlow": {

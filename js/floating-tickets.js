@@ -18,10 +18,20 @@ export function mountFloatingTickets(content) {
         <span class="floating-tickets__title">Choisir un pass</span>
         <button class="floating-tickets__close" type="button" data-ft-close aria-label="Fermer">${icon("close")}</button>
       </div>
+      <div class="floating-tickets__visuals" aria-hidden="true">
+        ${passes.map((p, i) => `
+          <span class="ft-ticket ft-ticket--${p.id}" style="--i:${i}">
+            <img src="${p.image || ''}" alt="" loading="lazy" width="220" height="140">
+          </span>
+        `).join("")}
+      </div>
       <div class="floating-tickets__list">
         ${passes.map((p) => `
           <a class="floating-tickets__item floating-tickets__item--${p.id}" href="/billetterie.html?pass=${p.id}">
-            <span>
+            <span class="floating-tickets__item-media">
+              <img src="${p.image || ''}" alt="" loading="lazy" width="72" height="46">
+            </span>
+            <span class="floating-tickets__item-body">
               <span class="floating-tickets__item-name">${p.name}</span>
               <span class="floating-tickets__item-meta">${p.people}</span>
             </span>
@@ -37,7 +47,6 @@ export function mountFloatingTickets(content) {
 
   const toggle = root.querySelector(".floating-tickets__toggle");
   const closeBtn = root.querySelector("[data-ft-close]");
-  const panel = root.querySelector(".floating-tickets__panel");
 
   const close = () => {
     root.classList.remove("is-open");
@@ -55,10 +64,32 @@ export function mountFloatingTickets(content) {
     if (root.classList.contains("is-open") && !root.contains(e.target)) close();
   });
 
+  let lastY = window.scrollY;
+  let ticking = false;
+  const onScroll = () => {
+    const y = window.scrollY;
+    const down = y > lastY;
+    const delta = Math.abs(y - lastY);
+    const menuOpen = document.querySelector("[data-mobile-menu]")?.classList.contains("is-open");
+    if (!menuOpen) {
+      if (y < 80) {
+        root.classList.remove("is-scroll-hidden");
+      } else if (delta > 8) {
+        if (down) { close(); root.classList.add("is-scroll-hidden"); }
+        else root.classList.remove("is-scroll-hidden");
+      }
+    }
+    lastY = y;
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+
   const mobileMenu = document.querySelector("[data-mobile-menu]");
   if (mobileMenu) {
     const obs = new MutationObserver(() => {
-      root.hidden = mobileMenu.classList.contains("is-open");
+      const open = mobileMenu.classList.contains("is-open");
+      root.hidden = open;
+      if (open) close();
     });
     obs.observe(mobileMenu, { attributes: true, attributeFilter: ["class"] });
   }
