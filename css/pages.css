@@ -101,11 +101,11 @@
   .hero::before {
     inset: 0; width: auto; height: auto; z-index: 0;
     background: url("/assets/images/hero-mobile-bg.jpg") center 20% / cover no-repeat;
-    opacity: 0.18;
+    opacity: 0.38;
   }
   .hero::after {
     content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    background: linear-gradient(to top, var(--bordeaux) 0%, rgba(30, 8, 4, 0.72) 48%, rgba(30, 8, 4, 0.2) 100%);
+    background: linear-gradient(to top, var(--bordeaux) 0%, rgba(30, 8, 4, 0.56) 44%, rgba(30, 8, 4, 0.12) 100%);
   }
 }
 .hero__grid { display: grid; gap: 2.5rem; align-items: center; }
