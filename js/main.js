@@ -69,7 +69,12 @@ function headerHTML(content, currentPath) {
   <header class="site-header" data-header>
     <div class="container">
       <a class="brand" href="/index.html" aria-label="Accueil Gala de Confraternité des STIM">
-        <img class="brand__logo" src="/assets/images/header-logo.png" alt="Gala de Confraternité des STIM" width="96" height="56" style="height:54px;width:auto;max-width:150px;display:block;object-fit:contain;border-radius:8px">
+        <span class="brand__badge">
+          <span class="brand__type-wrap">
+            <span class="brand__ghost" aria-hidden="true">Gala de Confraternité des STIM<span class="brand__cursor"></span></span>
+            <span class="brand__typed" data-brand-typed aria-hidden="true">Gala de Confraternité <span class="brand__typed-gold">des STIM</span></span>
+          </span>
+        </span>
       </a>
       <nav class="nav" aria-label="Navigation principale">${navLinks}</nav>
       <div class="header-actions">
@@ -230,18 +235,18 @@ function initMusicPlayer() {
   audio.loop = true;
   audio.preload = "metadata";
   audio.volume = 0.4;
-  audio.innerHTML = `<source src="/musique/sowa.mp3" type="audio/mpeg"><source src="/musique/sowa.mpeg" type="audio/mpeg">`;
+  audio.innerHTML = `<source src="/musique/single.mp3" type="audio/mpeg"><source src="/musique/single.mpeg" type="audio/mpeg">`;
 
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "music-player";
   btn.setAttribute("data-music-player", "");
   btn.setAttribute("aria-pressed", "false");
-  btn.setAttribute("aria-label", "Lire la musique d’ambiance Sowa");
+  btn.setAttribute("aria-label", "Lire la musique d’ambiance");
   btn.innerHTML = `
     <span class="music-player__btn" aria-hidden="true">${playSvg}</span>
     <span class="music-player__meta">
-      <span class="music-player__title">Ambiance · Sowa</span>
+      <span class="music-player__title">Ambiance · Gala STIM</span>
       <span class="music-player__sub" data-music-state>Écouter</span>
     </span>
     <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span></span>`;
@@ -259,7 +264,7 @@ function initMusicPlayer() {
   const syncUI = (playing) => {
     btn.classList.toggle("is-playing", playing);
     btn.setAttribute("aria-pressed", playing ? "true" : "false");
-    btn.setAttribute("aria-label", playing ? "Mettre en pause la musique d’ambiance Sowa" : "Lire la musique d’ambiance Sowa");
+    btn.setAttribute("aria-label", playing ? "Mettre en pause la musique d’ambiance" : "Lire la musique d’ambiance");
     iconWrap.innerHTML = playing ? pauseSvg : playSvg;
     stateEl.textContent = playing ? "En lecture" : "Écouter";
   };
@@ -314,6 +319,53 @@ function initMusicPlayer() {
   }
 }
 
+function initHeaderTypewriter() {
+  const el = document.querySelector("[data-brand-typed]");
+  if (!el || el.dataset.twBound) return;
+  el.dataset.twBound = "1";
+  const prefix = "Gala de Confraternité ";
+  const full = `${prefix}des STIM`;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.innerHTML = `${prefix}<span class="brand__typed-gold">des STIM</span>`;
+    return;
+  }
+
+  let len = 0;
+  let deleting = false;
+  let timerId = 0;
+
+  const draw = () => {
+    const slice = full.slice(0, len);
+    const whitePart = slice.slice(0, prefix.length);
+    const goldPart = slice.slice(prefix.length);
+    el.innerHTML = `${whitePart}${goldPart ? `<span class="brand__typed-gold">${goldPart}</span>` : ""}<span class="brand__cursor" aria-hidden="true"></span>`;
+  };
+
+  const step = () => {
+    if (!deleting) {
+      if (len < full.length) {
+        len += 1;
+        draw();
+        timerId = setTimeout(step, 68);
+      } else {
+        deleting = true;
+        timerId = setTimeout(step, 2200);
+      }
+    } else if (len > 0) {
+      len -= 1;
+      draw();
+      timerId = setTimeout(step, 38);
+    } else {
+      deleting = false;
+      timerId = setTimeout(step, 420);
+    }
+  };
+
+  draw();
+  timerId = setTimeout(step, 180);
+  window.addEventListener("pagehide", () => clearTimeout(timerId), { once: true });
+}
+
 export function mountShell(content) {
   const mountHeader = document.querySelector("[data-mount-header]");
   const mountFooter = document.querySelector("[data-mount-footer]");
@@ -321,6 +373,7 @@ export function mountShell(content) {
   if (mountHeader) mountHeader.innerHTML = headerHTML(content, path);
   if (mountFooter) mountFooter.innerHTML = footerHTML(content);
   setupMenu();
+  initHeaderTypewriter();
   mountAmbientMotes();
   initCardSpotlight();
   initMusicPlayer();
