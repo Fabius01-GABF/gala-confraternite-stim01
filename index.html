@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/layout.css">
-  <link rel="stylesheet" href="/css/pages.css?v=4">
+  <link rel="stylesheet" href="/css/pages.css?v=5">
   <link rel="stylesheet" href="/css/billetterie.css">
   <link rel="stylesheet" href="/css/floating-tickets.css">
 <script type="application/ld+json" data-seo>{"@context":"https://schema.org","@type":"Event","name":"Gala de Confraternit? des STIM, ?dition 1.0","description":"Le premier Gala de Confraternité des STIM réunit les étudiants et les établissements le 19 décembre 2026. Dress code traditionnel. Pass dès 6 000 F CFA. Crée ton affiche « J’y serai ».","startDate":"2026-12-19","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Lieu à venir","address":{"@type":"PostalAddress","addressCountry":"BJ","addressLocality":"B?nin"}},"image":["https://gala-stim.example/assets/affiches/FULL.jpg"],"organizer":{"@type":"Organization","name":"Les Bureaux de Sections Fédérales d’Entités"},"offers":[{"@type":"Offer","name":"Pass simple","price":"6000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=simple","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Pass bin?me","price":"10000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=binome","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Pass groupe","price":"55000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=groupe","availability":"https://schema.org/InStock"}]}</script>
@@ -38,6 +38,25 @@
   <div class="loader" id="loader" aria-hidden="true">
     <div class="loader__inner">
       <div class="loader__mark">STIM <span>1.0</span></div>
+      <div class="loader__schools" aria-hidden="true">
+        <div class="loader__school" style="--i:0">
+          <span class="loader__logo"><img src="/assets/logos/logo_ENSTP.png" alt="" width="72" height="72"></span>
+          <span class="loader__name">ENSTP</span>
+        </div>
+        <div class="loader__school" style="--i:1">
+          <span class="loader__logo"><img src="/assets/logos/logo_ensgep.jpg" alt="" width="72" height="72"></span>
+          <span class="loader__name">ENSGEP</span>
+        </div>
+        <div class="loader__school" style="--i:2">
+          <span class="loader__logo"><img src="/assets/logos/logo_gmm.png" alt="" width="72" height="72"></span>
+          <span class="loader__name">ENSGMM</span>
+        </div>
+        <div class="loader__school" style="--i:3">
+          <span class="loader__logo"><img src="/assets/logos/logo_inspei.png" alt="" width="72" height="72"></span>
+          <span class="loader__name">INSPEI</span>
+        </div>
+      </div>
+      <p class="loader__caption script">Tous STIM, une même soirée.</p>
       <div class="loader__bar"><span></span></div>
     </div>
   </div>
@@ -285,11 +304,16 @@
     import { loadContent, mountShell, initAccordions, initReveal } from "/js/main.js";
 import { initHome } from "/js/home.js";
     const content = await loadContent();
-    // Loader: brief, non-blocking, skipped on reduced motion
+    // Loader: chained 4-school logo sequence, skipped on reduced motion
     const loader = document.getElementById('loader');
-    const hideLoader = () => loader?.classList.add('is-done');
+    const hideLoader = () => {
+      if (!loader || loader.classList.contains('is-done')) return;
+      loader.classList.add('is-done');
+      document.body.classList.add('is-loaded');
+    };
+    loader?.addEventListener('click', hideLoader, { once: true });
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) hideLoader();
-    else setTimeout(hideLoader, 900);
+    else setTimeout(hideLoader, 2400);
     mountShell(content);
 await initHome(content);
     initAccordions();
