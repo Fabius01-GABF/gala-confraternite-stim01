@@ -16,8 +16,8 @@ export const CONFIG = {
     alertSubject: "Alerte Gala STIM"
   },
   payments: {
-    mode: "simulate",
-    provider: "fedapay",
+    mode: "whatsapp",
+    provider: "whatsapp",
     publicKey: "",
     currency: "XOF",
     links: {

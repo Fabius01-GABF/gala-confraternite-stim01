@@ -37,7 +37,7 @@
       <div class="container">
         <p class="eyebrow">Billetterie</p>
         <h1>Prends ton <span class="gold-text">pass</span></h1>
-        <p class="lead">Choisis ta formule, renseigne tes informations et confirme ta commande. Les moyens de paiement finaux seront confirmés par le comité.</p>
+        <p class="lead">Choisis ta formule, renseigne tes informations puis envoie ta demande de paiement de ticket directement au comité sur WhatsApp. Aucun paiement n’est débité sur le site.</p>
       </div>
     </section>
 
@@ -91,28 +91,28 @@
             </div>
 
             <div class="flow-section" data-step="3" hidden>
-              <h2 class="h3" style="margin-bottom:.5rem">Paiement</h2>
-              <p class="muted" style="margin-bottom:1rem;font-size:.92rem">Sélectionne un mode de paiement. En mode simulation, aucun débit réel n’est effectué.</p>
-              <div class="pay-options" role="radiogroup" aria-label="Mode de paiement">
-                <label class="pay-option"><input type="radio" name="payment" value="mtn" checked><div><strong>MTN MoMo</strong><span>Mobile Money — à configurer dans config.js</span></div></label>
-                <label class="pay-option"><input type="radio" name="payment" value="moov"><div><strong>Moov Money</strong><span>Mobile Money — à configurer dans config.js</span></div></label>
-                <label class="pay-option"><input type="radio" name="payment" value="celtiis"><div><strong>Celtiis Cash</strong><span>Mobile Money — à configurer dans config.js</span></div></label>
-                <label class="pay-option"><input type="radio" name="payment" value="card"><div><strong>Carte bancaire</strong><span>Via passerelle locale (FedaPay/KkiaPay) — à configurer</span></div></label>
-                <label class="pay-option"><input type="radio" name="payment" value="manual"><div><strong>Paiement manuel / WhatsApp</strong><span>Confirmation avec le comité, puis ticket enregistré localement</span></div></label>
+              <h2 class="h3" style="margin-bottom:.5rem">Validation et demande de paiement</h2>
+              <p class="muted" style="margin-bottom:1rem;font-size:.92rem">Aucun paiement ne s’effectue depuis le site. Choisis le moyen de règlement souhaité, puis valide pour être redirigé vers WhatsApp avec ta demande de paiement pré-remplie.</p>
+              <div class="pay-options" role="radiogroup" aria-label="Moyen de paiement souhaité">
+                <label class="pay-option"><input type="radio" name="payment" value="MTN MoMo" checked><div><strong>MTN MoMo</strong><span>Règlement Mobile Money finalisé avec le comité sur WhatsApp</span></div></label>
+                <label class="pay-option"><input type="radio" name="payment" value="Moov Money"><div><strong>Moov Money</strong><span>Règlement Mobile Money finalisé avec le comité sur WhatsApp</span></div></label>
+                <label class="pay-option"><input type="radio" name="payment" value="Celtiis Cash"><div><strong>Celtiis Cash</strong><span>Règlement Mobile Money finalisé avec le comité sur WhatsApp</span></div></label>
+                <label class="pay-option"><input type="radio" name="payment" value="Carte bancaire / Virement"><div><strong>Carte bancaire / Virement</strong><span>Lien ou modalités transmis directement par le comité sur WhatsApp</span></div></label>
+                <label class="pay-option"><input type="radio" name="payment" value="Espèces / Remise directe"><div><strong>Paiement en espèces / Remise directe</strong><span>Organisation de la remise du ticket avec le comité via WhatsApp</span></div></label>
               </div>
-              <div class="notice" style="margin-top:1rem"><strong>Note :</strong> Les intégrations de paiement réelles se branchent dans <code>config.js</code> (liens, clés publiques, endpoint). Aucun secret ne doit être placé dans le front-end.</div>
+              <div class="notice" style="margin-top:1rem"><strong>Redirection WhatsApp :</strong> En validant, ta demande est enregistrée localement avec sa référence et tu es redirigé vers notre numéro WhatsApp officiel (<code>+229 01 62 38 24 49</code>).</div>
               <p class="gen-status" id="pay-status" aria-live="polite" style="margin-top:1rem"></p>
               <div style="margin-top:1.25rem;display:flex;gap:.75rem;flex-wrap:wrap">
                 <button class="btn btn--ghost" type="button" id="back-step-2">Retour</button>
-                <button class="btn btn--primary" type="button" id="pay-btn">Confirmer la commande</button>
+                <button class="btn btn--primary" type="button" id="pay-btn">Valider et payer via WhatsApp</button>
               </div>
             </div>
 
             <div class="flow-section" data-step="4" hidden>
               <div class="ticket-result">
-                <p class="eyebrow" style="margin-bottom:.5rem">Commande enregistrée</p>
-                <h2 class="h3">Ton ticket est prêt</h2>
-                <p class="muted" style="margin-top:.5rem;font-size:.92rem">Conserve cette référence. En production, le ticket sera aussi envoyé par e-mail/WhatsApp après confirmation de paiement.</p>
+                <p class="eyebrow" style="margin-bottom:.5rem">Demande prête</p>
+                <h2 class="h3">Redirection vers WhatsApp</h2>
+                <p class="muted" style="margin-top:.5rem;font-size:.92rem">Ta demande de paiement de ticket est prête. Si la redirection vers WhatsApp ne s’est pas ouverte automatiquement, clique sur le bouton ci-dessous.</p>
                 <div style="display:grid;gap:.5rem;margin:1rem 0;font-size:.92rem">
                   <div><strong>Référence :</strong> <span id="confirm-ref"></span></div>
                   <div><strong>Total :</strong> <span id="confirm-total"></span></div>
@@ -161,7 +161,7 @@
       <div class="container">
         <div class="section__head"><p class="eyebrow">Conditions</p><h2>Avant d’<span class="gold-text">acheter</span></h2></div>
         <div class="grid-3">
-          <div class="card"><h3 class="card__title">Paiement</h3><p class="card__text">Les moyens de paiement actifs seront confirmés avant ouverture définitive. En mode simulation, aucune transaction réelle n’est effectuée.</p></div>
+          <div class="card"><h3 class="card__title">Paiement</h3><p class="card__text">Aucun paiement ne s’effectue directement sur le site. Après validation de tes besoins et coordonnées, tu es redirigé vers WhatsApp pour finaliser le règlement avec le comité.</p></div>
           <div class="card"><h3 class="card__title">Remboursement / transfert</h3><p class="card__text">La politique de remboursement et de transfert sera publiée par le comité avant la mise en vente définitive.</p></div>
           <div class="card"><h3 class="card__title">Contrôle d’accès</h3><p class="card__text">Présente ton ticket (référence/QR code) à l’accueil. Une pièce d’identité peut être demandée selon les conditions finales.</p></div>
         </div>

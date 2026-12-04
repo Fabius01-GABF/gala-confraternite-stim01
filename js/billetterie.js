@@ -118,8 +118,40 @@ function orderPayload(content) {
       groupeLead: form.elements.groupe_lead.value.trim(),
       groupeMembers: form.elements.groupe_members.value.trim(),
     },
-    paymentMethod: (form.querySelector('input[name="payment"]:checked')||{}).value || "manual",
+    paymentMethod: (document.querySelector('input[name="payment"]:checked')||{}).value || "MTN MoMo",
   };
+}
+
+function buildWhatsappTicketMessage(order) {
+  const lines = [
+    "Bonjour le comité du Gala de Confraternité des STIM,",
+    "",
+    "Je souhaite effectuer une demande de paiement de ticket pour l’Édition 1.0.",
+    "",
+    `Référence : ${order.ref}`,
+    "Besoins / Pass sélectionnés :",
+    ...order.items.map((i) => `- ${i.name} × ${i.qty} : ${fmt(i.subtotal)}`),
+    `Total à régler : ${fmt(order.total)}`,
+    `Moyen de paiement souhaité : ${order.paymentMethod}`,
+    "",
+    "Mes informations :",
+    `- Nom complet : ${order.buyer.fullname}`,
+    `- Téléphone : ${order.buyer.phone}`,
+    `- E-mail : ${order.buyer.email}`,
+    `- Statut : ${order.buyer.status}`,
+  ];
+  if (order.buyer.establishment) {
+    lines.push(`- Établissement / organisation : ${order.buyer.establishment}`);
+  }
+  if (order.buyer.groupeLead) {
+    lines.push(`- Responsable du groupe : ${order.buyer.groupeLead}`);
+  }
+  if (order.buyer.groupeMembers) {
+    const members = order.buyer.groupeMembers.split(/\r?\n/).map((m) => m.trim()).filter(Boolean).join(", ");
+    if (members) lines.push(`- Participants du groupe : ${members}`);
+  }
+  lines.push("", "Merci de m’indiquer les instructions pour finaliser le paiement et valider mon ticket.");
+  return lines.join("\n");
 }
 
 function storeOrder(order) {
@@ -138,42 +170,37 @@ function renderQr(text) {
   } catch (e) { return ""; }
 }
 
-function showConfirmation(order) {
+function showConfirmation(order, waUrl) {
   setStep(4);
   $("#confirm-ref").textContent = order.ref;
   $("#confirm-total").textContent = fmt(order.total);
   $("#confirm-items").innerHTML = order.items.map(i => `<li>${i.name} × ${i.qty} — ${fmt(i.subtotal)}</li>`).join("");
   $("#confirm-qr").innerHTML = renderQr(order.ref);
-  const msg = `Bonjour, je confirme ma commande ${order.ref} (${order.items.map(i=>i.name+" x"+i.qty).join(", ")}, total ${fmt(order.total)}). Nom: ${order.buyer.fullname}. Téléphone: ${order.buyer.phone}.`;
-  $("#confirm-wa").href = whatsappLink(msg);
-  setFlowStatus("Commande enregistrée. Conserve ta référence de ticket.", "ok");
+  $("#confirm-wa").href = waUrl;
+  setFlowStatus("Demande enregistrée. Redirection vers WhatsApp en cours…", "ok");
 }
 
-async function handlePayment(content) {
+function handlePayment(content) {
+  if (!validateStep1(content)) { setStep(1); return; }
   if (!validateStep2(content)) { setStep(2); return; }
   const order = orderPayload(content);
-  const method = order.paymentMethod;
+  order.paymentStatus = "demande_whatsapp";
   const payStatus = $("#pay-status");
   const btn = $("#pay-btn");
-  btn.disabled = true; payStatus.textContent = "Traitement en cours…"; payStatus.className = "gen-status";
+  btn.disabled = true;
+  payStatus.textContent = "Redirection vers WhatsApp…";
+  payStatus.className = "gen-status is-ok";
   try {
-    if (method === "card" && CONFIG.payments.mode === "external" && CONFIG.payments.links[order.items[0]?.id]) {
-      storeOrder(order);
-      window.location.href = CONFIG.payments.links[order.items[0].id];
-      return;
-    }
-    if (method === "manual") {
-      storeOrder(order);
-      showConfirmation(order);
-      return;
-    }
-    await new Promise(r => setTimeout(r, 700));
-    order.paymentStatus = CONFIG.payments.mode === "simulate" ? "simulated" : "pending";
+    const waUrl = whatsappLink(buildWhatsappTicketMessage(order));
     storeOrder(order);
-    showConfirmation(order);
+    showConfirmation(order, waUrl);
+    window.location.assign(waUrl);
   } catch (e) {
-    payStatus.textContent = "Le paiement n’a pas abouti. Réessaie ou utilise le paiement manuel WhatsApp."; payStatus.className = "gen-status is-error";
-  } finally { btn.disabled = false; }
+    payStatus.textContent = "Impossible d’ouvrir WhatsApp automatiquement. Utilise le bouton de confirmation ci-dessous.";
+    payStatus.className = "gen-status is-error";
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 function bindFlow(content) {
