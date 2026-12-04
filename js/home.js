@@ -4,9 +4,14 @@ function fmt(n) { return String(n).padStart(2, "0"); }
 
 export function initCountdown(targetDate) {
   const root = document.getElementById("countdown");
-  if (!root) return;
+  if (!root || !targetDate) return;
   root.classList.add("countdown--enhanced");
-  const target = new Date(targetDate + "T18:00:00+01:00").getTime();
+
+  const isoTarget = String(targetDate).includes("T") ? String(targetDate) : `${targetDate}T18:00:00+01:00`;
+  const target = new Date(isoTarget).getTime();
+  if (!Number.isFinite(target)) return;
+
+  const targetDay = String(targetDate).slice(0, 10);
   const els = {
     days: root.querySelector('[data-count="days"]'),
     hours: root.querySelector('[data-count="hours"]'),
@@ -14,6 +19,8 @@ export function initCountdown(targetDate) {
     seconds: root.querySelector('[data-count="seconds"]'),
   };
   const prev = {};
+  let timerId = null;
+
   const setVal = (key, val) => {
     const el = els[key];
     if (!el) return;
@@ -28,25 +35,41 @@ export function initCountdown(targetDate) {
       unit.classList.add("is-tick");
     }
   };
+
   const render = () => {
     const now = Date.now();
     const diff = target - now;
     if (diff <= 0) {
-      const today = new Date().toISOString().slice(0, 10);
-      root.innerHTML = `<p class="countdown__message">${today === targetDate ? "C’est aujourd’hui. Tous STIM, une même soirée." : "L’Édition 1.0 a eu lieu. Merci d’avoir été là."}</p>`;
-      return false;
+      // Compare in Benin time (UTC+1) so midnight transitions match the event timezone.
+      const todayBenin = new Date(now + 3600000).toISOString().slice(0, 10);
+      root.classList.add("is-ended");
+      root.innerHTML = `<p class="countdown__message">${todayBenin === targetDay ? "C’est aujourd’hui. Tous STIM, une même soirée." : "L’Édition 1.0 a eu lieu. Merci d’avoir été là."}</p>`;
+      return 0;
     }
     const s = Math.floor(diff / 1000);
     setVal("days", Math.floor(s / 86400));
     setVal("hours", Math.floor((s % 86400) / 3600));
     setVal("minutes", Math.floor((s % 3600) / 60));
     setVal("seconds", s % 60);
-    return true;
+    return (diff % 1000) || 1000;
   };
-  if (!render()) return;
-  const id = setInterval(() => { if (!render()) clearInterval(id); }, 1000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
-  return () => clearInterval(id);
+
+  const scheduleNext = () => {
+    clearTimeout(timerId);
+    const delay = render();
+    if (delay > 0) timerId = setTimeout(scheduleNext, delay + 10);
+  };
+
+  const onVisibility = () => {
+    if (!document.hidden) scheduleNext();
+  };
+
+  scheduleNext();
+  document.addEventListener("visibilitychange", onVisibility);
+  return () => {
+    clearTimeout(timerId);
+    document.removeEventListener("visibilitychange", onVisibility);
+  };
 }
 
 function renderMarquee(content) {
