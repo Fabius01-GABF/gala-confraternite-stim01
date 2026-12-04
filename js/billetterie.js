@@ -105,10 +105,11 @@ function orderPayload(content) {
   const form = $("#buyer-form");
   const qty = selectedQty();
   const items = getPasses(content).filter(p => (qty[p.id]||0)>0).map(p => ({ id:p.id, name:p.name, qty:qty[p.id], unit:p.price, subtotal:p.price*qty[p.id] }));
+  const delivery = (form.querySelector('input[name="delivery"]:checked')||{}).value || "Livraison";
   return {
-    ref: "STIM-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2,6).toUpperCase(),
-    createdAt: new Date().toISOString(),
     items, total: total(content), currency: "XOF",
+    delivery,
+    deliveryAddress: delivery === "Livraison" ? (form.elements.delivery_address?.value || "").trim() : "",
     buyer: {
       fullname: form.elements.fullname.value.trim(),
       phone: form.elements.phone.value.trim(),
@@ -118,7 +119,7 @@ function orderPayload(content) {
       groupeLead: form.elements.groupe_lead.value.trim(),
       groupeMembers: form.elements.groupe_members.value.trim(),
     },
-    paymentMethod: (document.querySelector('input[name="payment"]:checked')||{}).value || "MTN MoMo",
+    paymentMethod: (document.querySelector('input[name="payment"]:checked')||{}).value || "Mobile Money (MTN / Moov / Celtiis)",
   };
 }
 
@@ -126,13 +127,13 @@ function buildWhatsappTicketMessage(order) {
   const lines = [
     "Bonjour le comité du Gala de Confraternité des STIM,",
     "",
-    "Je souhaite effectuer une demande de paiement de ticket pour l’Édition 1.0.",
+    "Je souhaite commander un ticket pour l’Édition 1.0 (demande de paiement de ticket).",
     "",
-    `Référence : ${order.ref}`,
-    "Besoins / Pass sélectionnés :",
+    "Pass choisis :",
     ...order.items.map((i) => `- ${i.name} × ${i.qty} : ${fmt(i.subtotal)}`),
-    `Total à régler : ${fmt(order.total)}`,
-    `Moyen de paiement souhaité : ${order.paymentMethod}`,
+    `Total : ${fmt(order.total)}`,
+    `Mode de réception souhaité : ${order.delivery}${order.deliveryAddress ? ` (${order.deliveryAddress})` : ""}`,
+    `Moyen de règlement souhaité : ${order.paymentMethod}`,
     "",
     "Mes informations :",
     `- Nom complet : ${order.buyer.fullname}`,
@@ -150,41 +151,23 @@ function buildWhatsappTicketMessage(order) {
     const members = order.buyer.groupeMembers.split(/\r?\n/).map((m) => m.trim()).filter(Boolean).join(", ");
     if (members) lines.push(`- Participants du groupe : ${members}`);
   }
-  lines.push("", "Merci de m’indiquer les instructions pour finaliser le paiement et valider mon ticket.");
+  lines.push("", "Merci de me confirmer le règlement et les modalités de livraison ou de retrait de mon ticket.");
   return lines.join("\n");
-}
-
-function storeOrder(order) {
-  const key = "gala-stim-orders";
-  const list = JSON.parse(localStorage.getItem(key) || "[]");
-  list.unshift(order); localStorage.setItem(key, JSON.stringify(list.slice(0, 30)));
-  localStorage.setItem("gala-stim-last-order", JSON.stringify(order));
-}
-
-function renderQr(text) {
-  try {
-    const qr = qrcode(0, "M");
-    qr.addData(text);
-    qr.make();
-    return qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-  } catch (e) { return ""; }
 }
 
 function showConfirmation(order, waUrl) {
   setStep(4);
-  $("#confirm-ref").textContent = order.ref;
+  $("#confirm-delivery").textContent = order.deliveryAddress ? `${order.delivery} — ${order.deliveryAddress}` : order.delivery;
   $("#confirm-total").textContent = fmt(order.total);
   $("#confirm-items").innerHTML = order.items.map(i => `<li>${i.name} × ${i.qty} — ${fmt(i.subtotal)}</li>`).join("");
-  $("#confirm-qr").innerHTML = renderQr(order.ref);
   $("#confirm-wa").href = waUrl;
-  setFlowStatus("Demande enregistrée. Redirection vers WhatsApp en cours…", "ok");
+  setFlowStatus("Redirection vers WhatsApp en cours…", "ok");
 }
 
 function handlePayment(content) {
   if (!validateStep1(content)) { setStep(1); return; }
   if (!validateStep2(content)) { setStep(2); return; }
   const order = orderPayload(content);
-  order.paymentStatus = "demande_whatsapp";
   const payStatus = $("#pay-status");
   const btn = $("#pay-btn");
   btn.disabled = true;
@@ -192,11 +175,10 @@ function handlePayment(content) {
   payStatus.className = "gen-status is-ok";
   try {
     const waUrl = whatsappLink(buildWhatsappTicketMessage(order));
-    storeOrder(order);
     showConfirmation(order, waUrl);
     window.location.assign(waUrl);
   } catch (e) {
-    payStatus.textContent = "Impossible d’ouvrir WhatsApp automatiquement. Utilise le bouton de confirmation ci-dessous.";
+    payStatus.textContent = "Impossible d’ouvrir WhatsApp automatiquement. Clique sur le bouton WhatsApp ci-dessous.";
     payStatus.className = "gen-status is-error";
   } finally {
     btn.disabled = false;
@@ -209,19 +191,11 @@ function bindFlow(content) {
   $("#to-step-3").addEventListener("click", () => { if (validateStep2(content)) setStep(3); });
   $("#back-step-2").addEventListener("click", () => setStep(2));
   $("#pay-btn").addEventListener("click", () => handlePayment(content));
-}
-
-function bindVerify() {
-  const form = $("#verify-form");
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const ref = ($("#verify-ref").value||"").trim().toUpperCase();
-    const out = $("#verify-result");
-    if (!ref) { out.innerHTML = `<p class="gen-status is-error">Saisis une référence de ticket.</p>`; return; }
-    const orders = JSON.parse(localStorage.getItem("gala-stim-orders") || "[]");
-    const found = orders.find(o => o.ref.toUpperCase() === ref);
-    if (!found) { out.innerHTML = `<div class="ticket-result is-bad"><strong>Ticket non trouvé localement.</strong><p class="muted" style="margin-top:.35rem;font-size:.9rem">Si tu as acheté sur un autre appareil ou via le comité, contacte le support avec ta référence.</p></div>`; return; }
-    out.innerHTML = `<div class="ticket-result"><strong>Ticket trouvé</strong><p style="margin-top:.35rem;font-size:.92rem">Référence : ${found.ref}<br>Nom : ${found.buyer.fullname}<br>Total : ${fmt(found.total)}<br>Statut : ${found.paymentStatus || "enregistré"}</p></div>`;
+  const addrField = $("#delivery-address-field");
+  $$('#buyer-form input[name="delivery"]').forEach((r) => {
+    r.addEventListener("change", () => {
+      if (addrField) addrField.hidden = r.value !== "Livraison" || !r.checked;
+    });
   });
 }
 
@@ -230,7 +204,6 @@ export function initBilletterie(content) {
   renderQty(content);
   updateSummary(content);
   bindFlow(content);
-  bindVerify();
   const params = new URLSearchParams(location.search);
   const pre = params.get("pass");
   if (pre && getPass(content, pre)) {

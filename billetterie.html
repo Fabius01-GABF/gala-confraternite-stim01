@@ -37,7 +37,7 @@
       <div class="container">
         <p class="eyebrow">Billetterie</p>
         <h1>Prends ton <span class="gold-text">pass</span></h1>
-        <p class="lead">Choisis ta formule, renseigne tes informations puis envoie ta demande de paiement de ticket directement au comité sur WhatsApp. Aucun paiement n’est débité sur le site.</p>
+        <p class="lead">Choisis ta formule, renseigne tes informations et passe ta commande sur WhatsApp pour te faire livrer ou passer récupérer ton ticket.</p>
       </div>
     </section>
 
@@ -51,11 +51,10 @@
 
         <div class="flow" id="flow" data-current-step="1">
           <div class="flow-panel">
-            <div class="flow-steps" aria-label="Étapes d’achat">
+            <div class="flow-steps" aria-label="Étapes de commande">
               <span class="flow-step is-active">1. Pass</span>
-              <span class="flow-step">2. Informations</span>
-              <span class="flow-step">3. Paiement</span>
-              <span class="flow-step">4. Confirmation</span>
+              <span class="flow-step">2. Informations &amp; Réception</span>
+              <span class="flow-step">3. Commander sur WhatsApp</span>
             </div>
 
             <div class="flow-section" data-step="1">
@@ -68,13 +67,24 @@
             </div>
 
             <div class="flow-section" data-step="2" hidden>
-              <h2 class="h3" style="margin-bottom:1rem">Tes informations</h2>
+              <h2 class="h3" style="margin-bottom:1rem">Tes informations &amp; mode de réception</h2>
               <form id="buyer-form" class="form-grid form-grid--2" novalidate>
                 <div class="field"><label for="fullname">Nom complet</label><input class="input" id="fullname" name="fullname" autocomplete="name" required><p class="field__error" data-error-for="fullname"></p></div>
                 <div class="field"><label for="phone">Téléphone</label><input class="input" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+229 00 00 00 00" required><p class="field__error" data-error-for="phone"></p></div>
                 <div class="field"><label for="email">E-mail</label><input class="input" id="email" name="email" type="email" autocomplete="email" required><p class="field__error" data-error-for="email"></p></div>
                 <div class="field"><label for="status">Statut</label><select class="input" id="status" name="status" required><option value="">Choisir…</option><option>Étudiant</option><option>Ancien</option><option>Invité</option><option>Autre</option></select><p class="field__error" data-error-for="status"></p></div>
                 <div class="field full"><label for="establishment">Établissement / organisation (optionnel)</label><input class="input" id="establishment" name="establishment" autocomplete="organization"></div>
+                <div class="field full">
+                  <label>Comment souhaites-tu recevoir ton ticket ?</label>
+                  <div class="pay-options" role="radiogroup" aria-label="Mode de réception du ticket">
+                    <label class="pay-option"><input type="radio" name="delivery" value="Livraison" checked><div><strong>Livraison</strong><span>Te faire livrer ton ticket directement à l’adresse convenue sur WhatsApp</span></div></label>
+                    <label class="pay-option"><input type="radio" name="delivery" value="Retrait"><div><strong>Retrait sur place</strong><span>Passer récupérer ton ticket auprès du comité</span></div></label>
+                  </div>
+                </div>
+                <div class="field full" id="delivery-address-field">
+                  <label for="delivery_address">Lieu / zone de livraison (optionnel)</label>
+                  <input class="input" id="delivery_address" name="delivery_address" placeholder="Quartier, campus ou repère">
+                </div>
                 <div id="groupe-fields" class="full" hidden>
                   <div class="notice notice--warn" style="margin-bottom:1rem"><strong>Pass groupe :</strong> renseigne le responsable et la liste des participants (10 personnes).</div>
                   <div class="form-grid form-grid--2">
@@ -86,41 +96,37 @@
               </form>
               <div style="margin-top:1.25rem;display:flex;gap:.75rem;flex-wrap:wrap">
                 <button class="btn btn--ghost" type="button" id="back-step-1">Retour</button>
-                <button class="btn btn--primary" type="button" id="to-step-3">Continuer vers le paiement</button>
+                <button class="btn btn--primary" type="button" id="to-step-3">Continuer vers WhatsApp</button>
               </div>
             </div>
 
             <div class="flow-section" data-step="3" hidden>
-              <h2 class="h3" style="margin-bottom:.5rem">Validation et demande de paiement</h2>
-              <p class="muted" style="margin-bottom:1rem;font-size:.92rem">Aucun paiement ne s’effectue depuis le site. Choisis le moyen de règlement souhaité, puis valide pour être redirigé vers WhatsApp avec ta demande de paiement pré-remplie.</p>
-              <div class="pay-options" role="radiogroup" aria-label="Moyen de paiement souhaité">
-                <label class="pay-option"><input type="radio" name="payment" value="MTN MoMo" checked><div><strong>MTN MoMo</strong><span>Règlement Mobile Money finalisé avec le comité sur WhatsApp</span></div></label>
-                <label class="pay-option"><input type="radio" name="payment" value="Moov Money"><div><strong>Moov Money</strong><span>Règlement Mobile Money finalisé avec le comité sur WhatsApp</span></div></label>
-                <label class="pay-option"><input type="radio" name="payment" value="Celtiis Cash"><div><strong>Celtiis Cash</strong><span>Règlement Mobile Money finalisé avec le comité sur WhatsApp</span></div></label>
-                <label class="pay-option"><input type="radio" name="payment" value="Carte bancaire / Virement"><div><strong>Carte bancaire / Virement</strong><span>Lien ou modalités transmis directement par le comité sur WhatsApp</span></div></label>
-                <label class="pay-option"><input type="radio" name="payment" value="Espèces / Remise directe"><div><strong>Paiement en espèces / Remise directe</strong><span>Organisation de la remise du ticket avec le comité via WhatsApp</span></div></label>
+              <h2 class="h3" style="margin-bottom:.5rem">Commander sur WhatsApp</h2>
+              <p class="muted" style="margin-bottom:1rem;font-size:.92rem">Aucun paiement ne s’effectue sur le site. Choisis comment tu préfères régler lors de la livraison ou du retrait, puis envoie ta commande sur WhatsApp.</p>
+              <div class="pay-options" role="radiogroup" aria-label="Moyen de règlement souhaité">
+                <label class="pay-option"><input type="radio" name="payment" value="Mobile Money (MTN / Moov / Celtiis)" checked><div><strong>Mobile Money (MTN / Moov / Celtiis)</strong><span>Règlement direct avec le comité sur WhatsApp</span></div></label>
+                <label class="pay-option"><input type="radio" name="payment" value="Espèces à la livraison / au retrait"><div><strong>Espèces</strong><span>Règlement à la livraison ou lors du retrait du ticket</span></div></label>
               </div>
-              <div class="notice" style="margin-top:1rem"><strong>Redirection WhatsApp :</strong> En validant, ta demande est enregistrée localement avec sa référence et tu es redirigé vers notre numéro WhatsApp officiel (<code>+229 01 62 38 24 49</code>).</div>
+              <div class="notice" style="margin-top:1rem"><strong>Redirection WhatsApp :</strong> En cliquant ci-dessous, tu es redirigé vers notre numéro WhatsApp officiel (<code>+229 01 62 38 24 49</code>) avec ta commande prête à envoyer.</div>
               <p class="gen-status" id="pay-status" aria-live="polite" style="margin-top:1rem"></p>
               <div style="margin-top:1.25rem;display:flex;gap:.75rem;flex-wrap:wrap">
                 <button class="btn btn--ghost" type="button" id="back-step-2">Retour</button>
-                <button class="btn btn--primary" type="button" id="pay-btn">Valider et payer via WhatsApp</button>
+                <button class="btn btn--primary" type="button" id="pay-btn">Commander sur WhatsApp</button>
               </div>
             </div>
 
             <div class="flow-section" data-step="4" hidden>
               <div class="ticket-result">
-                <p class="eyebrow" style="margin-bottom:.5rem">Demande prête</p>
+                <p class="eyebrow" style="margin-bottom:.5rem">Commande prête</p>
                 <h2 class="h3">Redirection vers WhatsApp</h2>
-                <p class="muted" style="margin-top:.5rem;font-size:.92rem">Ta demande de paiement de ticket est prête. Si la redirection vers WhatsApp ne s’est pas ouverte automatiquement, clique sur le bouton ci-dessous.</p>
+                <p class="muted" style="margin-top:.5rem;font-size:.92rem">Ta commande est prête à être envoyée au comité pour organiser la livraison ou le retrait de ton ticket. Si WhatsApp ne s’est pas ouvert automatiquement, clique ci-dessous.</p>
                 <div style="display:grid;gap:.5rem;margin:1rem 0;font-size:.92rem">
-                  <div><strong>Référence :</strong> <span id="confirm-ref"></span></div>
+                  <div><strong>Réception :</strong> <span id="confirm-delivery"></span></div>
                   <div><strong>Total :</strong> <span id="confirm-total"></span></div>
                 </div>
                 <ul id="confirm-items" style="margin:0 0 1rem;padding-left:1.1rem;color:var(--beige);font-size:.9rem"></ul>
-                <div id="confirm-qr" style="width:160px;max-width:100%;background:#fff;padding:.5rem;border-radius:8px"></div>
                 <div style="margin-top:1.25rem;display:flex;gap:.75rem;flex-wrap:wrap">
-                  <a class="btn btn--primary" id="confirm-wa" href="https://wa.me/2290162382449" target="_blank" rel="noopener noreferrer">Confirmer via WhatsApp</a>
+                  <a class="btn btn--primary" id="confirm-wa" href="https://wa.me/2290162382449" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp</a>
                   <a class="btn btn--ghost" href="/merci.html">Page de remerciement</a>
                 </div>
               </div>
@@ -134,36 +140,19 @@
             <h2 class="h3">Ta commande</h2>
             <div class="summary__rows" id="summary-rows"></div>
             <div class="summary__total"><span>Total</span><span id="summary-total">0 F CFA</span></div>
-            <p class="muted" style="font-size:.8rem;margin-top:1rem">Les prix affichés sont ceux confirmés sur l’affiche officielle. Les détails d’inclusion des pass seront précisés par le comité.</p>
+            <p class="muted" style="font-size:.8rem;margin-top:1rem">Tu passes commande sur WhatsApp, puis tu te fais livrer ou tu passes récupérer ton ticket.</p>
           </aside>
         </div>
       </div>
     </section>
 
-    <section class="section section--alt" id="verification">
+    <section class="section section--alt">
       <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Vérification</p>
-          <h2>Vérifier un <span class="gold-text">ticket</span></h2>
-          <p class="lead">Saisis la référence de ta demande pour vérifier un ticket enregistré localement sur cet appareil.</p>
-        </div>
-        <div class="verify-box">
-          <form id="verify-form" class="form-grid" novalidate>
-            <div class="field"><label for="verify-ref">Référence ticket</label><input class="input" id="verify-ref" name="ref" placeholder="STIM-..." autocomplete="off"></div>
-            <div><button class="btn btn--ghost" type="submit">Vérifier</button></div>
-          </form>
-          <div id="verify-result" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section__head"><p class="eyebrow">Conditions</p><h2>Avant d’<span class="gold-text">acheter</span></h2></div>
+        <div class="section__head"><p class="eyebrow">Simple et direct</p><h2>Comment obtenir ton <span class="gold-text">ticket</span></h2></div>
         <div class="grid-3">
-          <div class="card"><h3 class="card__title">Paiement</h3><p class="card__text">Aucun paiement ne s’effectue directement sur le site. Après validation de tes besoins et coordonnées, tu es redirigé vers WhatsApp pour finaliser le règlement avec le comité.</p></div>
-          <div class="card"><h3 class="card__title">Remboursement / transfert</h3><p class="card__text">La politique de remboursement et de transfert sera publiée par le comité avant la mise en vente définitive.</p></div>
-          <div class="card"><h3 class="card__title">Contrôle d’accès</h3><p class="card__text">Présente ton ticket (référence/QR code) à l’accueil. Une pièce d’identité peut être demandée selon les conditions finales.</p></div>
+          <div class="card"><h3 class="card__title">Commande WhatsApp</h3><p class="card__text">Aucun paiement ni compte requis sur le site. Tu valides tes besoins et envoies ta demande directement sur WhatsApp.</p></div>
+          <div class="card"><h3 class="card__title">Livraison ou retrait</h3><p class="card__text">Selon ton choix, tu te fais livrer ton ticket à l’adresse convenue ou tu passes le récupérer auprès du comité.</p></div>
+          <div class="card"><h3 class="card__title">Accès à la soirée</h3><p class="card__text">Présente simplement ton ticket physique à l’accueil le soir du gala, le 19 décembre 2026.</p></div>
         </div>
       </div>
     </section>
@@ -171,7 +160,6 @@
 
   <div data-mount-footer></div>
 
-  <script src="/js/vendor/qrcode.min.js"></script>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
     import { initBilletterie } from "/js/billetterie.js";

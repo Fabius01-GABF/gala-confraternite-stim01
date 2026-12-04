@@ -83,6 +83,5 @@
 .pay-option input{margin-top:.25rem; accent-color:var(--or)}
 .pay-option strong{display:block; font-size:.95rem}
 .pay-option span{font-size:.83rem; color:var(--muted)}
-.verify-box { display:grid; gap:1rem; max-width:560px; }
 .ticket-result { padding:1.25rem; border-radius:12px; border:1px solid rgba(91,211,58,.3); background:rgba(91,211,58,.06); }
 .ticket-result.is-bad { border-color:rgba(229,57,53,.35); background:rgba(229,57,53,.06); }
