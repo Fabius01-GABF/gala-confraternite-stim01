@@ -51,6 +51,7 @@ ul, ol { padding: 0; list-style: none; }
 .section {
   padding: var(--section-y) 0;
   position: relative;
+  scroll-margin-top: calc(var(--header-h) + 1rem);
 }
 .section--alt { background: rgba(44,18,11,0.55); backdrop-filter: blur(0px); }
 .section__head {

@@ -8,8 +8,8 @@
 .loader__bar span { display: block; height: 100%; width: 40%; background: linear-gradient(90deg, var(--or-clair), var(--or)); animation: loadbar 1s ease infinite; }
 @keyframes loadbar { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
 
-.anchor-nav { position: sticky; top: var(--header-h); z-index: 400; background: rgba(30,8,4,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-soft); }
-.anchor-nav__inner { display: flex; gap: 0.25rem; align-items: center; overflow-x: auto; padding: 0.5rem 0; scrollbar-width: none; }
+.anchor-nav { position: relative; z-index: 1; background: rgba(30,8,4,0.72); border-bottom: 1px solid var(--line-soft); }
+.anchor-nav__inner { display: flex; gap: 0.25rem; align-items: center; overflow-x: auto; padding: 0.65rem 0; scrollbar-width: none; }
 .anchor-nav__inner::-webkit-scrollbar { display: none; }
 .anchor-nav__link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.75rem; font-size: 0.78rem; font-weight: 600; color: var(--beige); white-space: nowrap; border-radius: 8px; }
 .anchor-nav__link span { color: var(--or); font-weight: 700; font-size: 0.72rem; }
