@@ -1,0 +1,200 @@
+import { icon } from "./main.js";
+
+function fmt(n) { return String(n).padStart(2, "0"); }
+
+export function initCountdown(targetDate) {
+  const root = document.getElementById("countdown");
+  if (!root) return;
+  const target = new Date(targetDate + "T18:00:00+01:00").getTime(); // default 18:00 WAT, à confirmer
+  const els = {
+    days: root.querySelector('[data-count="days"]'),
+    hours: root.querySelector('[data-count="hours"]'),
+    minutes: root.querySelector('[data-count="minutes"]'),
+    seconds: root.querySelector('[data-count="seconds"]'),
+  };
+  const render = () => {
+    const now = Date.now();
+    const diff = target - now;
+    if (diff <= 0) {
+      const today = new Date().toISOString().slice(0, 10);
+      root.innerHTML = `<p class="countdown__message">${today === targetDate ? "C’est aujourd’hui. Tous STIM, une même soirée." : "L’Édition 1.0 a eu lieu. Merci d’avoir été là."}</p>`;
+      return false;
+    }
+    const s = Math.floor(diff / 1000);
+    els.days.textContent = fmt(Math.floor(s / 86400));
+    els.hours.textContent = fmt(Math.floor((s % 86400) / 3600));
+    els.minutes.textContent = fmt(Math.floor((s % 3600) / 60));
+    els.seconds.textContent = fmt(s % 60);
+    return true;
+  };
+  if (!render()) return;
+  const tick = () => { if (!render()) return; };
+  const id = setInterval(tick, 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+  return () => clearInterval(id);
+}
+
+function renderMarquee(content) {
+  const track = document.getElementById("marquee-track");
+  if (!track) return;
+  const items = content.marquee?.items || [];
+  const chunk = items.map((t) => `<span class="marquee__item">${t}</span>`).join("");
+  track.innerHTML = chunk + chunk;
+}
+
+function renderAnchorNav(content) {
+  const root = document.getElementById("anchor-nav");
+  if (!root) return;
+  root.innerHTML = (content.homeAnchors || []).map((a) =>
+    `<a class="anchor-nav__link" href="${a.href}"><span>${a.num}</span>${a.label}</a>`
+  ).join("") + `<a class="anchor-nav__cta btn btn--primary btn--sm" href="/billetterie.html">Prendre mon pass</a>`;
+}
+
+function renderFacts(content) {
+  const grid = document.getElementById("facts-grid");
+  if (!grid) return;
+  grid.innerHTML = (content.facts || []).map((f) => `
+    <div class="fact">
+      ${icon(f.icon)}
+      <div>
+        <div class="fact__label">${f.label}</div>
+        <div class="fact__value">${f.href ? `<a href="${f.href}" style="text-decoration:underline;text-decoration-color:rgba(245,166,35,.35);text-underline-offset:3px">${f.value}</a>` : f.value}</div>
+        <div class="fact__note">${f.note}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderAbout(content) {
+  const stats = document.getElementById("about-stats");
+  if (stats) {
+    stats.innerHTML = (content.about?.stats || []).map((s) => `
+      <div class="stat"><span class="stat__value">${s.value}</span><span class="stat__label">${s.label}</span></div>
+    `).join("");
+  }
+  const toggle = document.getElementById("about-toggle");
+  const more = document.getElementById("about-more");
+  if (toggle && more) {
+    toggle.addEventListener("click", () => {
+      const expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      more.hidden = expanded;
+      toggle.textContent = expanded ? "En savoir plus" : "Réduire";
+    });
+  }
+}
+
+function renderProgram(content) {
+  const grid = document.getElementById("program-grid");
+  if (!grid) return;
+  const items = content.program?.items || [];
+  grid.innerHTML = items.map((it) => `
+    <article class="program-card">
+      <div class="program-card__meta">
+        <span class="program-card__time">${it.time}</span>
+        <span class="badge-status ${it.status === "confirme" ? "badge-status--ok" : "badge-status--soon"}">${it.status === "confirme" ? "Confirmé" : "Bientôt"}</span>
+      </div>
+      <h3 class="program-card__title">${it.title}</h3>
+      <p class="program-card__desc">${it.description}</p>
+    </article>
+  `).join("");
+}
+
+function renderPasses(content) {
+  const grid = document.getElementById("pass-grid");
+  if (!grid) return;
+  grid.innerHTML = (content.passes || []).map((p) => `
+    <article class="pass-card pass-card--${p.id}">
+      <div class="pass-card__head">
+        <div>
+          <h3 class="pass-card__name">${p.name}</h3>
+          <p class="pass-card__people">${p.people}</p>
+        </div>
+        <span class="badge-status badge-status--ok">Disponible</span>
+      </div>
+      <div class="pass-card__price">${p.price.toLocaleString("fr-FR")} <small>F CFA</small></div>
+      <ul class="pass-card__includes">
+        ${(p.includes || []).map((i) => `<li>${i}</li>`).join("")}
+      </ul>
+      <a class="btn btn--primary" href="/billetterie.html?pass=${p.id}">Choisir ce pass</a>
+    </article>
+  `).join("");
+}
+
+function renderTicketInfo(content) {
+  const info = document.getElementById("ticket-info");
+  if (info) {
+    info.innerHTML = (content.ticketInfo?.items || []).map((it) => `
+      <div class="info-card"><h3>${it.title}</h3><p>${it.text}</p></div>
+    `).join("");
+  }
+  const flow = document.getElementById("ticket-flow");
+  if (flow) {
+    flow.innerHTML = (content.ticketFlow?.steps || []).map((s, i) => `
+      <li class="step"><span class="step__num">${i + 1}</span><div><strong>${s.title}</strong><p>${s.text}</p></div></li>
+    `).join("");
+  }
+}
+
+function renderInstitutions(content) {
+  const root = document.getElementById("institutions-mini");
+  if (!root) return;
+  root.innerHTML = (content.institutions || []).map((inst) => `
+    <div class="inst-mini">
+      <div class="inst-mini__logo">${inst.logo ? `<img src="${inst.logo}" alt="Logo ${inst.name}" loading="lazy" decoding="async" width="52" height="52">` : `<span style="font-size:.65rem;color:var(--muted);font-weight:700">À venir</span>`}</div>
+      <div>
+        <div class="inst-mini__name">${inst.name}</div>
+        <div class="inst-mini__full">${inst.fullName}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderSponsors(content) {
+  const root = document.getElementById("sponsor-feature");
+  const f = content.sponsors?.featured;
+  if (!root || !f) return;
+  const link = f.url ? `<a class="btn btn--ghost btn--sm" href="${f.url}" target="_blank" rel="noopener noreferrer">Page Facebook</a>` : `<span class="badge-status badge-status--soon">Lien Facebook à confirmer</span>`;
+  root.innerHTML = `
+    <div class="sponsor-feature__logo"><img src="${f.logo}" alt="Logo ${f.name}" loading="lazy" decoding="async" width="96" height="96"></div>
+    <div>
+      <p class="sponsor-feature__label">Sponsor confirmé</p>
+      <h3 class="sponsor-feature__name">${f.name}</h3>
+      <p class="sponsor-feature__text">${f.text}</p>
+    </div>
+    <div>${link}</div>
+  `;
+}
+
+function renderFaq(content) {
+  const root = document.getElementById("home-faq");
+  if (!root) return;
+  const items = (content.faq || []).slice(0, 5);
+  root.innerHTML = items.map((item, i) => {
+    const id = `faq-h-${i}`;
+    return `
+      <div class="accordion__item">
+        <button class="accordion__trigger" id="${id}-q" aria-expanded="false" aria-controls="${id}-a">
+          <span>${item.q}</span>
+          ${icon("plus")}
+        </button>
+        <div class="accordion__panel" id="${id}-a" role="region" aria-labelledby="${id}-q" hidden>
+          <p>${item.a}</p>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+export function initHome(content) {
+  renderMarquee(content);
+  renderAnchorNav(content);
+  renderFacts(content);
+  renderAbout(content);
+  renderProgram(content);
+  renderPasses(content);
+  renderTicketInfo(content);
+  renderInstitutions(content);
+  renderSponsors(content);
+  renderFaq(content);
+  initCountdown(content.event?.date || "2026-12-19");
+}

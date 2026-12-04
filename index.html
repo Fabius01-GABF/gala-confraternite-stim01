@@ -11,6 +11,7 @@
   <meta property="og:title" content="Gala de Confraternité des STIM, Édition 1.0">
   <meta property="og:description" content="19 décembre 2026. Dress code traditionnel. Pass dès 6 000 F CFA. Tous STIM, une même soirée.">
   <meta property="og:image" content="/assets/affiches/FULL.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/Autography.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
@@ -19,51 +20,271 @@
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/floating-tickets.css">
 </head>
-<body>
+<body class="page-home">
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__mark">STIM <span>1.0</span></div>
+      <div class="loader__bar"><span></span></div>
+    </div>
+  </div>
+
   <div data-mount-header></div>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marquee-track"></div>
+  </div>
+
+  <nav class="anchor-nav" aria-label="Sections de l’accueil">
+    <div class="container anchor-nav__inner" id="anchor-nav"></div>
+  </nav>
+
   <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <p class="eyebrow">Phase 1 — Fondations</p>
-        <h1>Base du site <span class="gold-text">livrée</span></h1>
-        <p class="lead">L’arborescence, le design system, le contenu centralisé et le gabarit sont en place. Cette page sert de point d’entrée temporaire pendant la construction par phases.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem;">
-          <a class="btn btn--primary" href="/guide-composants.html">Voir le guide composants</a>
-          <a class="btn btn--ghost" href="/billetterie.html">Page billetterie (squelette)</a>
+    <!-- HERO -->
+    <section class="hero" id="accueil">
+      <div class="container hero__grid">
+        <div class="hero__content" data-reveal>
+          <p class="eyebrow hero__eyebrow"><span class="tag" style="margin-right:.25rem">Édition 1.0</span> 19 décembre 2026</p>
+          <h1 class="hero__title">
+            <span class="line">Gala de</span>
+            <span class="line gold-text">Confraternité</span>
+            <span class="line">des STIM</span>
+          </h1>
+          <p class="hero__signature script">Tous STIM, une même soirée.</p>
+          <p class="lead hero__lead">La première rencontre officielle qui rassemble les étudiants des filières scientifiques et techniques dans une même soirée.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
+            <a class="btn btn--ghost" href="/j-y-serai.html">Créer mon affiche</a>
+          </div>
+          <div class="countdown" id="countdown" aria-live="polite" aria-label="Compte à rebours avant le gala">
+            <div class="countdown__unit"><span class="countdown__value" data-count="days">--</span><span class="countdown__label">Jours</span></div>
+            <div class="countdown__unit"><span class="countdown__value" data-count="hours">--</span><span class="countdown__label">Heures</span></div>
+            <div class="countdown__unit"><span class="countdown__value" data-count="minutes">--</span><span class="countdown__label">Minutes</span></div>
+            <div class="countdown__unit"><span class="countdown__value" data-count="seconds">--</span><span class="countdown__label">Secondes</span></div>
+          </div>
+          <div class="hero__meta">
+            <div><strong>Date</strong><br>Samedi 19 décembre 2026</div>
+            <div><strong>Lieu</strong><br>À venir</div>
+            <div><strong>Dress code</strong><br>Traditionnel</div>
+          </div>
+        </div>
+        <div class="hero__visual" data-reveal>
+          <div class="hero__image-wrap">
+            <span class="hero__edition-tag">Édition 1.0</span>
+            <div class="hero__badge">
+              <div class="date-badge" aria-label="19 décembre 2026">
+                <span class="date-badge__month">DÉC.</span>
+                <span class="date-badge__day">19</span>
+                <span class="date-badge__year">2026</span>
+              </div>
+            </div>
+            <img src="/assets/images/hero-portrait.png" alt="Portrait en tenue traditionnelle pour le Gala de Confraternité des STIM" width="1200" height="1500" fetchpriority="high" decoding="async">
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- FACTS -->
+    <section class="facts" aria-label="Informations clés">
       <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">État de la phase 1</p>
-          <h2>Ce qui est prêt</h2>
+        <div class="facts__grid" id="facts-grid"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="a-propos">
+      <div class="container split">
+        <div data-reveal>
+          <p class="eyebrow">À propos</p>
+          <h2>Une première soirée pour rassembler les <span class="gold-text">STIM</span></h2>
+          <p class="lead" style="margin-top:1rem">Le Gala de Confraternité des STIM est la première rencontre officielle qui rassemble, dans une même soirée, les étudiants des filières scientifiques et techniques de nos établissements.</p>
+          <div class="about-more" id="about-more" hidden>
+            <p>Il est porté par les Bureaux de Sections Fédérales d’Entités, avec l’ambition de créer un rendez-vous annuel de rencontre, de culture et de réseau.</p>
+            <p>La soirée mettra en valeur la fraternité entre étudiants, le savoir-faire, l’élégance du traditionnel et la fierté d’appartenir aux STIM.</p>
+          </div>
+          <button class="btn btn--ghost btn--sm" type="button" id="about-toggle" aria-expanded="false" aria-controls="about-more" style="margin-top:1.25rem">En savoir plus</button>
         </div>
-        <div class="grid-3">
-          <div class="card">
-            <h3 class="card__title">Design system</h3>
-            <p class="card__text">Tokens, typographies, couleurs, boutons, cartes, tickets, formulaires, accordéon, dialogue, grille et états de base.</p>
+        <div class="about-side" data-reveal>
+          <blockquote class="quote-card">
+            <p class="script gold-text">Tous STIM, une même soirée.</p>
+            <footer>Les Bureaux de Sections Fédérales d’Entités</footer>
+          </blockquote>
+          <div class="stats" id="about-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAM -->
+    <section class="section section--alt" id="programme">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">01 — Programme</p>
+          <h2>Le déroulé de la <span class="gold-text">soirée</span></h2>
+          <p class="lead">Le programme sera annoncé progressivement. Aucune heure n’est inventée : chaque temps fort sera confirmé par le comité.</p>
+        </div>
+        <div class="program-grid" id="program-grid" data-reveal></div>
+        <div class="section-cta" data-reveal>
+          <a class="btn btn--ghost" href="/programme.html">Voir la page programme</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSES -->
+    <section class="section" id="pass">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">02 — Pass</p>
+          <h2>Choisis ta <span class="gold-text">formule</span></h2>
+          <p class="lead">Trois pass pour vivre l’Édition 1.0. Les détails de chaque formule seront précisés avant l’ouverture définitive des ventes.</p>
+        </div>
+        <div class="pass-grid" id="pass-grid" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- TICKET INFO + FLOW -->
+    <section class="section section--alt" id="ton-ticket">
+      <div class="container">
+        <div class="grid-2" style="gap:2rem;align-items:start">
+          <div data-reveal>
+            <p class="eyebrow">Ton ticket</p>
+            <h2>Simple à <span class="gold-text">l’entrée</span></h2>
+            <p class="lead" style="margin-bottom:1.5rem">Chaque pass est pensé pour un accès clair le jour du gala.</p>
+            <div class="info-cards" id="ticket-info"></div>
           </div>
-          <div class="card">
-            <h3 class="card__title">Contenu centralisé</h3>
-            <p class="card__text"><code>content.json</code> contient les faits établis, les sections, les pass, la FAQ, les sponsors et les états « à venir ».</p>
-          </div>
-          <div class="card">
-            <h3 class="card__title">Gabarit</h3>
-            <p class="card__text">En-tête sticky, navigation mobile, pied de page, lien d’évitement, tickets flottants et scripts partagés.</p>
+          <div data-reveal>
+            <p class="eyebrow">Du clic au ticket</p>
+            <h2>Comment ça <span class="gold-text">marche</span></h2>
+            <p class="lead" style="margin-bottom:1.5rem">Un parcours simple, du choix du pass à la confirmation.</p>
+            <ol class="steps" id="ticket-flow"></ol>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--alt">
+    <!-- J'Y SERAI -->
+    <section class="section" id="j-y-serai">
+      <div class="container split">
+        <div data-reveal>
+          <p class="eyebrow">04 — J’y serai</p>
+          <h2>Crée ton affiche et montre que tu <span class="gold-text">y seras</span></h2>
+          <p class="lead" style="margin-top:1rem">Ajoute ta photo, écris ton nom, télécharge ton affiche et partage-la avec ton entourage.</p>
+          <ol class="steps" style="margin:1.5rem 0">
+            <li class="step"><span class="step__num">1</span><div><strong>Importe ta photo</strong><p class="muted" style="font-size:.9rem">Depuis ta galerie ou ton appareil.</p></div></li>
+            <li class="step"><span class="step__num">2</span><div><strong>Ajuste et écris ton nom</strong><p class="muted" style="font-size:.9rem">Cadre, zoom et nom en direct.</p></div></li>
+            <li class="step"><span class="step__num">3</span><div><strong>Télécharge ton affiche</strong><p class="muted" style="font-size:.9rem">PNG 1080 × 1080, prêt à partager.</p></div></li>
+          </ol>
+          <a class="btn btn--primary" href="/j-y-serai.html">Créer mon affiche</a>
+        </div>
+        <div data-reveal>
+          <div class="poster-preview">
+            <img src="/assets/affiches/J_Y_SERAI.jpg" alt="Aperçu du modèle d’affiche J’y serai" loading="lazy" decoding="async" width="1080" height="1080">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRESS CODE -->
+    <section class="section section--alt" id="dress-code">
+      <div class="container split">
+        <div data-reveal>
+          <div class="poster-preview poster-preview--soft">
+            <img src="/assets/images/hero-portrait.png" alt="Exemple de tenue traditionnelle" loading="lazy" decoding="async" width="1200" height="1500">
+          </div>
+        </div>
+        <div data-reveal>
+          <p class="eyebrow">03 — Dress code</p>
+          <h2>Traditionnel, avec <span class="gold-text">élégance</span></h2>
+          <p class="lead" style="margin-top:1rem">Le gala célèbre l’identité culturelle. La tenue traditionnelle est de mise pour tous les participants.</p>
+          <ul class="check-list" style="margin:1.5rem 0">
+            <li>Privilégie une tenue traditionnelle soignée et confortable.</li>
+            <li>Valorise les créateurs et tissus locaux : pagne, wax, bazin.</li>
+            <li>Prépare ta photo « J’y serai » avec une lumière claire.</li>
+          </ul>
+          <a class="btn btn--ghost" href="/dress-code.html">Découvrir le dress code</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMITTEE -->
+    <section class="section" id="comite">
       <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Signature validée</p>
-          <h2 class="script gold-text" style="font-size:clamp(2rem,5vw,4rem);">Tous STIM, une même soirée.</h2>
-          <p class="lead">La signature remplace « Devines quoi ? J’y serai. » sur le site. La fonctionnalité de génération d’affiche conserve le nom « J’y serai » comme demandé dans la référence, sauf indication contraire.</p>
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">05 — Comité</p>
+          <h2>Porté par les <span class="gold-text">Bureaux de Sections</span></h2>
+          <p class="lead">Le Gala de Confraternité des STIM est organisé par les Bureaux de Sections Fédérales d’Entités. La composition détaillée du comité sera publiée prochainement.</p>
+        </div>
+        <div class="committee-teaser" data-reveal>
+          <div class="card card--soft">
+            <span class="badge-status badge-status--soon" style="width:fit-content;margin-bottom:.75rem">À venir</span>
+            <h3 class="card__title">Liste du comité en cours de publication</h3>
+            <p class="card__text">Les pôles, noms, fonctions et contacts seront ajoutés dès validation par le comité.</p>
+            <div style="margin-top:1.25rem"><a class="btn btn--ghost btn--sm" href="/comite.html">Voir la page comité</a></div>
+          </div>
+          <div class="institutions-mini" id="institutions-mini"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPONSORS -->
+    <section class="section section--alt" id="sponsors">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">06 — Sponsors et partenaires</p>
+          <h2>Ils soutiennent la <span class="gold-text">première édition</span></h2>
+          <p class="lead">Les partenaires accompagnent la rencontre des futurs ingénieurs et techniciens du pays.</p>
+        </div>
+        <div class="sponsor-feature" data-reveal id="sponsor-feature"></div>
+        <div class="sponsor-call card" data-reveal style="margin-top:1.5rem">
+          <div>
+            <p class="eyebrow" style="margin-bottom:.5rem">Appel aux partenaires</p>
+            <h3 class="h3">Associez votre marque à l’Édition 1.0</h3>
+            <p class="muted" style="margin-top:.5rem;max-width:58ch">Associez votre marque à la première édition d’un rendez-vous qui fédère les futurs ingénieurs et techniciens du pays.</p>
+          </div>
+          <a class="btn btn--primary" href="/sponsors.html#devenir-partenaire">Devenir partenaire</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="infos">
+      <div class="container split">
+        <div data-reveal>
+          <p class="eyebrow">07 — Infos</p>
+          <h2>Questions <span class="gold-text">fréquentes</span></h2>
+          <p class="lead" style="margin-top:1rem">Les réponses essentielles sur les pass, le dress code, le lieu et l’affiche personnalisée.</p>
+          <div style="margin-top:1.5rem"><a class="btn btn--ghost" href="/faq.html">Voir toute la FAQ</a></div>
+        </div>
+        <div data-reveal>
+          <div class="accordion" id="home-faq" data-accordion></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT TEASER -->
+    <section class="section section--alt" id="contact-teaser">
+      <div class="container" data-reveal>
+        <div class="cta-banner">
+          <div>
+            <p class="eyebrow" style="margin-bottom:.5rem">Contact</p>
+            <h2>Une question ? <span class="gold-text">Écris-nous</span></h2>
+            <p class="muted" style="margin-top:.5rem">Billetterie, partenariat, presse ou information générale.</p>
+          </div>
+          <div class="cta-banner__actions">
+            <a class="btn btn--primary" href="https://wa.me/2290162382449" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn--ghost" href="/contact.html">Formulaire de contact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section final-cta">
+      <div class="container final-cta__inner" data-reveal>
+        <p class="script gold-text final-cta__script">Tous STIM, une même soirée.</p>
+        <h2>On y va ? <span class="gold-text">J’y serai.</span></h2>
+        <p class="lead" style="margin:1rem auto 2rem;max-width:48ch">Réserve ton pass, prépare ta tenue traditionnelle et crée ton affiche pour annoncer ta présence.</p>
+        <div class="hero__actions" style="justify-content:center">
+          <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
+          <a class="btn btn--ghost" href="/j-y-serai.html">Créer mon affiche</a>
         </div>
       </div>
     </section>
@@ -72,11 +293,20 @@
   <div data-mount-footer></div>
 
   <script type="module">
-    import { loadContent, mountShell } from "/js/main.js";
+    import { loadContent, mountShell, initAccordions, initReveal } from "/js/main.js";
     import { mountFloatingTickets } from "/js/floating-tickets.js";
+    import { initHome } from "/js/home.js";
     const content = await loadContent();
+    // Loader: brief, non-blocking, skipped on reduced motion
+    const loader = document.getElementById('loader');
+    const hideLoader = () => loader?.classList.add('is-done');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) hideLoader();
+    else setTimeout(hideLoader, 900);
     mountShell(content);
     mountFloatingTickets(content);
+    initHome(content);
+    initAccordions();
+    initReveal();
   </script>
 </body>
 </html>
