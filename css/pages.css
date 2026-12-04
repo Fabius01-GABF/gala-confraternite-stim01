@@ -57,10 +57,43 @@
 .fact__note { font-size: 0.82rem; color: var(--muted); }
 
 .countdown { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-.countdown__unit { min-width: 72px; padding: 0.85rem 0.75rem; text-align: center; background: rgba(255,255,255,0.03); border: 1px solid var(--line-soft); border-radius: 12px; }
-.countdown__value { display: block; font-size: 1.7rem; font-weight: 800; color: var(--or-clair); line-height: 1; font-variant-numeric: tabular-nums; }
-.countdown__label { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 0.35rem; }
+.countdown__unit {
+  position: relative; min-width: 76px; padding: 1rem 0.85rem; text-align: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(245,166,35,0.03));
+  border: 1px solid rgba(245,166,35,.22); border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.08);
+  overflow: hidden;
+}
+.countdown__unit::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(245,166,35,.18) 50%, transparent 80%);
+  transform: translateX(-140%); animation: countdownShine 4.5s ease-in-out infinite;
+}
+.countdown__unit::after {
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--or), transparent); opacity: .7;
+}
+.countdown__value {
+  display: block; font-size: clamp(1.8rem,3vw,2.2rem); font-weight: 800; color: var(--or-clair); line-height: 1;
+  font-variant-numeric: tabular-nums; text-shadow: 0 0 24px rgba(245,166,35,.22);
+  transition: transform .25s ease, text-shadow .25s ease;
+}
+.countdown__label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.45rem; }
 .countdown__message { font-weight: 700; color: var(--or-clair); font-size: 1.1rem; padding: 0.75rem 0; }
+.countdown--enhanced .countdown__unit.is-tick .countdown__value { animation: countdownTick .45s cubic-bezier(.2,.8,.2,1); }
+.countdown--enhanced .countdown__unit.is-tick { border-color: rgba(245,166,35,.45); box-shadow: 0 12px 34px rgba(245,166,35,.12), inset 0 1px 0 rgba(255,255,255,.1); }
+@keyframes countdownTick {
+  0% { transform: translateY(0) scale(1); filter: brightness(1); }
+  35% { transform: translateY(-2px) scale(1.06); filter: brightness(1.25); text-shadow: 0 0 28px rgba(245,166,35,.45); }
+  100% { transform: translateY(0) scale(1); filter: brightness(1); }
+}
+@keyframes countdownShine {
+  0%,55% { transform: translateX(-140%); }
+  100% { transform: translateX(140%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .countdown__unit::before, .countdown--enhanced .countdown__unit.is-tick .countdown__value { animation: none !important; }
+}
 
 .split { display: grid; gap: 2.5rem; align-items: center; }
 @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 4rem; } }

@@ -5,12 +5,28 @@ function fmt(n) { return String(n).padStart(2, "0"); }
 export function initCountdown(targetDate) {
   const root = document.getElementById("countdown");
   if (!root) return;
+  root.classList.add("countdown--enhanced");
   const target = new Date(targetDate + "T18:00:00+01:00").getTime();
   const els = {
     days: root.querySelector('[data-count="days"]'),
     hours: root.querySelector('[data-count="hours"]'),
     minutes: root.querySelector('[data-count="minutes"]'),
     seconds: root.querySelector('[data-count="seconds"]'),
+  };
+  const prev = {};
+  const setVal = (key, val) => {
+    const el = els[key];
+    if (!el) return;
+    const v = fmt(val);
+    if (prev[key] === v) return;
+    prev[key] = v;
+    el.textContent = v;
+    const unit = el.closest(".countdown__unit");
+    if (unit) {
+      unit.classList.remove("is-tick");
+      void unit.offsetWidth;
+      unit.classList.add("is-tick");
+    }
   };
   const render = () => {
     const now = Date.now();
@@ -21,15 +37,14 @@ export function initCountdown(targetDate) {
       return false;
     }
     const s = Math.floor(diff / 1000);
-    els.days.textContent = fmt(Math.floor(s / 86400));
-    els.hours.textContent = fmt(Math.floor((s % 86400) / 3600));
-    els.minutes.textContent = fmt(Math.floor((s % 3600) / 60));
-    els.seconds.textContent = fmt(s % 60);
+    setVal("days", Math.floor(s / 86400));
+    setVal("hours", Math.floor((s % 86400) / 3600));
+    setVal("minutes", Math.floor((s % 3600) / 60));
+    setVal("seconds", s % 60);
     return true;
   };
   if (!render()) return;
-  const tick = () => { if (!render()) return; };
-  const id = setInterval(tick, 1000);
+  const id = setInterval(() => { if (!render()) clearInterval(id); }, 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
   return () => clearInterval(id);
 }

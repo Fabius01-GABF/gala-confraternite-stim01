@@ -163,10 +163,13 @@
 
 /* Section mode: inside billetterie/pass section, not fixed to viewport */
 .floating-tickets--section {
-  position: absolute;
-  right: 0;
-  bottom: 1rem;
+  position: relative;
+  right: auto;
+  bottom: auto;
   z-index: 5;
+  margin: 1.75rem 0 0 auto;
+  width: fit-content;
+  max-width: 100%;
 }
 .floating-tickets--section .floating-tickets__panel {
   position: absolute;

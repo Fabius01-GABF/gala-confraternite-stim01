@@ -1,14 +1,14 @@
 import { icon } from "./main.js";
 
 export function mountFloatingTickets(content, opts = {}) {
-  const path = window.location.pathname;
-  if (path.endsWith("/billetterie.html")) return;
+  const target = opts.target ? (typeof opts.target === "string" ? document.querySelector(opts.target) : opts.target) : null;
+  const inBilletterieSection = !!(target && target.closest && target.closest("#pass, #billetterie, [data-billetterie-section]"));
+  if (!inBilletterieSection) return;
   if (document.querySelector("[data-floating-tickets]")) return;
 
-  const target = opts.target ? (typeof opts.target === "string" ? document.querySelector(opts.target) : opts.target) : null;
   const passes = content.passes || [];
   const root = document.createElement("div");
-  root.className = "floating-tickets" + (target ? " floating-tickets--section" : "");
+  root.className = "floating-tickets floating-tickets--section";
   root.setAttribute("data-floating-tickets", "");
   root.innerHTML = `
     <div class="floating-tickets__visuals" aria-hidden="true">
