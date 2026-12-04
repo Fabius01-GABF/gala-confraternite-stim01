@@ -2,22 +2,67 @@
 <html lang="fr-BJ">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sponsors — Gala des STIM</title>
-  <meta name="description" content="Sponsors et partenaires du Gala de Confraternité des STIM.">
+  <title>Sponsors et partenaires — Gala des STIM</title>
+  <meta name="description" content="Sponsors et partenaires du Gala de Confraternité des STIM. Découvrez la FEUA et les opportunités de partenariat.">
   <meta name="theme-color" content="#1E0804">
-  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/floating-tickets.css">
+  <meta property="og:title" content="Sponsors et partenaires — Gala des STIM">
+  <meta property="og:image" content="/assets/affiches/CALL_SPONSORS_&_PATNERS.jpg">
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css"><link rel="stylesheet" href="/css/floating-tickets.css">
 </head>
 <body>
   <div data-mount-header></div>
   <main id="main">
-    <section class="page-hero"><div class="container"><p class="eyebrow">Sponsors et partenaires</p><h1>Sponsors et <span class="gold-text">partenaires</span></h1><p class="lead">Fiche FEUA, niveaux, appel au sponsoring et formulaire à livrer en Phase 5.</p></div></section>
-    <section class="section"><div class="container"><div class="card" style="max-width:760px"><span class="badge-status badge-status--soon" style="margin-bottom:.75rem;width:fit-content">À venir / en construction</span><p class="card__text">Cette section sera complétée lors des phases suivantes, conformément au document de référence. Aucune donnée factice ne sera ajoutée.</p><div style="margin-top:1.25rem"><a class="btn btn--ghost" href="/index.html">Retour à l’accueil</a></div></div></div></section>
+    <section class="page-hero"><div class="container"><p class="eyebrow">Sponsors et partenaires</p><h1>Soutenir la <span class="gold-text">première édition</span></h1><p class="lead">Les partenaires accompagnent la rencontre des futurs ingénieurs et techniciens du pays. Associez votre marque à l’Édition 1.0.</p></div></section>
+
+    <section class="section"><div class="container">
+      <div class="section__head"><p class="eyebrow">Sponsor confirmé</p><h2>FEUA</h2></div>
+      <div class="sponsor-feature" id="featured-sponsor"></div>
+    </section>
+
+    <section class="section section--alt"><div class="container">
+      <div class="section__head"><p class="eyebrow">Niveaux de partenariat</p><h2>Des espaces <span class="gold-text">ouverts</span></h2><p class="lead">Les emplacements ci-dessous sont disponibles. Ils seront remplacés par les partenaires confirmés.</p></div>
+      <div class="info-grid info-grid--2" id="sponsor-levels"></div>
+    </section>
+
+    <section class="section" id="devenir-partenaire"><div class="container contact-grid">
+      <div>
+        <p class="eyebrow">Devenir partenaire</p>
+        <h2>Associez votre marque au <span class="gold-text">Gala STIM</span></h2>
+        <p class="lead" style="margin:1rem 0 1.5rem">Associez votre marque à la première édition d’un rendez-vous qui fédère les futurs ingénieurs et techniciens du pays.</p>
+        <div class="card card--soft" style="margin-bottom:1.25rem"><h3 class="card__title">Dossier de sponsoring</h3><p class="card__text">Le dossier complet est en cours de finalisation. En attendant, contactez le comité pour recevoir les informations de partenariat.</p></div>
+        <img src="/assets/affiches/CALL_SPONSORS_&_PATNERS.jpg" alt="Visuel appel aux sponsors et partenaires" loading="lazy" decoding="async" style="border-radius:14px;border:1px solid var(--line-soft);width:100%">
+      </div>
+      <div class="form-panel">
+        <h3 class="h3" style="margin-bottom:1rem">Demande de partenariat</h3>
+        <form id="partner-form" class="form-grid" novalidate>
+          <div class="field"><label for="org">Organisation / entreprise</label><input class="input" id="org" name="organization" required><p class="field__error" data-error-for="organization"></p></div>
+          <div class="field"><label for="pname">Nom du contact</label><input class="input" id="pname" name="name" required><p class="field__error" data-error-for="name"></p></div>
+          <div class="field"><label for="pemail">E-mail</label><input class="input" id="pemail" name="email" type="email" required><p class="field__error" data-error-for="email"></p></div>
+          <div class="field"><label for="pphone">Téléphone</label><input class="input" id="pphone" name="phone" inputmode="tel"><p class="field__error" data-error-for="phone"></p></div>
+          <div class="field"><label for="level">Niveau souhaité</label><select class="input" id="level" name="level"><option>Sponsor principal</option><option>Sponsor or</option><option>Sponsor argent</option><option>Partenaire</option><option>Partenaire média</option><option>À discuter</option></select></div>
+          <div class="field"><label for="pmsg">Message</label><textarea class="input" id="pmsg" name="message" required></textarea><p class="field__error" data-error-for="message"></p></div>
+          <div class="field field--hp" aria-hidden="true"><label for="company">Entreprise</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
+          <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><button class="btn btn--primary" type="submit">Envoyer la demande</button><span class="gen-status" data-form-status aria-live="polite"></span></div>
+        </form>
+      </div>
+    </div></section>
   </main>
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
     import { mountFloatingTickets } from "/js/floating-tickets.js";
+    import { bindSimpleForm, validateEmail, validatePhone } from "/js/forms.js";
     const content = await loadContent(); mountShell(content); mountFloatingTickets(content);
+    const f = content.sponsors?.featured;
+    document.getElementById('featured-sponsor').innerHTML = `
+      <div class="sponsor-feature__logo"><img src="${f.logo}" alt="Logo ${f.name}" width="96" height="96"></div>
+      <div><p class="sponsor-feature__label">Sponsor confirmé</p><h3 class="sponsor-feature__name">${f.name}</h3><p class="sponsor-feature__text">${f.text}</p></div>
+      <div>${f.url ? `<a class="btn btn--ghost btn--sm" href="${f.url}" target="_blank" rel="noopener noreferrer">Page Facebook</a>` : `<span class="badge-status badge-status--soon">Lien Facebook à confirmer</span>`}</div>`;
+    const levels = content.sponsors?.levels || [];
+    document.getElementById('sponsor-levels').innerHTML = levels.map(l => `
+      <div class="card"><h3 class="card__title">${l.name}</h3><p class="card__text">${(l.items && l.items.length) ? l.items.map(i=>i.name).join(', ') : 'Emplacement disponible — votre logo ici.'}</p></div>
+    `).join('');
+    bindSimpleForm(document.getElementById('partner-form'), { required:['organization','name','email','message'], validators:{email:validateEmail,phone:validatePhone}, subject:'Demande partenariat Gala STIM' });
   </script>
 </body>
 </html>

@@ -3,21 +3,39 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Actualités — Gala des STIM</title>
-  <meta name="description" content="Actualités du Gala de Confraternité des STIM.">
+  <meta name="description" content="Actualités et annonces du Gala de Confraternité des STIM.">
   <meta name="theme-color" content="#1E0804">
-  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/floating-tickets.css">
+  <meta property="og:title" content="Actualités — Gala des STIM">
+  <meta property="og:image" content="/assets/affiches/FULL.jpg">
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css"><link rel="stylesheet" href="/css/floating-tickets.css">
 </head>
 <body>
   <div data-mount-header></div>
   <main id="main">
-    <section class="page-hero"><div class="container"><p class="eyebrow">Actualités</p><h1>Les <span class="gold-text">actualités</span></h1><p class="lead">Liste d’annonces à livrer en Phase 5. Aucune actualité publiée pour le moment.</p></div></section>
-    <section class="section"><div class="container"><div class="card" style="max-width:760px"><span class="badge-status badge-status--soon" style="margin-bottom:.75rem;width:fit-content">À venir / en construction</span><p class="card__text">Cette section sera complétée lors des phases suivantes, conformément au document de référence. Aucune donnée factice ne sera ajoutée.</p><div style="margin-top:1.25rem"><a class="btn btn--ghost" href="/index.html">Retour à l’accueil</a></div></div></div></section>
+    <section class="page-hero"><div class="container"><p class="eyebrow">Actualités</p><h1>Les dernières <span class="gold-text">annonces</span></h1><p class="lead">Suivez les annonces officielles du comité : lieu, programme, billetterie et partenaires.</p></div></section>
+    <section class="section"><div class="container">
+      <div id="news-list"></div>
+      <div class="card" style="max-width:760px">
+        <span class="badge-status badge-status--soon" style="width:fit-content;margin-bottom:.75rem">Aucune actualité publiée</span>
+        <h2 class="h3">Les annonces arrivent bientôt</h2>
+        <p class="muted" style="margin-top:.5rem">Le comité publiera ici les confirmations officielles (lieu, programme, partenaires). En attendant, inscris-toi aux alertes ou contacte-nous.</p>
+        <div style="margin-top:1.25rem;display:flex;gap:.75rem;flex-wrap:wrap">
+          <a class="btn btn--primary" href="/lieu.html">Être alerté du lieu</a>
+          <a class="btn btn--ghost" href="/contact.html">Contacter le comité</a>
+        </div>
+      </div>
+    </div></section>
   </main>
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
     import { mountFloatingTickets } from "/js/floating-tickets.js";
     const content = await loadContent(); mountShell(content); mountFloatingTickets(content);
+    const items = content.news?.items || [];
+    if (items.length) {
+      document.getElementById('news-list').innerHTML = `<div class="list-cards">${items.map(n=>`<article class="card"><p class="eyebrow">${n.date||''}</p><h2 class="card__title">${n.title}</h2><p class="card__text">${n.excerpt||''}</p></article>`).join('')}</div>`;
+      document.querySelector('#news-list + .card').style.display = 'none';
+    }
   </script>
 </body>
 </html>

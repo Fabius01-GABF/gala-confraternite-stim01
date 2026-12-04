@@ -3,21 +3,50 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact — Gala des STIM</title>
-  <meta name="description" content="Contacte le comité du Gala de Confraternité des STIM.">
+  <meta name="description" content="Contacte le comité du Gala de Confraternité des STIM. Billetterie, sponsoring, presse ou information générale.">
   <meta name="theme-color" content="#1E0804">
-  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/floating-tickets.css">
+  <meta property="og:title" content="Contact — Gala des STIM">
+  <meta property="og:description" content="Écris au comité du Gala de Confraternité des STIM.">
+  <meta property="og:image" content="/assets/affiches/FULL.jpg">
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css"><link rel="stylesheet" href="/css/floating-tickets.css">
 </head>
 <body>
   <div data-mount-header></div>
   <main id="main">
-    <section class="page-hero"><div class="container"><p class="eyebrow">Contact</p><h1>Nous <span class="gold-text">contacter</span></h1><p class="lead">Formulaire avec validation et champ anti-spam à livrer en Phase 4/5.</p></div></section>
-    <section class="section"><div class="container"><div class="card" style="max-width:760px"><span class="badge-status badge-status--soon" style="margin-bottom:.75rem;width:fit-content">À venir / en construction</span><p class="card__text">Cette section sera complétée lors des phases suivantes, conformément au document de référence. Aucune donnée factice ne sera ajoutée.</p><div style="margin-top:1.25rem"><a class="btn btn--ghost" href="/index.html">Retour à l’accueil</a></div></div></div></section>
+    <section class="page-hero"><div class="container"><p class="eyebrow">Contact</p><h1>Nous <span class="gold-text">contacter</span></h1><p class="lead">Une question sur les pass, le programme ou le partenariat ? Écris-nous.</p></div></section>
+    <section class="section"><div class="container contact-grid">
+      <div class="form-panel">
+        <h2 class="h3" style="margin-bottom:1rem">Envoyer un message</h2>
+        <form id="contact-form" class="form-grid form-grid--2" novalidate>
+          <div class="field"><label for="name">Nom complet</label><input class="input" id="name" name="name" autocomplete="name" required><p class="field__error" data-error-for="name"></p></div>
+          <div class="field"><label for="phone">Téléphone</label><input class="input" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+229 00 00 00 00"><p class="field__error" data-error-for="phone"></p></div>
+          <div class="field full"><label for="email">E-mail</label><input class="input" id="email" name="email" type="email" autocomplete="email" required><p class="field__error" data-error-for="email"></p></div>
+          <div class="field full"><label for="subject">Sujet</label><select class="input" id="subject" name="subject" required><option value="">Choisir…</option><option>Information générale</option><option>Billetterie</option><option>Sponsoring et partenariat</option><option>Presse</option><option>Autre</option></select><p class="field__error" data-error-for="subject"></p></div>
+          <div class="field full"><label for="message">Message</label><textarea class="input" id="message" name="message" required></textarea><p class="field__error" data-error-for="message"></p></div>
+          <div class="field field--hp" aria-hidden="true"><label for="company">Entreprise</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
+          <div class="full" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+            <button class="btn btn--primary" type="submit">Envoyer</button>
+            <span class="gen-status" data-form-status aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+      <div style="display:grid;gap:1rem">
+        <div class="card"><h2 class="card__title">Contact direct</h2><p class="card__text" style="margin-bottom:1rem">Pour une réponse rapide, utilise WhatsApp ou l’appel téléphonique.</p><div style="display:grid;gap:.6rem"><a class="btn btn--ghost" href="tel:+2290162382449">+229 01 62 38 24 49</a><a class="btn btn--primary" href="https://wa.me/2290162382449" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a></div></div>
+        <div class="card card--soft"><h3 class="card__title">Délai de réponse</h3><p class="card__text">Réponse habituelle : à confirmer par le comité. Les demandes de sponsoring sont traitées via la page Sponsors.</p></div>
+      </div>
+    </div></section>
   </main>
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
     import { mountFloatingTickets } from "/js/floating-tickets.js";
+    import { bindSimpleForm, validateEmail, validatePhone } from "/js/forms.js";
     const content = await loadContent(); mountShell(content); mountFloatingTickets(content);
+    bindSimpleForm(document.getElementById('contact-form'), {
+      required: ['name','email','subject','message'],
+      validators: { email: validateEmail, phone: validatePhone },
+      subject: 'Contact site Gala STIM'
+    });
   </script>
 </body>
 </html>

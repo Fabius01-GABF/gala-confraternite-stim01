@@ -3,21 +3,51 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Galerie — Gala des STIM</title>
-  <meta name="description" content="Galerie du Gala de Confraternité des STIM.">
+  <meta name="description" content="Galerie visuelle du Gala de Confraternité des STIM.">
   <meta name="theme-color" content="#1E0804">
-  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/floating-tickets.css">
+  <meta property="og:title" content="Galerie — Gala des STIM">
+  <meta property="og:image" content="/assets/affiches/FULL.jpg">
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css"><link rel="stylesheet" href="/css/floating-tickets.css">
+  <style>
+    .gallery-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+    .gallery-item{border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02);cursor:pointer;padding:0;text-align:left}
+    .gallery-item img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform .35s var(--ease)}
+    .gallery-item:hover img{transform:scale(1.02)}
+    .gallery-item__cap{padding:.75rem 1rem;font-size:.85rem;color:var(--muted)}
+    .lightbox{position:fixed;inset:0;z-index:1000;background:rgba(12,3,2,.92);display:none;place-items:center;padding:1.5rem}
+    .lightbox.is-open{display:grid}
+    .lightbox__img{max-width:min(92vw,1100px);max-height:82vh;border-radius:8px}
+    .lightbox__close{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);color:var(--blanc);display:grid;place-items:center;font-size:1.5rem}
+    .lightbox__cap{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);color:var(--beige);font-size:.9rem;text-align:center}
+  </style>
 </head>
 <body>
   <div data-mount-header></div>
   <main id="main">
-    <section class="page-hero"><div class="container"><p class="eyebrow">Galerie</p><h1>La <span class="gold-text">galerie</span></h1><p class="lead">Galerie avec visionneuse à livrer en Phase 5. Contenu à venir.</p></div></section>
-    <section class="section"><div class="container"><div class="card" style="max-width:760px"><span class="badge-status badge-status--soon" style="margin-bottom:.75rem;width:fit-content">À venir / en construction</span><p class="card__text">Cette section sera complétée lors des phases suivantes, conformément au document de référence. Aucune donnée factice ne sera ajoutée.</p><div style="margin-top:1.25rem"><a class="btn btn--ghost" href="/index.html">Retour à l’accueil</a></div></div></div></section>
+    <section class="page-hero"><div class="container"><p class="eyebrow">Galerie</p><h1>Moments & <span class="gold-text">visuels</span></h1><p class="lead">Les visuels officiels de l’Édition 1.0. La galerie s’enrichira au fil des annonces et de l’événement.</p></div></section>
+    <section class="section"><div class="container">
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div></section>
   </main>
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" type="button" id="lightbox-close" aria-label="Fermer">×</button>
+    <img class="lightbox__img" id="lightbox-img" alt="">
+    <p class="lightbox__cap" id="lightbox-cap"></p>
+  </div>
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
     import { mountFloatingTickets } from "/js/floating-tickets.js";
     const content = await loadContent(); mountShell(content); mountFloatingTickets(content);
+    const items = content.gallery?.items || [];
+    const grid = document.getElementById('gallery-grid');
+    grid.innerHTML = items.map((it,i)=>`<button class="gallery-item" type="button" data-i="${i}"><img src="${it.src}" alt="${it.alt}" loading="lazy" decoding="async"><div class="gallery-item__cap">${it.caption||''}</div></button>`).join('');
+    const lb = document.getElementById('lightbox'), img = document.getElementById('lightbox-img'), cap = document.getElementById('lightbox-cap');
+    const close = ()=>{ lb.classList.remove('is-open'); lb.setAttribute('aria-hidden','true'); };
+    grid.addEventListener('click', e => { const b=e.target.closest('[data-i]'); if(!b) return; const it=items[+b.dataset.i]; img.src=it.src; img.alt=it.alt; cap.textContent=it.caption||''; lb.classList.add('is-open'); lb.setAttribute('aria-hidden','false'); document.getElementById('lightbox-close').focus(); });
+    document.getElementById('lightbox-close').addEventListener('click', close);
+    lb.addEventListener('click', e => { if(e.target===lb) close(); });
+    document.addEventListener('keydown', e => { if(e.key==='Escape') close(); });
   </script>
 </body>
 </html>

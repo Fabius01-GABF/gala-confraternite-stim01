@@ -89,6 +89,16 @@ function footerHTML(content) {
           </ul>
         </div>
         <div class="footer-col">
+          <h3>Ressources</h3>
+          <ul>
+            <li><a href="/etablissements.html">Établissements</a></li>
+            <li><a href="/galerie.html">Galerie</a></li>
+            <li><a href="/actualites.html">Actualités</a></li>
+            <li><a href="/telechargements.html">Téléchargements</a></li>
+            <li><a href="/lieu.html">Lieu & accès</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
           <h3>Contact</h3>
           <ul>
             <li><a href="${content.event.contactPhoneHref}">${content.event.contactPhone}</a></li>

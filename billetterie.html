@@ -1,25 +1,170 @@
 ﻿<!doctype html>
 <html lang="fr-BJ">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Billetterie — Gala des STIM</title>
-  <meta name="description" content="Réserve ton pass pour le Gala de Confraternité des STIM. Pass simple, binôme et groupe.">
+  <meta name="description" content="Réserve ton pass pour le Gala de Confraternité des STIM. Pass simple, binôme et groupe, paiement Mobile Money/carte ou manuel.">
   <meta name="theme-color" content="#1E0804">
-  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Billetterie — Gala des STIM">
+  <meta property="og:description" content="Pass simple 6 000 F CFA, binôme 10 000 F CFA, groupe 55 000 F CFA.">
+  <meta property="og:image" content="/assets/affiches/FULL.jpg">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/billetterie.css">
 </head>
 <body>
   <div data-mount-header></div>
   <main id="main">
-    <section class="page-hero"><div class="container"><p class="eyebrow">Billetterie</p><h1>Prendre mon <span class="gold-text">pass</span></h1><p class="lead">La billetterie complète sera livrée en Phase 4. Cette page squelette confirme la navigation et l’absence du ticket flottant sur la page de billetterie.</p></div></section>
-    <section class="section"><div class="container"><div class="grid-3" id="passes-mount"></div></div></section>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Billetterie</p>
+        <h1>Prends ton <span class="gold-text">pass</span></h1>
+        <p class="lead">Choisis ta formule, renseigne tes informations et confirme ta commande. Les moyens de paiement finaux seront confirmés par le comité.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Formules</p>
+          <h2>Trois pass, une même <span class="gold-text">soirée</span></h2>
+        </div>
+        <div class="ticket-cards" id="ticket-cards"></div>
+
+        <div class="flow" id="flow" data-current-step="1">
+          <div class="flow-panel">
+            <div class="flow-steps" aria-label="Étapes d’achat">
+              <span class="flow-step is-active">1. Pass</span>
+              <span class="flow-step">2. Informations</span>
+              <span class="flow-step">3. Paiement</span>
+              <span class="flow-step">4. Confirmation</span>
+            </div>
+
+            <div class="flow-section" data-step="1">
+              <h2 class="h3" style="margin-bottom:.5rem">Choisis tes pass</h2>
+              <p class="muted" style="margin-bottom:1rem;font-size:.92rem">Ajuste les quantités. La limite est de 10 par formule et par commande.</p>
+              <div id="qty-list"></div>
+              <div style="margin-top:1.25rem;display:flex;gap:.75rem;flex-wrap:wrap">
+                <button class="btn btn--primary" type="button" id="to-step-2">Continuer</button>
+              </div>
+            </div>
+
+            <div class="flow-section" data-step="2" hidden>
+              <h2 class="h3" style="margin-bottom:1rem">Tes informations</h2>
+              <form id="buyer-form" class="form-grid form-grid--2" novalidate>
+                <div class="field"><label for="fullname">Nom complet</label><input class="input" id="fullname" name="fullname" autocomplete="name" required><p class="field__error" data-error-for="fullname"></p></div>
+                <div class="field"><label for="phone">Téléphone</label><input class="input" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+229 00 00 00 00" required><p class="field__error" data-error-for="phone"></p></div>
+                <div class="field"><label for="email">E-mail</label><input class="input" id="email" name="email" type="email" autocomplete="email" required><p class="field__error" data-error-for="email"></p></div>
+                <div class="field"><label for="status">Statut</label><select class="input" id="status" name="status" required><option value="">Choisir…</option><option>Étudiant</option><option>Ancien</option><option>Invité</option><option>Autre</option></select><p class="field__error" data-error-for="status"></p></div>
+                <div class="field full"><label for="establishment">Établissement / organisation (optionnel)</label><input class="input" id="establishment" name="establishment" autocomplete="organization"></div>
+                <div id="groupe-fields" class="full" hidden>
+                  <div class="notice notice--warn" style="margin-bottom:1rem"><strong>Pass groupe :</strong> renseigne le responsable et la liste des participants (10 personnes).</div>
+                  <div class="form-grid form-grid--2">
+                    <div class="field"><label for="groupe_lead">Responsable du groupe</label><input class="input" id="groupe_lead" name="groupe_lead"><p class="field__error" data-error-for="groupe_lead"></p></div>
+                    <div class="field full"><label for="groupe_members">Noms des participants (un par ligne)</label><textarea class="input" id="groupe_members" name="groupe_members" rows="5" placeholder="Nom 1&#10;Nom 2&#10;…"></textarea><p class="field__error" data-error-for="groupe_members"></p></div>
+                  </div>
+                </div>
+                <div class="field field--hp" aria-hidden="true"><label for="company">Entreprise</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
+              </form>
+              <div style="margin-top:1.25rem;display:flex;gap:.75rem;flex-wrap:wrap">
+                <button class="btn btn--ghost" type="button" id="back-step-1">Retour</button>
+                <button class="btn btn--primary" type="button" id="to-step-3">Continuer vers le paiement</button>
+              </div>
+            </div>
+
+            <div class="flow-section" data-step="3" hidden>
+              <h2 class="h3" style="margin-bottom:.5rem">Paiement</h2>
+              <p class="muted" style="margin-bottom:1rem;font-size:.92rem">Sélectionne un mode de paiement. En mode simulation, aucun débit réel n’est effectué.</p>
+              <div class="pay-options" role="radiogroup" aria-label="Mode de paiement">
+                <label class="pay-option"><input type="radio" name="payment" value="mtn" checked><div><strong>MTN MoMo</strong><span>Mobile Money — à configurer dans config.js</span></div></label>
+                <label class="pay-option"><input type="radio" name="payment" value="moov"><div><strong>Moov Money</strong><span>Mobile Money — à configurer dans config.js</span></div></label>
+                <label class="pay-option"><input type="radio" name="payment" value="celtiis"><div><strong>Celtiis Cash</strong><span>Mobile Money — à configurer dans config.js</span></div></label>
+                <label class="pay-option"><input type="radio" name="payment" value="card"><div><strong>Carte bancaire</strong><span>Via passerelle locale (FedaPay/KkiaPay) — à configurer</span></div></label>
+                <label class="pay-option"><input type="radio" name="payment" value="manual"><div><strong>Paiement manuel / WhatsApp</strong><span>Confirmation avec le comité, puis ticket enregistré localement</span></div></label>
+              </div>
+              <div class="notice" style="margin-top:1rem"><strong>Note :</strong> Les intégrations de paiement réelles se branchent dans <code>config.js</code> (liens, clés publiques, endpoint). Aucun secret ne doit être placé dans le front-end.</div>
+              <p class="gen-status" id="pay-status" aria-live="polite" style="margin-top:1rem"></p>
+              <div style="margin-top:1.25rem;display:flex;gap:.75rem;flex-wrap:wrap">
+                <button class="btn btn--ghost" type="button" id="back-step-2">Retour</button>
+                <button class="btn btn--primary" type="button" id="pay-btn">Confirmer la commande</button>
+              </div>
+            </div>
+
+            <div class="flow-section" data-step="4" hidden>
+              <div class="ticket-result">
+                <p class="eyebrow" style="margin-bottom:.5rem">Commande enregistrée</p>
+                <h2 class="h3">Ton ticket est prêt</h2>
+                <p class="muted" style="margin-top:.5rem;font-size:.92rem">Conserve cette référence. En production, le ticket sera aussi envoyé par e-mail/WhatsApp après confirmation de paiement.</p>
+                <div style="display:grid;gap:.5rem;margin:1rem 0;font-size:.92rem">
+                  <div><strong>Référence :</strong> <span id="confirm-ref"></span></div>
+                  <div><strong>Total :</strong> <span id="confirm-total"></span></div>
+                </div>
+                <ul id="confirm-items" style="margin:0 0 1rem;padding-left:1.1rem;color:var(--beige);font-size:.9rem"></ul>
+                <div id="confirm-qr" style="width:160px;max-width:100%;background:#fff;padding:.5rem;border-radius:8px"></div>
+                <div style="margin-top:1.25rem;display:flex;gap:.75rem;flex-wrap:wrap">
+                  <a class="btn btn--primary" id="confirm-wa" href="#" target="_blank" rel="noopener noreferrer">Confirmer via WhatsApp</a>
+                  <a class="btn btn--ghost" href="/merci.html">Page de remerciement</a>
+                </div>
+              </div>
+            </div>
+
+            <p class="gen-status" id="flow-status" aria-live="polite" style="margin-top:1rem"></p>
+          </div>
+
+          <aside class="flow-panel summary">
+            <p class="eyebrow" style="margin-bottom:.5rem">Résumé</p>
+            <h2 class="h3">Ta commande</h2>
+            <div class="summary__rows" id="summary-rows"></div>
+            <div class="summary__total"><span>Total</span><span id="summary-total">0 F CFA</span></div>
+            <p class="muted" style="font-size:.8rem;margin-top:1rem">Les prix affichés sont ceux confirmés sur l’affiche officielle. Les détails d’inclusion des pass seront précisés par le comité.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="verification">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Vérification</p>
+          <h2>Vérifier un <span class="gold-text">ticket</span></h2>
+          <p class="lead">Saisis la référence du ticket pour vérifier une commande enregistrée localement sur cet appareil. La vérification serveur sera branchée en Phase 4/B.</p>
+        </div>
+        <div class="verify-box">
+          <form id="verify-form" class="form-grid" novalidate>
+            <div class="field"><label for="verify-ref">Référence ticket</label><input class="input" id="verify-ref" name="ref" placeholder="STIM-..." autocomplete="off"></div>
+            <div><button class="btn btn--ghost" type="submit">Vérifier</button></div>
+          </form>
+          <div id="verify-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head"><p class="eyebrow">Conditions</p><h2>Avant d’<span class="gold-text">acheter</span></h2></div>
+        <div class="grid-3">
+          <div class="card"><h3 class="card__title">Paiement</h3><p class="card__text">Les moyens de paiement actifs seront confirmés avant ouverture définitive. En mode simulation, aucune transaction réelle n’est effectuée.</p></div>
+          <div class="card"><h3 class="card__title">Remboursement / transfert</h3><p class="card__text">La politique de remboursement et de transfert sera publiée par le comité avant la mise en vente définitive.</p></div>
+          <div class="card"><h3 class="card__title">Contrôle d’accès</h3><p class="card__text">Présente ton ticket (référence/QR code) à l’accueil. Une pièce d’identité peut être demandée selon les conditions finales.</p></div>
+        </div>
+      </div>
+    </section>
   </main>
+
   <div data-mount-footer></div>
+
+  <script src="/js/vendor/qrcode.min.js"></script>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    const content = await loadContent(); mountShell(content);
-    document.getElementById('passes-mount').innerHTML = content.passes.map(p => `
-      <article class="ticket ticket--${p.id}"><span class="ticket__name">${p.name}</span><div class="ticket__price">${p.price.toLocaleString('fr-FR')} <span>F CFA</span></div><div class="ticket__meta">${p.people}</div><div class="ticket__perf"><span class="muted" style="font-size:.82rem">Détails en Phase 4</span><span class="tag">À venir</span></div></article>
-    `).join('');
+    import { initBilletterie } from "/js/billetterie.js";
+    const content = await loadContent();
+    mountShell(content);
+    initBilletterie(content);
   </script>
 </body>
 </html>

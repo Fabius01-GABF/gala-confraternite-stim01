@@ -172,3 +172,10 @@ textarea.input { min-height: 130px; resize: vertical; }
 .dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
 .dialog__close { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--beige); }
 .dialog__close:hover { color: var(--blanc); background: rgba(255,255,255,0.06); }
+
+/* Notice / status (shared) */
+.notice { padding:1rem; border-radius:12px; font-size:.9rem; border:1px solid var(--line-soft); background:rgba(255,255,255,.02); color:var(--beige); }
+.notice--warn { border-color:rgba(245,166,35,.35); background:rgba(245,166,35,.05); }
+.gen-status { min-height: 1.4em; font-size: 0.85rem; color: var(--beige); }
+.gen-status.is-error { color: #ff8a80; }
+.gen-status.is-ok { color: #8fe07a; }

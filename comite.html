@@ -5,19 +5,48 @@
   <title>Comité — Gala des STIM</title>
   <meta name="description" content="Le comité d’organisation du Gala de Confraternité des STIM.">
   <meta name="theme-color" content="#1E0804">
-  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/floating-tickets.css">
+  <meta property="og:title" content="Comité — Gala des STIM">
+  <meta property="og:image" content="/assets/affiches/FULL.jpg">
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css"><link rel="stylesheet" href="/css/floating-tickets.css">
 </head>
 <body>
   <div data-mount-header></div>
   <main id="main">
-    <section class="page-hero"><div class="container"><p class="eyebrow">Comité d’organisation</p><h1>Comité <span class="gold-text">d’organisation</span></h1><p class="lead">Grille par pôles alimentée par content.json à livrer en Phase 5.</p></div></section>
-    <section class="section"><div class="container"><div class="card" style="max-width:760px"><span class="badge-status badge-status--soon" style="margin-bottom:.75rem;width:fit-content">À venir / en construction</span><p class="card__text">Cette section sera complétée lors des phases suivantes, conformément au document de référence. Aucune donnée factice ne sera ajoutée.</p><div style="margin-top:1.25rem"><a class="btn btn--ghost" href="/index.html">Retour à l’accueil</a></div></div></div></section>
+    <section class="page-hero"><div class="container"><p class="eyebrow">Comité d’organisation</p><h1>Les équipes derrière l’<span class="gold-text">Édition 1.0</span></h1><p class="lead">Le Gala de Confraternité des STIM est porté par les Bureaux de Sections Fédérales d’Entités. La composition détaillée sera publiée après validation.</p></div></section>
+
+    <section class="section"><div class="container">
+      <div class="notice notice--warn" style="margin-bottom:1.5rem"><strong>Liste en cours de publication.</strong> Les noms, fonctions et contacts seront ajoutés dès validation par le comité. Aucun nom fictif n’est affiché.</div>
+      <div class="info-grid info-grid--2" id="committee-poles"></div>
+    </div></section>
+
+    <section class="section section--alt"><div class="container split">
+      <div>
+        <p class="eyebrow">Contact comité</p>
+        <h2>Une question pour l’<span class="gold-text">organisation</span> ?</h2>
+        <p class="lead" style="margin-top:1rem">Pour toute demande liée à l’organisation, la billetterie ou le partenariat, passe par les canaux officiels.</p>
+      </div>
+      <div class="card">
+        <div style="display:grid;gap:.75rem">
+          <a class="btn btn--ghost" href="tel:+2290162382449">+229 01 62 38 24 49</a>
+          <a class="btn btn--primary" href="https://wa.me/2290162382449" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="btn btn--ghost" href="/contact.html">Formulaire de contact</a>
+        </div>
+      </div>
+    </div></section>
   </main>
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
     import { mountFloatingTickets } from "/js/floating-tickets.js";
     const content = await loadContent(); mountShell(content); mountFloatingTickets(content);
+    const poles = content.committee?.poles || [];
+    document.getElementById('committee-poles').innerHTML = poles.map(p => `
+      <div class="card">
+        <h3 class="card__title">${p.name}</h3>
+        ${p.members && p.members.length
+          ? `<ul class="simple-list" style="margin-top:1rem">${p.members.map(m=>`<li><strong>${m.name}</strong><br><span class="muted" style="font-size:.85rem">${m.role||''}</span></li>`).join('')}</ul>`
+          : `<p class="card__text" style="margin-top:.5rem"><span class="badge-status badge-status--soon">À confirmer</span></p><p class="card__text">Composition à publier.</p>`}
+      </div>`).join('');
   </script>
 </body>
 </html>

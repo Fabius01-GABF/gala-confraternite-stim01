@@ -3,21 +3,36 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Établissements — Gala des STIM</title>
-  <meta name="description" content="Établissements représentés au Gala de Confraternité des STIM.">
+  <meta name="description" content="Les établissements représentés au Gala de Confraternité des STIM.">
   <meta name="theme-color" content="#1E0804">
-  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/floating-tickets.css">
+  <meta property="og:title" content="Établissements — Gala des STIM">
+  <meta property="og:image" content="/assets/affiches/FULL.jpg">
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css"><link rel="stylesheet" href="/css/floating-tickets.css">
 </head>
 <body>
   <div data-mount-header></div>
   <main id="main">
-    <section class="page-hero"><div class="container"><p class="eyebrow">Établissements</p><h1>Les <span class="gold-text">établissements</span></h1><p class="lead">Cartes établissements à livrer en Phase 5.</p></div></section>
-    <section class="section"><div class="container"><div class="card" style="max-width:760px"><span class="badge-status badge-status--soon" style="margin-bottom:.75rem;width:fit-content">À venir / en construction</span><p class="card__text">Cette section sera complétée lors des phases suivantes, conformément au document de référence. Aucune donnée factice ne sera ajoutée.</p><div style="margin-top:1.25rem"><a class="btn btn--ghost" href="/index.html">Retour à l’accueil</a></div></div></div></section>
+    <section class="page-hero"><div class="container"><p class="eyebrow">Établissements</p><h1>Les établissements <span class="gold-text">représentés</span></h1><p class="lead">Le gala fédère les étudiants des filières STIM. Les informations d’établissement sont publiées dès confirmation.</p></div></section>
+    <section class="section"><div class="container">
+      <div class="logo-grid" id="institutions-grid"></div>
+    </div></section>
   </main>
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
     import { mountFloatingTickets } from "/js/floating-tickets.js";
     const content = await loadContent(); mountShell(content); mountFloatingTickets(content);
+    const grid = document.getElementById('institutions-grid');
+    grid.innerHTML = (content.institutions||[]).map(inst => `
+      <article class="logo-card">
+        <div class="logo-card__img">
+          ${inst.logo ? `<img src="${inst.logo}" alt="Logo ${inst.name}" loading="lazy" decoding="async" width="120" height="72">` : `<span class="badge-status badge-status--soon">Logo à venir</span>`}
+        </div>
+        <div class="logo-card__name">${inst.name}</div>
+        <div class="logo-card__meta">${inst.fullName}</div>
+        <p class="muted" style="font-size:.82rem;line-height:1.45">${inst.description}</p>
+        ${inst.url ? `<a class="btn btn--ghost btn--sm" href="${inst.url}" target="_blank" rel="noopener noreferrer">Site officiel</a>` : `<span class="muted" style="font-size:.78rem">Lien officiel à confirmer</span>`}
+      </article>`).join('');
   </script>
 </body>
 </html>

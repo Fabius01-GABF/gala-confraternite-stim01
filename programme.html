@@ -5,19 +5,48 @@
   <title>Programme — Gala des STIM</title>
   <meta name="description" content="Le programme du Gala de Confraternité des STIM sera annoncé progressivement.">
   <meta name="theme-color" content="#1E0804">
-  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/floating-tickets.css">
+  <meta property="og:title" content="Programme — Gala des STIM">
+  <meta property="og:image" content="/assets/affiches/FULL.jpg">
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css"><link rel="stylesheet" href="/css/floating-tickets.css">
 </head>
 <body>
   <div data-mount-header></div>
   <main id="main">
-    <section class="page-hero"><div class="container"><p class="eyebrow">Programme</p><h1>Le <span class="gold-text">programme</span></h1><p class="lead">Chronologie détaillée, filtres et export calendrier à livrer en Phase 5.</p></div></section>
-    <section class="section"><div class="container"><div class="card" style="max-width:760px"><span class="badge-status badge-status--soon" style="margin-bottom:.75rem;width:fit-content">À venir / en construction</span><p class="card__text">Cette section sera complétée lors des phases suivantes, conformément au document de référence. Aucune donnée factice ne sera ajoutée.</p><div style="margin-top:1.25rem"><a class="btn btn--ghost" href="/index.html">Retour à l’accueil</a></div></div></div></section>
+    <section class="page-hero"><div class="container"><p class="eyebrow">Programme</p><h1>Le déroulé de la <span class="gold-text">soirée</span></h1><p class="lead">Le programme sera annoncé progressivement. Aucune heure n’est inventée : chaque temps fort sera confirmé par le comité.</p></div></section>
+
+    <section class="section"><div class="container">
+      <div class="notice notice--warn" style="margin-bottom:1.5rem"><strong>Programme en cours de confirmation.</strong> Les horaires et intervenants seront publiés dès validation.</div>
+      <div class="timeline" id="program-timeline"></div>
+      <div class="section-cta" style="margin-top:2rem;display:flex;gap:.75rem;flex-wrap:wrap">
+        <a class="btn btn--ghost" href="#" id="add-calendar" aria-disabled="true">Ajouter au calendrier (à confirmer)</a>
+        <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
+      </div>
+    </div></section>
+
+    <section class="section section--alt"><div class="container">
+      <div class="section__head"><p class="eyebrow">Invités</p><h2>Invités et <span class="gold-text">intervenants</span></h2><p class="lead">Les noms seront annoncés progressivement. Aucun invité fictif n’est affiché.</p></div>
+      <div class="info-grid info-grid--2">
+        <div class="card"><span class="badge-status badge-status--soon" style="width:fit-content;margin-bottom:.75rem">À venir</span><h3 class="card__title">Invités d’honneur</h3><p class="card__text">Annonces à venir après confirmation du comité.</p></div>
+        <div class="card"><span class="badge-status badge-status--soon" style="width:fit-content;margin-bottom:.75rem">À venir</span><h3 class="card__title">Intervenants & animations</h3><p class="card__text">Le détail des temps forts sera publié progressivement.</p></div>
+      </div>
+    </div></section>
   </main>
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
     import { mountFloatingTickets } from "/js/floating-tickets.js";
     const content = await loadContent(); mountShell(content); mountFloatingTickets(content);
+    const items = content.program?.items || [];
+    document.getElementById('program-timeline').innerHTML = items.map(it => `
+      <article class="timeline__item">
+        <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+          <span class="timeline__time">${it.time}</span>
+          <span class="badge-status ${it.status==='confirme'?'badge-status--ok':'badge-status--soon'}">${it.status==='confirme'?'Confirmé':'Bientôt'}</span>
+          <span class="tag">${it.category || 'Programme'}</span>
+        </div>
+        <h3 class="timeline__title">${it.title}</h3>
+        <p class="timeline__desc">${it.description}</p>
+      </article>`).join('');
   </script>
 </body>
 </html>

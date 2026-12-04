@@ -1,0 +1,46 @@
+/* Billetterie */
+.ticket-cards { display:grid; gap:1.25rem; }
+@media (min-width:860px){ .ticket-cards{ grid-template-columns:repeat(3,1fr);} }
+.tcard { --pc:var(--or); background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)); border:1px solid var(--line-soft); border-top:3px solid var(--pc); border-radius:var(--radius); padding:1.5rem; display:flex; flex-direction:column; gap:1rem; }
+.tcard--simple{--pc:var(--pass-simple)} .tcard--binome{--pc:var(--pass-binome)} .tcard--groupe{--pc:var(--pass-groupe)}
+.tcard__name{font-size:1.2rem;font-weight:800}.tcard__people{font-size:.85rem;color:var(--muted)}
+.tcard__price{font-size:2rem;font-weight:800;line-height:1}.tcard__price small{font-size:.85rem;color:var(--muted);font-weight:600}
+.tcard__list{display:grid;gap:.45rem;flex:1}.tcard__list li{font-size:.9rem;color:var(--beige);padding-left:1rem;position:relative}.tcard__list li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--pc)}
+.tcard .btn{width:100%}
+
+/* Purchase flow */
+.flow { display:grid; gap:2rem; margin-top:2.5rem; }
+@media (min-width:980px){ .flow{ grid-template-columns:minmax(0,1fr) 360px; align-items:start; } }
+.flow-panel { border:1px solid var(--line-soft); border-radius:var(--radius); background:rgba(255,255,255,.02); padding:1.5rem; }
+.flow-steps { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.5rem; }
+.flow-step { padding:.45rem .8rem; border-radius:999px; font-size:.75rem; font-weight:700; color:var(--muted); border:1px solid var(--line-soft); }
+.flow-step.is-active { color:var(--bordeaux); background:linear-gradient(90deg,var(--or-clair),var(--or)); border-color:transparent; }
+.flow-step.is-done { color:var(--or-clair); border-color:rgba(245,166,35,.35); }
+.flow-section[hidden]{display:none !important}
+.qty-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--line-soft); }
+.qty-row:last-child{border-bottom:0}
+.qty-name{font-weight:700}.qty-meta{font-size:.82rem;color:var(--muted)}
+.qty-ctrl { display:inline-flex; align-items:center; gap:.5rem; }
+.qty-btn { width:40px; height:40px; border-radius:10px; border:1px solid var(--line-soft); color:var(--blanc); font-size:1.2rem; line-height:1; }
+.qty-btn:hover{border-color:var(--or); color:var(--or-clair)}
+.qty-val { width:2rem; text-align:center; font-weight:800; font-size:1.1rem; font-variant-numeric:tabular-nums; }
+.summary { position:sticky; top:calc(var(--header-h) + 1rem); }
+.summary__rows { display:grid; gap:.65rem; margin:1rem 0; }
+.summary__row { display:flex; justify-content:space-between; gap:1rem; font-size:.92rem; color:var(--beige); }
+.summary__row strong{color:var(--blanc)}
+.summary__total { display:flex; justify-content:space-between; gap:1rem; padding-top:1rem; border-top:1px solid var(--line-soft); font-weight:800; font-size:1.1rem; }
+.summary__total span:last-child{color:var(--or-clair)}
+.form-grid { display:grid; gap:1rem; }
+@media (min-width:720px){ .form-grid--2{ grid-template-columns:1fr 1fr; } }
+.form-grid .full{grid-column:1/-1}
+.notice { padding:1rem; border-radius:12px; font-size:.9rem; border:1px solid var(--line-soft); background:rgba(255,255,255,.02); color:var(--beige); }
+.notice--warn { border-color:rgba(245,166,35,.35); background:rgba(245,166,35,.05); }
+.pay-options { display:grid; gap:.75rem; }
+.pay-option { display:flex; gap:.75rem; align-items:flex-start; padding:1rem; border:1px solid var(--line-soft); border-radius:12px; cursor:pointer; }
+.pay-option:has(input:checked){ border-color:var(--or); background:rgba(245,166,35,.05); }
+.pay-option input{margin-top:.25rem; accent-color:var(--or)}
+.pay-option strong{display:block; font-size:.95rem}
+.pay-option span{font-size:.83rem; color:var(--muted)}
+.verify-box { display:grid; gap:1rem; max-width:560px; }
+.ticket-result { padding:1.25rem; border-radius:12px; border:1px solid rgba(91,211,58,.3); background:rgba(91,211,58,.06); }
+.ticket-result.is-bad { border-color:rgba(229,57,53,.35); background:rgba(229,57,53,.06); }

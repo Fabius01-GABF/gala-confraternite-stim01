@@ -3,21 +3,57 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lieu et accès — Gala des STIM</title>
-  <meta name="description" content="Le lieu du Gala de Confraternité des STIM sera annoncé prochainement.">
+  <meta name="description" content="Le lieu du Gala de Confraternité des STIM sera annoncé prochainement. Inscris-toi pour être alerté.">
   <meta name="theme-color" content="#1E0804">
-  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/floating-tickets.css">
+  <meta property="og:title" content="Lieu et accès — Gala des STIM">
+  <meta property="og:image" content="/assets/affiches/FULL.jpg">
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css"><link rel="stylesheet" href="/css/floating-tickets.css">
 </head>
 <body>
   <div data-mount-header></div>
   <main id="main">
-    <section class="page-hero"><div class="container"><p class="eyebrow">Lieu et accès</p><h1>Lieu et <span class="gold-text">accès</span></h1><p class="lead">Carte et informations d’accès à livrer en Phase 5. Le lieu est actuellement à confirmer.</p></div></section>
-    <section class="section"><div class="container"><div class="card" style="max-width:760px"><span class="badge-status badge-status--soon" style="margin-bottom:.75rem;width:fit-content">À venir / en construction</span><p class="card__text">Cette section sera complétée lors des phases suivantes, conformément au document de référence. Aucune donnée factice ne sera ajoutée.</p><div style="margin-top:1.25rem"><a class="btn btn--ghost" href="/index.html">Retour à l’accueil</a></div></div></div></section>
+    <section class="page-hero"><div class="container"><p class="eyebrow">Lieu et accès</p><h1>Où se déroule le <span class="gold-text">Gala</span> ?</h1><p class="lead">Le lieu sera annoncé très prochainement. Laisse ton contact pour être prévenu en premier.</p></div></section>
+
+    <section class="section"><div class="container split">
+      <div>
+        <div class="map-placeholder" role="img" aria-label="Carte à venir">
+          <div class="map-placeholder__inner">
+            <span class="badge-status badge-status--soon">Lieu à confirmer</span>
+            <p class="h3" style="margin-top:.5rem">Carte disponible après annonce</p>
+            <p class="muted" style="font-size:.9rem">L’adresse, l’itinéraire et les points de repère seront publiés ici.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:1.25rem">
+          <h2 class="card__title">Informations pratiques</h2>
+          <div class="kv" style="margin-top:.75rem">
+            <div class="kv__row"><span>Lieu</span><strong>À venir</strong></div>
+            <div class="kv__row"><span>Adresse</span><strong>À confirmer</strong></div>
+            <div class="kv__row"><span>Heure</span><strong>À confirmer</strong></div>
+            <div class="kv__row"><span>Date</span><strong>Samedi 19 décembre 2026</strong></div>
+          </div>
+        </div>
+        <div class="form-panel">
+          <h3 class="h3" style="margin-bottom:.5rem">Être alerté du lieu</h3>
+          <p class="muted" style="font-size:.9rem;margin-bottom:1rem">Reçois l’annonce dès confirmation par le comité.</p>
+          <form id="alert-form" class="form-grid" novalidate>
+            <div class="field"><label for="alert-name">Nom (optionnel)</label><input class="input" id="alert-name" name="name" autocomplete="name"></div>
+            <div class="field"><label for="alert-contact">E-mail ou téléphone</label><input class="input" id="alert-contact" name="contact" required placeholder="ex. nom@email.com ou +229..."><p class="field__error" data-error-for="contact"></p></div>
+            <div class="field field--hp" aria-hidden="true"><label for="company">Entreprise</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
+            <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><button class="btn btn--primary" type="submit">M’alerter</button><span class="gen-status" data-form-status aria-live="polite"></span></div>
+          </form>
+        </div>
+      </div>
+    </div></section>
   </main>
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
     import { mountFloatingTickets } from "/js/floating-tickets.js";
+    import { bindSimpleForm } from "/js/forms.js";
     const content = await loadContent(); mountShell(content); mountFloatingTickets(content);
+    bindSimpleForm(document.getElementById('alert-form'), { required:['contact'], subject:'Alerte lieu Gala STIM' });
   </script>
 </body>
 </html>
