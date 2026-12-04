@@ -164,6 +164,15 @@ function renderSponsors(content) {
     </div>
     <div>${link}</div>
   `;
+  const logosRoot = document.getElementById("sponsor-logos");
+  if (logosRoot) {
+    const all = [];
+    (content.sponsors?.levels || []).forEach(l => (l.items||[]).forEach(i => { if (i.logo) all.push(i); }));
+    logosRoot.innerHTML = all.map(i => `
+      <div class="sponsor-logo" title="${i.name}">
+        <img src="${i.logo}" alt="Logo ${i.name}" loading="lazy" decoding="async" width="120" height="72">
+      </div>`).join("");
+  }
 }
 
 function renderFaq(content) {

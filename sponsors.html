@@ -21,7 +21,7 @@
   <meta name="twitter:description" content="Sponsors et partenaires du Gala de Confraternit? des STIM.">
   <meta name="twitter:image" content="https://gala-stim.example/assets/affiches/CALL_SPONSORS_&_PATNERS.jpg">
   <meta name="theme-color" content="#1E0804">
-  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css"><link rel="stylesheet" href="/css/floating-tickets.css">
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css">
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"></div>
@@ -32,6 +32,10 @@
     <section class="section"><div class="container">
       <div class="section__head"><p class="eyebrow">Sponsor confirmé</p><h2>FEUA</h2></div>
       <div class="sponsor-feature" id="featured-sponsor"></div>
+      <div style="margin-top:2rem">
+        <div class="section__head"><p class="eyebrow">Sponsors et partenaires</p><h2>Ils soutiennent <span class="gold-text">l’édition 1.0</span></h2></div>
+        <div class="sponsor-logos" id="sponsor-logos" style="margin-top:1.25rem"></div>
+      </div>
     </section>
 
     <section class="section section--alt"><div class="container">
@@ -65,15 +69,23 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { mountFloatingTickets } from "/js/floating-tickets.js";
-    import { bindSimpleForm, validateEmail, validatePhone } from "/js/forms.js";
-    const content = await loadContent(); mountShell(content); mountFloatingTickets(content);
-    const f = content.sponsors?.featured;
+import { bindSimpleForm, validateEmail, validatePhone } from "/js/forms.js";
+    const content = await loadContent(); mountShell(content);
+const f = content.sponsors?.featured;
     document.getElementById('featured-sponsor').innerHTML = `
       <div class="sponsor-feature__logo"><img src="${f.logo}" alt="Logo ${f.name}" width="96" height="96"></div>
       <div><p class="sponsor-feature__label">Sponsor confirmé</p><h3 class="sponsor-feature__name">${f.name}</h3><p class="sponsor-feature__text">${f.text}</p></div>
       <div>${f.url ? `<a class="btn btn--ghost btn--sm" href="${f.url}" target="_blank" rel="noopener noreferrer">Page Facebook</a>` : `<span class="badge-status badge-status--soon">Lien Facebook à confirmer</span>`}</div>`;
-    const levels = content.sponsors?.levels || [];
+        const levels = content.sponsors?.levels || [];
+    const logosRoot = document.getElementById('sponsor-logos');
+    if (logosRoot) {
+      const all = [];
+      levels.forEach(l => (l.items||[]).forEach(i => { if (i.logo) all.push(i); }));
+      logosRoot.innerHTML = all.length ? all.map(i => `
+        <div class="sponsor-logo" title="${i.name}">
+          <img src="${i.logo}" alt="Logo ${i.name}" loading="lazy" decoding="async" width="120" height="72">
+        </div>`).join('') : '<p class="muted">D’autres partenaires seront annoncés prochainement.</p>';
+    }
     document.getElementById('sponsor-levels').innerHTML = levels.map(l => `
       <div class="card"><h3 class="card__title">${l.name}</h3><p class="card__text">${(l.items && l.items.length) ? l.items.map(i=>i.name).join(', ') : 'Emplacement disponible — votre logo ici.'}</p></div>
     `).join('');

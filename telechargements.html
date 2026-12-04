@@ -21,7 +21,7 @@
   <meta name="twitter:description" content="Ressources officielles t?l?chargeables du Gala de Confraternit? des STIM.">
   <meta name="twitter:image" content="https://gala-stim.example/assets/affiches/FULL.jpg">
   <meta name="theme-color" content="#1E0804">
-  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css"><link rel="stylesheet" href="/css/floating-tickets.css">
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css">
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"></div>
@@ -35,9 +35,8 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell, icon } from "/js/main.js";
-    import { mountFloatingTickets } from "/js/floating-tickets.js";
-    const content = await loadContent(); mountShell(content); mountFloatingTickets(content);
-    const items = content.downloads || [];
+const content = await loadContent(); mountShell(content);
+const items = content.downloads || [];
     document.getElementById('dl-list').innerHTML = items.map(d => `
       <article class="card" style="display:flex;gap:1rem;align-items:flex-start;justify-content:space-between;flex-wrap:wrap">
         <div>

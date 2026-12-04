@@ -21,7 +21,7 @@
   <meta name="twitter:description" content="D?couvrez le Gala de Confraternit? des STIM, ?dition 1.0 : vision, mission, valeurs et organisateurs.">
   <meta name="twitter:image" content="https://gala-stim.example/assets/affiches/FULL.jpg">
   <meta name="theme-color" content="#1E0804">
-  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css"><link rel="stylesheet" href="/css/floating-tickets.css">
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css">
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"></div>
@@ -80,8 +80,8 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell, initReveal } from "/js/main.js";
-    import { mountFloatingTickets } from "/js/floating-tickets.js";
-    const content = await loadContent(); mountShell(content); mountFloatingTickets(content); initReveal();
+const content = await loadContent(); mountShell(content);
+initReveal();
     document.getElementById('about-stats').innerHTML = (content.about?.stats||[]).map(s=>`<div class="stat"><span class="stat__value">${s.value}</span><span class="stat__label">${s.label}</span></div>`).join('');
   </script>
 </body>

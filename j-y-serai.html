@@ -28,8 +28,7 @@
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/pages.css">
-  <link rel="stylesheet" href="/css/floating-tickets.css">
-  <link rel="stylesheet" href="/css/generator.css">
+<link rel="stylesheet" href="/css/generator.css">
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"></div>
@@ -121,12 +120,10 @@
 
   <script type="module">
     import { loadContent, mountShell, initReveal } from "/js/main.js";
-    import { mountFloatingTickets } from "/js/floating-tickets.js";
-    import { initGenerator } from "/js/generator.js";
+import { initGenerator } from "/js/generator.js";
     const content = await loadContent();
     mountShell(content);
-    mountFloatingTickets(content);
-    initReveal();
+initReveal();
     initGenerator();
   </script>
 </body>

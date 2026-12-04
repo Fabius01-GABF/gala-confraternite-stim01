@@ -21,8 +21,8 @@
   <meta name="twitter:description" content="Galerie visuelle du Gala de Confraternit? des STIM.">
   <meta name="twitter:image" content="https://gala-stim.example/assets/affiches/FULL.jpg">
   <meta name="theme-color" content="#1E0804">
-  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css"><link rel="stylesheet" href="/css/floating-tickets.css">
-  <style>
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css">
+<style>
     .gallery-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
     .gallery-item{border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02);cursor:pointer;padding:0;text-align:left}
     .gallery-item img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform .35s var(--ease)}
@@ -52,9 +52,8 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { mountFloatingTickets } from "/js/floating-tickets.js";
-    const content = await loadContent(); mountShell(content); mountFloatingTickets(content);
-    const items = content.gallery?.items || [];
+const content = await loadContent(); mountShell(content);
+const items = content.gallery?.items || [];
     const grid = document.getElementById('gallery-grid');
     grid.innerHTML = items.map((it,i)=>`<button class="gallery-item" type="button" data-i="${i}"><img src="${it.src}" alt="${it.alt}" loading="lazy" decoding="async"><div class="gallery-item__cap">${it.caption||''}</div></button>`).join('');
     const lb = document.getElementById('lightbox'), img = document.getElementById('lightbox-img'), cap = document.getElementById('lightbox-cap');

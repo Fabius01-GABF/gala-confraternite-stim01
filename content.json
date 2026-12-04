@@ -461,7 +461,26 @@
       },
       {
         "name": "Partenaires",
-        "items": []
+        "items": [
+          {
+            "name": "O Nickel",
+            "logo": "/assets/logos/o-nickel.PNG",
+            "url": "",
+            "status": "confirme"
+          },
+          {
+            "name": "Petiero",
+            "logo": "/assets/logos/petiero.jpeg",
+            "url": "",
+            "status": "confirme"
+          },
+          {
+            "name": "UNSTIM",
+            "logo": "/assets/logos/unstim.png",
+            "url": "",
+            "status": "confirme"
+          }
+        ]
       },
       {
         "name": "Partenaires médias",
