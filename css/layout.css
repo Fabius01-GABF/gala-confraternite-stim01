@@ -89,6 +89,10 @@
   display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
   font-size: 0.82rem; color: rgba(217,185,166,0.6);
 }
+@media (max-width: 719px) {
+  .footer-bottom { flex-direction: column; justify-content: center; text-align: center; gap: .5rem; }
+  .footer-bottom span { width: 100%; text-align: center; }
+}
 .footer-bottom a { color: rgba(217,185,166,0.8); }
 .footer-bottom a:hover { color: var(--or-clair); }
 

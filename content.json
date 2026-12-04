@@ -466,19 +466,28 @@
             "name": "O Nickel",
             "logo": "/assets/logos/o-nickel.PNG",
             "url": "",
-            "status": "confirme"
+            "status": "confirme",
+            "label": "Partenaire confirmé",
+            "text": "Partenaire de l'Édition 1.0 du Gala de Confraternité des STIM.",
+            "urlLabel": ""
           },
           {
             "name": "Petiero",
             "logo": "/assets/logos/petiero.jpeg",
             "url": "",
-            "status": "confirme"
+            "status": "confirme",
+            "label": "Partenaire confirmé",
+            "text": "Partenaire de l'Édition 1.0 du Gala de Confraternité des STIM.",
+            "urlLabel": ""
           },
           {
             "name": "UNSTIM",
             "logo": "/assets/logos/unstim.png",
             "url": "",
-            "status": "confirme"
+            "status": "confirme",
+            "label": "Partenaire confirmé",
+            "text": "Université des Sciences, Technologies, Ingénierie et Mathématiques, cadre des établissements représentés.",
+            "urlLabel": ""
           }
         ]
       },

@@ -81,10 +81,19 @@ const f = content.sponsors?.featured;
     if (logosRoot) {
       const all = [];
       levels.forEach(l => (l.items||[]).forEach(i => { if (i.logo) all.push(i); }));
-      logosRoot.innerHTML = all.length ? all.map(i => `
-        <div class="sponsor-logo" title="${i.name}">
-          <img src="${i.logo}" alt="Logo ${i.name}" loading="lazy" decoding="async" width="120" height="72">
-        </div>`).join('') : '<p class="muted">D’autres partenaires seront annoncés prochainement.</p>';
+      logosRoot.innerHTML = all.length ? all.map(i => {
+        const action = i.url ? `<a class="btn btn--ghost btn--sm" href="${i.url}" target="_blank" rel="noopener noreferrer">${i.urlLabel || "Voir"}</a>` : `<span class="badge-status badge-status--soon">Lien à confirmer</span>`;
+        return `
+        <article class="sponsor-feature sponsor-feature--card">
+          <div class="sponsor-feature__logo"><img src="${i.logo}" alt="Logo ${i.name}" loading="lazy" decoding="async" width="96" height="96"></div>
+          <div>
+            <p class="sponsor-feature__label">${i.label || "Partenaire confirmé"}</p>
+            <h3 class="sponsor-feature__name">${i.name}</h3>
+            <p class="sponsor-feature__text">${i.text || ""}</p>
+          </div>
+          <div>${action}</div>
+        </article>`;
+      }).join('') : '<p class="muted">D’autres partenaires seront annoncés prochainement.</p>';
     }
     document.getElementById('sponsor-levels').innerHTML = levels.map(l => `
       <div class="card"><h3 class="card__title">${l.name}</h3><p class="card__text">${(l.items && l.items.length) ? l.items.map(i=>i.name).join(', ') : 'Emplacement disponible — votre logo ici.'}</p></div>
