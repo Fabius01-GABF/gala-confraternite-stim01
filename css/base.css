@@ -104,10 +104,16 @@ h3, .h3 { font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 700; line-height:
   line-height: 1.3;
 }
 .gold-text {
-  background: linear-gradient(90deg, var(--or-clair), var(--or));
+  background: linear-gradient(110deg, var(--or) 0%, var(--or-clair) 35%, #fff2b2 50%, var(--or-clair) 65%, var(--or) 100%);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: goldShimmer 6s linear infinite;
+}
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
 }
 .grid { display: grid; gap: 1.25rem; }
 

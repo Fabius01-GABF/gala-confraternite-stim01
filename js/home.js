@@ -228,6 +228,21 @@ function renderFaq(content) {
   }).join("");
 }
 
+function initAnchorSpy() {
+  const links = [...document.querySelectorAll(".anchor-nav__link[href^='#']")];
+  if (!links.length || !("IntersectionObserver" in window)) return;
+  const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  if (!sections.length) return;
+  const setActive = (id) => {
+    links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${id}`));
+  };
+  const io = new IntersectionObserver((entries) => {
+    const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    if (visible[0]?.target?.id) setActive(visible[0].target.id);
+  }, { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.4] });
+  sections.forEach((s) => io.observe(s));
+}
+
 export async function initHome(content) {
   renderMarquee(content);
   renderAnchorNav(content);
@@ -240,6 +255,7 @@ export async function initHome(content) {
   renderSponsors(content);
   renderFaq(content);
   initCountdown(content.event?.date || "2026-12-19");
+  initAnchorSpy();
   const passSection = document.querySelector("#pass .container") || document.getElementById("pass");
   if (passSection) {
     const { mountFloatingTickets } = await import("./floating-tickets.js");
