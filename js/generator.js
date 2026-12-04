@@ -1,8 +1,6 @@
 const TEMPLATE_SRC = "/assets/affiches/J_Y_SERAI.jpg";
 const SIZE = 1080;
-// Green zone bounds detected from template (safe inner area)
 const ZONE = { x: 315, y: 433, w: 497, h: 371 };
-// Name box (gold rectangle on template)
 const NAME_BOX = { x: 565, y: 822, w: 361, h: 51 };
 
 const state = {
@@ -73,11 +71,9 @@ function draw() {
   if (!t) return;
 
   ctx.clearRect(0, 0, SIZE, SIZE);
-  // 1) Draw template
   ctx.drawImage(t, 0, 0, SIZE, SIZE);
 
   if (state.img) {
-    // 2) Draw user photo into an offscreen canvas at full size
     const off = document.createElement("canvas");
     off.width = SIZE; off.height = SIZE;
     const o = off.getContext("2d");
@@ -95,7 +91,6 @@ function draw() {
     o.drawImage(state.img, dx, dy, dw, dh);
     o.restore();
 
-    // 3) Chroma key: replace green pixels in the ZONE with user photo pixels
     const tplData = ctx.getImageData(ZONE.x, ZONE.y, ZONE.w, ZONE.h);
     const usrData = o.getImageData(ZONE.x, ZONE.y, ZONE.w, ZONE.h);
     const td = tplData.data;
@@ -108,16 +103,13 @@ function draw() {
         const r = td[i], g = td[i + 1], b = td[i + 2];
         const maxRB = Math.max(r, b);
         const dominance = g - maxRB;
-        // Soft alpha: 0 at low dominance, 1 at strong green
         let alpha = (dominance - 20) / 45;
         alpha = Math.max(0, Math.min(1, alpha));
-        // Only consider greenish pixels
         const greenish = g > 90 && g > r * 0.95;
         if (!greenish) alpha = 0;
 
         if (alpha > 0) {
           let ur = ud[i], ug = ud[i + 1], ub = ud[i + 2];
-          // Darken in bottom gradient area to match template shadow
           if (py > bottomFadeStart) {
             const tFade = (py - bottomFadeStart) / (ZONE.h - bottomFadeStart);
             const darkness = 1 - tFade * 0.72;
@@ -135,7 +127,6 @@ function draw() {
     ctx.putImageData(tplData, ZONE.x, ZONE.y);
   }
 
-  // 4) Draw name in the gold rectangle
   drawName(ctx);
 }
 
@@ -151,14 +142,12 @@ function drawName(ctx) {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = state.nameColor;
-  // Fit font size
   while (size > 14) {
     ctx.font = `800 ${size}px Montserrat, Arial, sans-serif`;
     if (ctx.measureText(text).width <= maxW) break;
     size -= 1;
   }
   ctx.font = `800 ${size}px Montserrat, Arial, sans-serif`;
-  // Subtle shadow for readability
   ctx.shadowColor = state.nameColor === "#FFFFFF" ? "rgba(0,0,0,0.35)" : "rgba(255,255,255,0.15)";
   ctx.shadowBlur = 2;
   ctx.fillText(text, box.x + box.w / 2, box.y + box.h / 2 + 1, maxW);
@@ -192,7 +181,6 @@ async function handleFile(file) {
       const small = await loadImage(c.toDataURL("image/jpeg", 0.92));
       state.img = small; state.imgW = small.naturalWidth; state.imgH = small.naturalHeight;
     } else {
-      // Normalize to Image for consistent drawImage
       if (source instanceof ImageBitmap) {
         const c = document.createElement("canvas");
         c.width = w; c.height = h;
@@ -314,7 +302,7 @@ async function sharePoster() {
         await navigator.share({ files: [file], title: "J’y serai — Gala des STIM", text });
         setStatus("Partage lancé.", "ok"); return;
       }
-    } catch (_) { /* fallback */ }
+    } catch (_) {  }
   }
   try {
     await navigator.clipboard?.writeText(text);

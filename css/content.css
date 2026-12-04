@@ -1,4 +1,4 @@
-﻿/* Content pages */
+﻿
 .prose { max-width: 72ch; }
 .prose p + p, .prose p + ul, .prose ul + p { margin-top: 1rem; }
 .prose ul { padding-left: 1.2rem; list-style: disc; color: var(--beige); }

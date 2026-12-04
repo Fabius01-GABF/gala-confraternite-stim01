@@ -3,7 +3,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--blanc);
   font-family: var(--font-ui);
   font-size: 16px;
@@ -45,14 +45,14 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 .container {
-  width: min(calc(100% - 2rem), var(--max));
+  width: min(calc(100% - clamp(2rem, 6vw, 5rem)), var(--max));
   margin-inline: auto;
 }
 .section {
   padding: var(--section-y) 0;
   position: relative;
 }
-.section--alt { background: var(--bg-soft); }
+.section--alt { background: rgba(44,18,11,0.55); backdrop-filter: blur(0px); }
 .section__head {
   display: grid;
   gap: 0.75rem;

@@ -1,7 +1,4 @@
-/**
- * Configuration centralisée du site Gala de Confraternité des STIM.
- * Modifier ces valeurs pour brancher les services sans toucher aux pages.
- */
+
 export const CONFIG = {
   siteUrl: "https://gala-stim.example",
   contentPath: "/content.json",
@@ -13,14 +10,14 @@ export const CONFIG = {
     email: "contact@gala-stim.bj"
   },
   forms: {
-    mode: "simulate", // simulate | endpoint | mailto
+    mode: "simulate",
     endpoint: "",
     mailto: "contact@gala-stim.bj",
     alertSubject: "Alerte Gala STIM"
   },
   payments: {
-    mode: "simulate", // simulate | external | manual
-    provider: "fedapay", // fedapay | kkiapay | external
+    mode: "simulate",
+    provider: "fedapay",
     publicKey: "",
     currency: "XOF",
     links: {
@@ -31,7 +28,7 @@ export const CONFIG = {
     manualWhatsapp: true
   },
   tickets: {
-    verificationMode: "local", // local | endpoint
+    verificationMode: "local",
     endpoint: ""
   },
   analytics: {

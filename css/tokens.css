@@ -1,5 +1,5 @@
 :root {
-  /* Palette */
+  
   --bordeaux: #1e0804;
   --brun: #2c120b;
   --brun-alt: #35160d;
@@ -14,23 +14,23 @@
   --danger: #e53935;
   --success: #5bd33a;
 
-  /* Pass */
+  
   --pass-simple: #f5a623;
   --pass-binome: #e53935;
   --pass-groupe: #5bd33a;
 
-  /* Surfaces */
+  
   --bg: var(--bordeaux);
   --bg-soft: var(--brun);
   --bg-elev: #3a1a11;
   --shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
 
-  /* Typography */
+  
   --font-ui: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-script: "Autography", "Dancing Script", cursive;
   --font-display: "Signate Grotesk", "Montserrat", system-ui, sans-serif;
 
-  /* Layout */
+  
   --max: 1180px;
   --max-narrow: 760px;
   --radius: 14px;
@@ -38,7 +38,7 @@
   --header-h: 76px;
   --section-y: clamp(4rem, 7vw, 7rem);
 
-  /* Motion */
+  
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur: 280ms;
 }

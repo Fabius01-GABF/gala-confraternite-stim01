@@ -25,6 +25,7 @@
   <script type="application/ld+json" data-seo>{"@context":"https://schema.org","@type":"Event","name":"Gala de Confraternit? des STIM, ?dition 1.0","description":"Le premier Gala de Confraternité des STIM réunit les étudiants et les établissements le 19 décembre 2026. Dress code traditionnel. Pass dès 6 000 F CFA. Crée ton affiche « J’y serai ».","startDate":"2026-12-19","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Lieu à venir","address":{"@type":"PostalAddress","addressCountry":"BJ","addressLocality":"B?nin"}},"image":["https://gala-stim.example/assets/affiches/FULL.jpg"],"organizer":{"@type":"Organization","name":"Les Bureaux de Sections Fédérales d’Entités"},"offers":[{"@type":"Offer","name":"Pass simple","price":"6000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=simple","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Pass bin?me","price":"10000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=binome","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Pass groupe","price":"55000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=groupe","availability":"https://schema.org/InStock"}]}</script>
 </head>
 <body>
+  <div class="site-bg" aria-hidden="true"></div>
   <div data-mount-header></div>
   <main id="main">
     <section class="page-hero"><div class="container"><p class="eyebrow">Programme</p><h1>Le déroulé de la <span class="gold-text">soirée</span></h1><p class="lead">Le programme sera annoncé progressivement. Aucune heure n’est inventée : chaque temps fort sera confirmé par le comité.</p></div></section>
@@ -33,7 +34,7 @@
       <div class="notice notice--warn" style="margin-bottom:1.5rem"><strong>Programme en cours de confirmation.</strong> Les horaires et intervenants seront publiés dès validation.</div>
       <div class="timeline" id="program-timeline"></div>
       <div class="section-cta" style="margin-top:2rem;display:flex;gap:.75rem;flex-wrap:wrap">
-        <a class="btn btn--ghost" href="#" id="add-calendar" aria-disabled="true">Ajouter au calendrier (à confirmer)</a>
+        <span class="btn btn--ghost" aria-disabled="true" style="opacity:.55;pointer-events:none">Ajouter au calendrier (à confirmer)</span>
         <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
       </div>
     </div></section>

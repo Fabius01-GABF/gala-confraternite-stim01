@@ -37,7 +37,6 @@ export async function submitForm(form, { subject = "Formulaire site Gala STIM", 
       setStatus("Ton client e-mail va s’ouvrir pour envoyer le message.", "ok");
       onSuccess?.(data); return { ok: true };
     }
-    // simulate
     await new Promise(r => setTimeout(r, 500));
     console.info("[simulate form]", subject, data);
     setStatus("Message enregistré en mode simulation. Branche un endpoint dans config.js pour l’envoi réel.", "ok");

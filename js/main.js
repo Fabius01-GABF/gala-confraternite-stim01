@@ -1,9 +1,16 @@
 import { CONFIG } from "../config.js";
 
 export async function loadContent() {
-  const res = await fetch(CONFIG.contentPath, { cache: "no-store" });
-  if (!res.ok) throw new Error("Impossible de charger content.json");
-  return res.json();
+  try {
+    const res = await fetch(CONFIG.contentPath, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+  } catch (e) {
+    console.error("Chargement content.json", e);
+    const main = document.getElementById('main');
+    if (main) main.insertAdjacentHTML('afterbegin', '<div class="container" style="padding:1rem 0"><p class="notice notice--warn">Impossible de charger certaines données. Recharge la page ou vérifie ta connexion.</p></div>');
+    return { event:{}, navigation:[], homeAnchors:[], hero:{titleLines:[]}, marquee:{items:[]}, facts:[], about:{stats:[],body:[]}, program:{items:[]}, passes:[], ticketFlow:{steps:[]}, ticketInfo:{items:[]}, dressCode:{tips:[],gallery:[]}, generator:{steps:[],tips:[]}, committee:{poles:[]}, institutions:[], sponsors:{featured:{},levels:[]}, gallery:{items:[]}, news:{items:[]}, downloads:[], faq:[], contact:{subjects:[]}, legal:{}, footer:{note:'',credit:''} };
+  }
 }
 
 const ICONS = {
@@ -169,7 +176,7 @@ export function initAccordions(root = document) {
 }
 
 export function initReveal(root = document) {
-  const items = root.querySelectorAll("[data-reveal]");
+  const items = [...root.querySelectorAll("[data-reveal]")];
   if (!items.length) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) {
@@ -179,7 +186,10 @@ export function initReveal(root = document) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
-  items.forEach((el) => io.observe(el));
+  items.forEach((el, i) => {
+    if (!el.style.getPropertyValue("--reveal-delay")) el.style.setProperty("--reveal-delay", `${(i % 6) * 60}ms`);
+    io.observe(el);
+  });
 }
 
 export function formatPrice(value) {

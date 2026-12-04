@@ -55,7 +55,6 @@ export function mountFloatingTickets(content) {
     if (root.classList.contains("is-open") && !root.contains(e.target)) close();
   });
 
-  // Hide when mobile menu open
   const mobileMenu = document.querySelector("[data-mobile-menu]");
   if (mobileMenu) {
     const obs = new MutationObserver(() => {
@@ -64,7 +63,6 @@ export function mountFloatingTickets(content) {
     obs.observe(mobileMenu, { attributes: true, attributeFilter: ["class"] });
   }
 
-  // Hide when dialog open
   document.addEventListener("dialog:open", () => { root.hidden = true; close(); });
   document.addEventListener("dialog:close", () => {
     const menuOpen = mobileMenu && mobileMenu.classList.contains("is-open");

@@ -5,7 +5,7 @@ function fmt(n) { return String(n).padStart(2, "0"); }
 export function initCountdown(targetDate) {
   const root = document.getElementById("countdown");
   if (!root) return;
-  const target = new Date(targetDate + "T18:00:00+01:00").getTime(); // default 18:00 WAT, à confirmer
+  const target = new Date(targetDate + "T18:00:00+01:00").getTime();
   const els = {
     days: root.querySelector('[data-count="days"]'),
     hours: root.querySelector('[data-count="hours"]'),

@@ -1,4 +1,4 @@
-/* Generator layout */
+
 .gen-layout { display: grid; gap: 2rem; align-items: start; }
 @media (min-width: 980px) { .gen-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); } }
 .gen-preview { background: rgba(255,255,255,0.02); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 1rem; }

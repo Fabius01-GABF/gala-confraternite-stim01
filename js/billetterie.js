@@ -174,7 +174,6 @@ async function handlePayment(content) {
       showConfirmation(order);
       return;
     }
-    // simulate mtn/moov/celtiis/card
     await new Promise(r => setTimeout(r, 700));
     order.paymentStatus = CONFIG.payments.mode === "simulate" ? "simulated" : "pending";
     storeOrder(order);

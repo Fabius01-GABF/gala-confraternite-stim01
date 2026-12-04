@@ -1,4 +1,4 @@
-/* Buttons */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -32,10 +32,8 @@
 .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
 .btn .icon { width: 18px; height: 18px; flex: 0 0 18px; }
 
-/* Icon */
 .icon { width: 24px; height: 24px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Tag / badge */
 .tag {
   display: inline-flex;
   align-items: center;
@@ -61,7 +59,6 @@
 .badge-status--soon { background: rgba(217,185,166,0.12); color: var(--beige); }
 .badge-status--ok { background: rgba(91,211,58,0.12); color: var(--success); }
 
-/* Card */
 .card {
   background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
   border: 1px solid var(--line-soft);
@@ -73,7 +70,6 @@
 .card__title { margin-bottom: 0.5rem; }
 .card__text { color: var(--muted); font-size: 0.95rem; }
 
-/* Date badge */
 .date-badge {
   width: 112px; height: 112px;
   border-radius: 50%;
@@ -89,7 +85,6 @@
 .date-badge__day { font-size: 2.4rem; font-weight: 800; line-height: 1; color: var(--or-clair); }
 .date-badge__year { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; color: var(--beige); }
 
-/* Ticket visual */
 .ticket {
   --ticket-color: var(--or);
   background: linear-gradient(160deg, #3d1d12, #24100a);
@@ -124,7 +119,6 @@
 .ticket--binome { --ticket-color: var(--pass-binome); }
 .ticket--groupe { --ticket-color: var(--pass-groupe); }
 
-/* Form */
 .field { display: grid; gap: 0.45rem; }
 .field label, .field__label { font-size: 0.88rem; font-weight: 600; color: var(--beige); }
 .input, select.input, textarea.input {
@@ -143,7 +137,6 @@ textarea.input { min-height: 130px; resize: vertical; }
 .field__error { font-size: 0.8rem; color: #ff8a80; min-height: 1.2em; }
 .field--hp { position: absolute; left: -9999px; }
 
-/* Accordion */
 .accordion { display: grid; gap: 0.75rem; }
 .accordion__item { border: 1px solid var(--line-soft); border-radius: 12px; background: rgba(255,255,255,0.02); }
 .accordion__trigger {
@@ -156,7 +149,6 @@ textarea.input { min-height: 130px; resize: vertical; }
 .accordion__panel { padding: 0 1.25rem 1.25rem; color: var(--muted); }
 .accordion__panel[hidden] { display: none; }
 
-/* Dialog */
 .dialog-backdrop {
   position: fixed; inset: 0; background: rgba(10, 3, 2, 0.72);
   display: none; align-items: center; justify-content: center;
@@ -173,7 +165,6 @@ textarea.input { min-height: 130px; resize: vertical; }
 .dialog__close { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--beige); }
 .dialog__close:hover { color: var(--blanc); background: rgba(255,255,255,0.06); }
 
-/* Notice / status (shared) */
 .notice { padding:1rem; border-radius:12px; font-size:.9rem; border:1px solid var(--line-soft); background:rgba(255,255,255,.02); color:var(--beige); }
 .notice--warn { border-color:rgba(245,166,35,.35); background:rgba(245,166,35,.05); }
 .gen-status { min-height: 1.4em; font-size: 0.85rem; color: var(--beige); }

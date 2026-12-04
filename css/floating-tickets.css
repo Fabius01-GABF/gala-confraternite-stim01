@@ -71,7 +71,6 @@
 }
 .floating-tickets__all:hover { color: var(--or-clair); }
 
-/* Mobile: bottom bar */
 @media (max-width: 719px) {
   .floating-tickets {
     left: 0; right: 0; bottom: 0;
@@ -91,5 +90,5 @@
     position: fixed; left: 0; right: 0; bottom: 56px;
     max-height: min(70vh, 420px); overflow: auto;
   }
-  body.has-floating-bar { padding-bottom: 56px; }
+  body.has-floating-bar { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
 }
