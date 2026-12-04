@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gala de Confraternité des STIM, Édition 1.0 — 19 décembre 2026</title>
+  <meta name="description" content="Le premier Gala de Confraternité des STIM réunit les étudiants et les établissements le 19 décembre 2026. Dress code traditionnel. Pass dès 6 000 F CFA. Crée ton affiche « J’y serai ».">
+  <meta name="theme-color" content="#1E0804">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_BJ">
+  <meta property="og:title" content="Gala de Confraternité des STIM, Édition 1.0">
+  <meta property="og:description" content="19 décembre 2026. Dress code traditionnel. Pass dès 6 000 F CFA. Tous STIM, une même soirée.">
+  <meta property="og:image" content="/assets/affiches/FULL.jpg">
+  <link rel="preload" href="/assets/fonts/Autography.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/floating-tickets.css">
+</head>
+<body>
+  <div data-mount-header></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Phase 1 — Fondations</p>
+        <h1>Base du site <span class="gold-text">livrée</span></h1>
+        <p class="lead">L’arborescence, le design system, le contenu centralisé et le gabarit sont en place. Cette page sert de point d’entrée temporaire pendant la construction par phases.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem;">
+          <a class="btn btn--primary" href="/guide-composants.html">Voir le guide composants</a>
+          <a class="btn btn--ghost" href="/billetterie.html">Page billetterie (squelette)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">État de la phase 1</p>
+          <h2>Ce qui est prêt</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3 class="card__title">Design system</h3>
+            <p class="card__text">Tokens, typographies, couleurs, boutons, cartes, tickets, formulaires, accordéon, dialogue, grille et états de base.</p>
+          </div>
+          <div class="card">
+            <h3 class="card__title">Contenu centralisé</h3>
+            <p class="card__text"><code>content.json</code> contient les faits établis, les sections, les pass, la FAQ, les sponsors et les états « à venir ».</p>
+          </div>
+          <div class="card">
+            <h3 class="card__title">Gabarit</h3>
+            <p class="card__text">En-tête sticky, navigation mobile, pied de page, lien d’évitement, tickets flottants et scripts partagés.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Signature validée</p>
+          <h2 class="script gold-text" style="font-size:clamp(2rem,5vw,4rem);">Tous STIM, une même soirée.</h2>
+          <p class="lead">La signature remplace « Devines quoi ? J’y serai. » sur le site. La fonctionnalité de génération d’affiche conserve le nom « J’y serai » comme demandé dans la référence, sauf indication contraire.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-mount-footer></div>
+
+  <script type="module">
+    import { loadContent, mountShell } from "/js/main.js";
+    import { mountFloatingTickets } from "/js/floating-tickets.js";
+    const content = await loadContent();
+    mountShell(content);
+    mountFloatingTickets(content);
+  </script>
+</body>
+</html>

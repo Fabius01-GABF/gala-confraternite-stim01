@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide composants — Gala des STIM</title>
+  <meta name="description" content="Guide des composants du site Gala de Confraternité des STIM.">
+  <meta name="theme-color" content="#1E0804">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/floating-tickets.css">
+</head>
+<body>
+  <div data-mount-header></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Design system</p>
+        <h1>Guide <span class="gold-text">composants</span></h1>
+        <p class="lead">Référence visuelle des fondations Phase 1. Les composants ci-dessous seront réutilisés sur toutes les pages.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="guide-block">
+          <p class="guide-block__title">Palette</p>
+          <div class="swatches">
+            <div class="swatch"><span class="swatch__color" style="background:#1E0804"></span><div><div class="swatch__name">Bordeaux</div><div class="swatch__value">#1E0804</div></div></div>
+            <div class="swatch"><span class="swatch__color" style="background:#2C120B"></span><div><div class="swatch__name">Brun</div><div class="swatch__value">#2C120B</div></div></div>
+            <div class="swatch"><span class="swatch__color" style="background:#5A2A17"></span><div><div class="swatch__name">Filet</div><div class="swatch__value">#5A2A17</div></div></div>
+            <div class="swatch"><span class="swatch__color" style="background:#F5A623"></span><div><div class="swatch__name">Or ambre</div><div class="swatch__value">#F5A623</div></div></div>
+            <div class="swatch"><span class="swatch__color" style="background:#FFD93A"></span><div><div class="swatch__name">Jaune or</div><div class="swatch__value">#FFD93A</div></div></div>
+            <div class="swatch"><span class="swatch__color" style="background:#D9B9A6"></span><div><div class="swatch__name">Beige</div><div class="swatch__value">#D9B9A6</div></div></div>
+            <div class="swatch"><span class="swatch__color" style="background:#E53935"></span><div><div class="swatch__name">Pass binôme</div><div class="swatch__value">#E53935</div></div></div>
+            <div class="swatch"><span class="swatch__color" style="background:#5BD33A"></span><div><div class="swatch__name">Pass groupe</div><div class="swatch__value">#5BD33A</div></div></div>
+          </div>
+        </div>
+
+        <div class="guide-block">
+          <p class="guide-block__title">Typographie</p>
+          <div class="grid" style="gap:1.5rem;">
+            <div><p class="muted" style="font-size:.75rem;margin-bottom:.35rem">H1 / Montserrat 800</p><p class="h1">Gala de <span class="gold-text">Confraternité</span></p></div>
+            <div><p class="muted" style="font-size:.75rem;margin-bottom:.35rem">H2 / Montserrat 800</p><p class="h2">Une même soirée</p></div>
+            <div><p class="muted" style="font-size:.75rem;margin-bottom:.35rem">H3 / Montserrat 700</p><p class="h3">Titre de carte</p></div>
+            <div><p class="muted" style="font-size:.75rem;margin-bottom:.35rem">Script / Autography</p><p class="script gold-text" style="font-size:2.4rem">Tous STIM, une même soirée.</p></div>
+            <div><p class="muted" style="font-size:.75rem;margin-bottom:.35rem">Corps / Montserrat 400</p><p class="lead">Le Gala de Confraternité des STIM réunit les étudiants et les établissements dans une même soirée. Texte courant lisible, largeur limitée, interligne confortable.</p></div>
+          </div>
+        </div>
+
+        <div class="guide-block">
+          <p class="guide-block__title">Boutons</p>
+          <div class="guide-row">
+            <a class="btn btn--primary" href="#">Bouton principal</a>
+            <a class="btn btn--ghost" href="#">Bouton secondaire</a>
+            <a class="btn btn--primary btn--sm" href="#">Petit principal</a>
+            <a class="btn btn--ghost btn--sm" href="#">Petit secondaire</a>
+            <button class="btn btn--primary" disabled>Désactivé</button>
+          </div>
+        </div>
+
+        <div class="guide-block">
+          <p class="guide-block__title">Étiquettes et badges</p>
+          <div class="guide-row" style="align-items:center;">
+            <span class="tag">Édition 1.0</span>
+            <span class="tag">À venir</span>
+            <span class="badge-status badge-status--soon">Bientôt</span>
+            <span class="badge-status badge-status--ok">Confirmé</span>
+          </div>
+        </div>
+
+        <div class="guide-block">
+          <p class="guide-block__title">Badge de date</p>
+          <div class="date-badge" aria-label="19 décembre 2026">
+            <span class="date-badge__month">DÉC.</span>
+            <span class="date-badge__day">19</span>
+            <span class="date-badge__year">2026</span>
+          </div>
+        </div>
+
+        <div class="guide-block">
+          <p class="guide-block__title">Cartes</p>
+          <div class="grid-3">
+            <article class="card">
+              <p class="eyebrow" style="margin-bottom:.75rem">Carte</p>
+              <h3 class="card__title">Titre de carte</h3>
+              <p class="card__text">Texte de description sobre. Les cartes servent pour les informations, les établissements et les actualités.</p>
+            </article>
+            <article class="card card--soft">
+              <h3 class="card__title">Carte douce</h3>
+              <p class="card__text">Variante avec fond brun pour les sections alternées ou les contenus secondaires.</p>
+            </article>
+            <article class="card">
+              <span class="badge-status badge-status--soon" style="margin-bottom:.75rem;width:fit-content">À venir</span>
+              <h3 class="card__title">État à confirmer</h3>
+              <p class="card__text">Les données inconnues restent visibles avec un état clair, jamais avec du faux contenu.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="guide-block">
+          <p class="guide-block__title">Tickets</p>
+          <div class="guide-grid">
+            <article class="ticket ticket--simple">
+              <span class="ticket__name">Pass simple</span>
+              <div class="ticket__price">6 000 <span>F CFA</span></div>
+              <div class="ticket__meta">1 personne</div>
+              <div class="ticket__perf"><span class="muted" style="font-size:.82rem">Accès soirée</span><span class="tag">Simple</span></div>
+            </article>
+            <article class="ticket ticket--binome">
+              <span class="ticket__name">Pass binôme</span>
+              <div class="ticket__price">10 000 <span>F CFA</span></div>
+              <div class="ticket__meta">2 personnes</div>
+              <div class="ticket__perf"><span class="muted" style="font-size:.82rem">Accès duo</span><span class="tag">Binôme</span></div>
+            </article>
+            <article class="ticket ticket--groupe">
+              <span class="ticket__name">Pass groupe</span>
+              <div class="ticket__price">55 000 <span>F CFA</span></div>
+              <div class="ticket__meta">Nombre à confirmer</div>
+              <div class="ticket__perf"><span class="muted" style="font-size:.82rem">Accès groupe</span><span class="tag">Groupe</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="guide-block">
+          <p class="guide-block__title">Formulaire</p>
+          <form class="grid-2" onsubmit="event.preventDefault(); this.querySelector('[data-form-msg]').textContent='Simulation : formulaire valide côté interface.';">
+            <div class="field">
+              <label for="g-name">Nom complet</label>
+              <input class="input" id="g-name" name="name" autocomplete="name" placeholder="Ton nom">
+            </div>
+            <div class="field">
+              <label for="g-phone">Téléphone</label>
+              <input class="input" id="g-phone" name="phone" autocomplete="tel" placeholder="+229 00 00 00 00">
+            </div>
+            <div class="field" style="grid-column:1/-1">
+              <label for="g-subject">Sujet</label>
+              <select class="input" id="g-subject"><option>Information générale</option><option>Billetterie</option><option>Sponsoring</option></select>
+            </div>
+            <div class="field" style="grid-column:1/-1">
+              <label for="g-msg">Message</label>
+              <textarea class="input" id="g-msg" placeholder="Ton message"></textarea>
+            </div>
+            <div class="field field--hp" aria-hidden="true"><label for="g-company">Entreprise</label><input id="g-company" name="company" tabindex="-1" autocomplete="off"></div>
+            <div style="grid-column:1/-1;display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+              <button class="btn btn--primary" type="submit">Envoyer</button>
+              <span class="muted" style="font-size:.88rem" data-form-msg aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="guide-block">
+          <p class="guide-block__title">Accordéon</p>
+          <div class="accordion" data-accordion>
+            <div class="accordion__item">
+              <button class="accordion__trigger" id="acc-q1" aria-expanded="false" aria-controls="acc-a1">
+                <span>Comment acheter un pass ?</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <div class="accordion__panel" id="acc-a1" role="region" aria-labelledby="acc-q1" hidden>
+                <p>Rends-toi sur la page Billetterie, choisis ta formule, renseigne tes informations puis suis la procédure de paiement indiquée.</p>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <button class="accordion__trigger" id="acc-q2" aria-expanded="false" aria-controls="acc-a2">
+                <span>Mes photos sont-elles conservées ?</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <div class="accordion__panel" id="acc-a2" role="region" aria-labelledby="acc-q2" hidden>
+                <p>Non. Le générateur traite la photo localement dans ton navigateur. Aucune photo n’est envoyée à un serveur par l’outil.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-block">
+          <p class="guide-block__title">Dialogue</p>
+          <button class="btn btn--ghost" type="button" data-open-demo-dialog>Ouvrir un dialogue</button>
+          <div class="dialog-backdrop" id="demo-dialog" aria-hidden="true">
+            <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="demo-dialog-title">
+              <div class="dialog__head">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:.5rem">Dialogue</p>
+                  <h2 class="h3" id="demo-dialog-title">Exemple accessible</h2>
+                </div>
+                <button class="dialog__close" type="button" data-close-dialog aria-label="Fermer">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+                </button>
+              </div>
+              <p class="muted">Ce dialogue capture le focus, se ferme avec Échap, le bouton fermer ou un clic sur l’arrière-plan.</p>
+              <div style="margin-top:1.25rem"><button class="btn btn--primary" type="button" data-close-dialog>Compris</button></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  <div data-mount-footer></div>
+
+  <script type="module">
+    import { loadContent, mountShell, initAccordions } from "/js/main.js";
+    import { mountFloatingTickets } from "/js/floating-tickets.js";
+    const content = await loadContent();
+    mountShell(content);
+    mountFloatingTickets(content);
+    initAccordions();
+
+    // Demo dialog with focus trap
+    const backdrop = document.getElementById('demo-dialog');
+    const dialog = backdrop.querySelector('.dialog');
+    const openBtn = document.querySelector('[data-open-demo-dialog]');
+    const closeBtns = backdrop.querySelectorAll('[data-close-dialog]');
+    let lastFocus;
+    const getFocusables = () => dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    function openDialog() {
+      lastFocus = document.activeElement;
+      backdrop.classList.add('is-open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      document.dispatchEvent(new CustomEvent('dialog:open'));
+      getFocusables()[0]?.focus();
+    }
+    function closeDialog() {
+      backdrop.classList.remove('is-open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      document.dispatchEvent(new CustomEvent('dialog:close'));
+      lastFocus?.focus();
+    }
+    openBtn.addEventListener('click', openDialog);
+    closeBtns.forEach(b => b.addEventListener('click', closeDialog));
+    backdrop.addEventListener('click', e => { if (e.target === backdrop) closeDialog(); });
+    document.addEventListener('keydown', e => {
+      if (!backdrop.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeDialog(); }
+      if (e.key === 'Tab') {
+        const f = [...getFocusables()];
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  </script>
+</body>
+</html>

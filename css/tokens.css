@@ -1,0 +1,68 @@
+:root {
+  /* Palette */
+  --bordeaux: #1e0804;
+  --brun: #2c120b;
+  --brun-alt: #35160d;
+  --filet: #5a2a17;
+  --or: #f5a623;
+  --or-clair: #ffd93a;
+  --blanc: #ffffff;
+  --beige: #d9b9a6;
+  --muted: rgba(217, 185, 166, 0.78);
+  --line: rgba(245, 166, 35, 0.22);
+  --line-soft: rgba(217, 185, 166, 0.14);
+  --danger: #e53935;
+  --success: #5bd33a;
+
+  /* Pass */
+  --pass-simple: #f5a623;
+  --pass-binome: #e53935;
+  --pass-groupe: #5bd33a;
+
+  /* Surfaces */
+  --bg: var(--bordeaux);
+  --bg-soft: var(--brun);
+  --bg-elev: #3a1a11;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+
+  /* Typography */
+  --font-ui: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Autography", "Dancing Script", cursive;
+  --font-display: "Signate Grotesk", "Montserrat", system-ui, sans-serif;
+
+  /* Layout */
+  --max: 1180px;
+  --max-narrow: 760px;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --header-h: 76px;
+  --section-y: clamp(4rem, 7vw, 7rem);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 280ms;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: local("Montserrat"), local("Montserrat Regular");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Autography";
+  src: url("../assets/fonts/Autography.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Signate Grotesk";
+  src: url("../assets/fonts/SignateGrotesk-Black.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}

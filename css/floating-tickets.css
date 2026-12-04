@@ -1,0 +1,95 @@
+.floating-tickets {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 450;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+.floating-tickets[hidden] { display: none !important; }
+
+.floating-tickets__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0.8rem 1.2rem;
+  background: linear-gradient(90deg, var(--or-clair), var(--or));
+  color: var(--bordeaux);
+  font-weight: 800;
+  font-size: 0.88rem;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(245,166,35,0.3);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.floating-tickets__toggle:hover { transform: translateY(-1px); box-shadow: 0 12px 34px rgba(245,166,35,0.38); }
+.floating-tickets__toggle .icon { width: 18px; height: 18px; }
+
+.floating-tickets__panel {
+  width: min(340px, calc(100vw - 2rem));
+  background: rgba(44, 18, 11, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  display: none;
+}
+.floating-tickets.is-open .floating-tickets__panel { display: block; }
+.floating-tickets__head {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  margin-bottom: 0.85rem; padding: 0 0.25rem;
+}
+.floating-tickets__title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--or); }
+.floating-tickets__close {
+  width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: var(--muted);
+}
+.floating-tickets__close:hover { color: var(--blanc); background: rgba(255,255,255,0.06); }
+.floating-tickets__list { display: grid; gap: 0.6rem; }
+.floating-tickets__item {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  text-align: left;
+  width: 100%;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.floating-tickets__item:hover { border-color: var(--line); background: rgba(255,255,255,0.05); }
+.floating-tickets__item-name { font-size: 0.88rem; font-weight: 700; display: block; }
+.floating-tickets__item-meta { font-size: 0.78rem; color: var(--muted); }
+.floating-tickets__item-price { font-size: 0.88rem; font-weight: 800; color: var(--or-clair); white-space: nowrap; }
+.floating-tickets__item--simple .floating-tickets__item-price { color: var(--pass-simple); }
+.floating-tickets__item--binome .floating-tickets__item-price { color: var(--pass-binome); }
+.floating-tickets__item--groupe .floating-tickets__item-price { color: var(--pass-groupe); }
+.floating-tickets__all {
+  display: block; text-align: center; margin-top: 0.75rem; padding: 0.5rem;
+  font-size: 0.82rem; font-weight: 600; color: var(--beige);
+}
+.floating-tickets__all:hover { color: var(--or-clair); }
+
+/* Mobile: bottom bar */
+@media (max-width: 719px) {
+  .floating-tickets {
+    left: 0; right: 0; bottom: 0;
+    align-items: stretch;
+    padding: 0;
+  }
+  .floating-tickets__toggle {
+    width: 100%; border-radius: 0;
+    justify-content: center; min-height: 56px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.25);
+  }
+  .floating-tickets__panel {
+    width: 100%; max-width: none;
+    border-radius: 20px 20px 0 0;
+    border-bottom: 0;
+    padding: 1.25rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    position: fixed; left: 0; right: 0; bottom: 56px;
+    max-height: min(70vh, 420px); overflow: auto;
+  }
+  body.has-floating-bar { padding-bottom: 56px; }
+}

@@ -1,0 +1,25 @@
+﻿<!doctype html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billetterie — Gala des STIM</title>
+  <meta name="description" content="Réserve ton pass pour le Gala de Confraternité des STIM. Pass simple, binôme et groupe.">
+  <meta name="theme-color" content="#1E0804">
+  <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <div data-mount-header></div>
+  <main id="main">
+    <section class="page-hero"><div class="container"><p class="eyebrow">Billetterie</p><h1>Prendre mon <span class="gold-text">pass</span></h1><p class="lead">La billetterie complète sera livrée en Phase 4. Cette page squelette confirme la navigation et l’absence du ticket flottant sur la page de billetterie.</p></div></section>
+    <section class="section"><div class="container"><div class="grid-3" id="passes-mount"></div></div></section>
+  </main>
+  <div data-mount-footer></div>
+  <script type="module">
+    import { loadContent, mountShell } from "/js/main.js";
+    const content = await loadContent(); mountShell(content);
+    document.getElementById('passes-mount').innerHTML = content.passes.map(p => `
+      <article class="ticket ticket--${p.id}"><span class="ticket__name">${p.name}</span><div class="ticket__price">${p.price.toLocaleString('fr-FR')} <span>F CFA</span></div><div class="ticket__meta">${p.people}</div><div class="ticket__perf"><span class="muted" style="font-size:.82rem">Détails en Phase 4</span><span class="tag">À venir</span></div></article>
+    `).join('');
+  </script>
+</body>
+</html>

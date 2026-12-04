@@ -1,0 +1,280 @@
+{
+  "meta": {
+    "siteName": "Gala de Confraternité des STIM, Édition 1.0",
+    "signature": "Tous STIM, une même soirée.",
+    "edition": "Édition 1.0",
+    "description": "Le premier Gala de Confraternité des STIM réunit les étudiants et les établissements le 19 décembre 2026. Dress code traditionnel. Pass dès 6 000 F CFA. Crée ton affiche « J’y serai ».",
+    "locale": "fr-BJ",
+    "domain": "https://gala-stim.example",
+    "ogImage": "/assets/affiches/FULL.jpg",
+    "themeColor": "#1E0804"
+  },
+  "event": {
+    "name": "Gala de Confraternité des STIM",
+    "edition": "Édition 1.0",
+    "signature": "Tous STIM, une même soirée.",
+    "date": "2026-12-19",
+    "dateLabel": "Samedi 19 décembre 2026",
+    "timeLabel": "Heure à confirmer",
+    "timeStatus": "a_venir",
+    "location": {
+      "name": "Lieu à venir",
+      "status": "a_venir",
+      "address": "Adresse à confirmer",
+      "city": "Bénin",
+      "note": "Le lieu du gala sera annoncé très prochainement. Laisse ton contact pour être prévenu en premier.",
+      "mapQuery": ""
+    },
+    "dressCode": "Traditionnel",
+    "organizers": "Les Bureaux de Sections Fédérales d’Entités",
+    "audience": "Étudiants, anciens, invités, partenaires",
+    "contactPhone": "+229 01 62 38 24 49",
+    "contactPhoneHref": "tel:+2290162382449",
+    "whatsapp": "https://wa.me/2290162382449",
+    "email": "contact@gala-stim.bj",
+    "emailStatus": "a_venir"
+  },
+  "navigation": [
+    { "label": "Accueil", "href": "/index.html", "id": "home" },
+    { "label": "À propos", "href": "/a-propos.html", "id": "about" },
+    { "label": "Programme", "href": "/programme.html", "id": "program" },
+    { "label": "Billetterie", "href": "/billetterie.html", "id": "tickets" },
+    { "label": "Dress code", "href": "/dress-code.html", "id": "dresscode" },
+    { "label": "Lieu", "href": "/lieu.html", "id": "venue" },
+    { "label": "J’y serai", "href": "/j-y-serai.html", "id": "generator" },
+    { "label": "Comité", "href": "/comite.html", "id": "committee" },
+    { "label": "Sponsors", "href": "/sponsors.html", "id": "sponsors" },
+    { "label": "FAQ", "href": "/faq.html", "id": "faq" },
+    { "label": "Contact", "href": "/contact.html", "id": "contact" }
+  ],
+  "homeAnchors": [
+    { "num": "01", "label": "Programme", "href": "#programme" },
+    { "num": "02", "label": "Pass", "href": "#pass" },
+    { "num": "03", "label": "Dress code", "href": "#dress-code" },
+    { "num": "04", "label": "J’y serai", "href": "#j-y-serai" },
+    { "num": "05", "label": "Comité", "href": "#comite" },
+    { "num": "06", "label": "Sponsors", "href": "#sponsors" },
+    { "num": "07", "label": "Infos", "href": "#infos" }
+  ],
+  "hero": {
+    "eyebrow": "Édition 1.0",
+    "titleLines": ["Gala de", "Confraternité", "des STIM"],
+    "highlightWord": "Confraternité",
+    "signature": "Tous STIM, une même soirée.",
+    "subtitle": "La première rencontre officielle qui rassemble les étudiants des filières scientifiques et techniques dans une même soirée.",
+    "ctaPrimary": { "label": "Prendre mon pass", "href": "/billetterie.html" },
+    "ctaSecondary": { "label": "Créer mon affiche", "href": "/j-y-serai.html" },
+    "dateBadge": { "month": "DÉC.", "day": "19", "year": "2026" },
+    "image": "/assets/images/hero-portrait.png",
+    "imageAlt": "Portrait en tenue traditionnelle pour le Gala de Confraternité des STIM"
+  },
+  "marquee": {
+    "items": [
+      "Gala de Confraternité des STIM",
+      "Édition 1.0",
+      "19 décembre 2026",
+      "Dress code traditionnel",
+      "Tous STIM, une même soirée."
+    ]
+  },
+  "facts": [
+    { "label": "Date", "value": "19 décembre 2026", "note": "Samedi", "icon": "calendar" },
+    { "label": "Lieu", "value": "À venir", "note": "Annonce prochaine", "icon": "location", "href": "/lieu.html" },
+    { "label": "Dress code", "value": "Traditionnel", "note": "Tenue de cérémonie", "icon": "dress", "href": "/dress-code.html" },
+    { "label": "Pass", "value": "Dès 6 000 F CFA", "note": "Simple, binôme, groupe", "icon": "ticket", "href": "/billetterie.html" }
+  ],
+  "about": {
+    "title": "Une première soirée pour rassembler les STIM",
+    "lead": "Le Gala de Confraternité des STIM est la première rencontre officielle qui rassemble, dans une même soirée, les étudiants des filières scientifiques et techniques de nos établissements.",
+    "body": [
+      "Il est porté par les Bureaux de Sections Fédérales d’Entités, avec l’ambition de créer un rendez-vous annuel de rencontre, de culture et de réseau.",
+      "La soirée mettra en valeur la fraternité entre étudiants, le savoir-faire, l’élégance du traditionnel et la fierté d’appartenir aux STIM."
+    ],
+    "quote": "Tous STIM, une même soirée.",
+    "stats": [
+      { "value": "4", "label": "Établissements représentés" },
+      { "value": "3", "label": "Formules de pass" },
+      { "value": "1.0", "label": "Première édition" }
+    ],
+    "stimDefinition": "Sciences, Technologies, Ingénierie et Mathématiques"
+  },
+  "program": {
+    "status": "a_venir",
+    "title": "Programme",
+    "intro": "Le déroulé de la soirée sera annoncé progressivement. Inscris-toi aux alertes pour être prévenu dès la publication.",
+    "items": [
+      { "id": "p1", "time": "À confirmer", "title": "Accueil des participants", "description": "Arrivée, installation et premiers échanges.", "status": "bientot", "category": "Accueil" },
+      { "id": "p2", "time": "À confirmer", "title": "Cérémonie d’ouverture", "description": "Ouverture officielle de l’Édition 1.0.", "status": "bientot", "category": "Cérémonie" },
+      { "id": "p3", "time": "À confirmer", "title": "Temps de convivialité", "description": "Dîner, rencontres et moments de partage.", "status": "bientot", "category": "Dîner" },
+      { "id": "p4", "time": "À confirmer", "title": "Animations et clôture", "description": "Spectacles, musique et fin de soirée.", "status": "bientot", "category": "Spectacle" }
+    ]
+  },
+  "passes": [
+    {
+      "id": "simple",
+      "name": "Pass simple",
+      "price": 6000,
+      "currency": "XOF",
+      "priceLabel": "6 000 F CFA",
+      "color": "gold",
+      "people": "1 personne",
+      "includes": ["Accès à la soirée", "Détails à confirmer"],
+      "status": "available",
+      "ticketImage": "/assets/tickets/pass_solo.png"
+    },
+    {
+      "id": "binome",
+      "name": "Pass binôme",
+      "price": 10000,
+      "currency": "XOF",
+      "priceLabel": "10 000 F CFA",
+      "color": "red",
+      "people": "2 personnes",
+      "includes": ["Accès pour deux personnes", "Détails à confirmer"],
+      "status": "available",
+      "ticketImage": "/assets/tickets/pass_binome.jpg"
+    },
+    {
+      "id": "groupe",
+      "name": "Pass groupe",
+      "price": 55000,
+      "currency": "XOF",
+      "priceLabel": "55 000 F CFA",
+      "color": "green",
+      "people": "Nombre de personnes à confirmer",
+      "includes": ["Accès groupe", "Composition à confirmer"],
+      "status": "available",
+      "ticketImage": "/assets/tickets/pass_groupe.jpg"
+    }
+  ],
+  "ticketFlow": {
+    "title": "Du clic au ticket",
+    "steps": [
+      { "title": "Choisis ton pass", "text": "Simple, binôme ou groupe, selon ta formule." },
+      { "title": "Renseigne tes informations", "text": "Nom, contact et informations nécessaires à ta commande." },
+      { "title": "Effectue le paiement", "text": "Mobile Money, carte ou paiement manuel selon la configuration active." },
+      { "title": "Reçois ton ticket", "text": "Un ticket avec numéro et QR code te sera envoyé après confirmation." }
+    ]
+  },
+  "ticketInfo": {
+    "title": "Ton ticket",
+    "items": [
+      { "title": "Identifier", "text": "Chaque ticket porte un numéro unique et le nom de l’acheteur." },
+      { "title": "Entrer", "text": "Le QR code sera présenté à l’accueil le jour de l’événement." },
+      { "title": "Vérifier", "text": "Le ticket est contrôlé à l’entrée et ne peut pas être réutilisé après validation." }
+    ]
+  },
+  "dressCode": {
+    "title": "Dress code : traditionnel",
+    "intro": "Le gala célèbre l’élégance et l’identité culturelle. La tenue traditionnelle est de mise pour tous les participants.",
+    "tips": [
+      "Privilégie une tenue traditionnelle soignée et confortable pour la soirée.",
+      "Valorise les créateurs et tissus locaux : pagne, wax, bazin ou tenue de cérémonie.",
+      "Prépare ta photo « J’y serai » avec une lumière claire et un cadrage centré."
+    ],
+    "gallery": [
+      { "src": "/assets/images/hero-portrait.png", "alt": "Exemple de tenue traditionnelle", "caption": "Élégance traditionnelle" }
+    ]
+  },
+  "generator": {
+    "title": "J’y serai",
+    "intro": "Ajoute ta photo, écris ton nom, télécharge ton affiche et partage-la : montre à tous que tu y seras.",
+    "steps": [
+      "Importe ta photo depuis ta galerie ou ton appareil.",
+      "Ajuste le cadrage et saisis ton nom.",
+      "Télécharge ton affiche en PNG 1080 × 1080."
+    ],
+    "tips": [
+      "Utilise une photo nette, visage centré, avec une lumière de face.",
+      "Évite les arrière-plans trop chargés pour un rendu plus propre.",
+      "Ton nom sera ajusté automatiquement dans la zone prévue."
+    ],
+    "template": "/assets/affiches/J_Y_SERAI.jpg",
+    "outputSize": 1080,
+    "storySize": { "width": 1080, "height": 1920 }
+  },
+  "committee": {
+    "status": "a_venir",
+    "title": "Comité d’organisation",
+    "intro": "Le gala est porté par les Bureaux de Sections Fédérales d’Entités. La liste détaillée du comité sera publiée prochainement.",
+    "poles": [
+      { "name": "Présidence", "members": [] },
+      { "name": "Communication et digital", "members": [] },
+      { "name": "Logistique", "members": [] },
+      { "name": "Sponsoring et partenariats", "members": [] }
+    ]
+  },
+  "institutions": [
+    { "name": "ENSTP", "fullName": "École Nationale Supérieure des Travaux Publics", "logo": "/assets/logos/logo_ENSTP.png", "description": "Établissement de formation en travaux publics et génie civil. Lien officiel à confirmer.", "url": "", "status": "confirme" },
+    { "name": "ENSGEP", "fullName": "École Nationale Supérieure de Génie Énergétique et Procédés", "logo": "/assets/logos/logo_ensgep.jpg", "description": "Établissement de formation en énergie et procédés. Lien officiel à confirmer.", "url": "", "status": "confirme" },
+    { "name": "ENSGMM", "fullName": "ENSGMM", "logo": "/assets/logos/logo_gmm.png", "description": "Nom complet à confirmer. Lien officiel à confirmer.", "url": "", "status": "a_venir" },
+    { "name": "Quatrième établissement", "fullName": "Nom à confirmer", "logo": "", "description": "Le nom et le logo du quatrième établissement seront ajoutés dès confirmation.", "url": "", "status": "a_venir" }
+  ],
+  "sponsors": {
+    "intro": "Ils soutiennent la première édition du Gala de Confraternité des STIM.",
+    "featured": {
+      "name": "FEUA",
+      "logo": "/assets/logos/logo_feua.jpg",
+      "text": "Fédération des Étudiants de l’Université d’Abomey, organisation estudiantine la plus représentative de l’UNSTIM d’Abomey.",
+      "url": "",
+      "urlLabel": "Page Facebook à confirmer",
+      "status": "confirme"
+    },
+    "levels": [
+      { "name": "Sponsor principal", "items": [] },
+      { "name": "Sponsors or", "items": [] },
+      { "name": "Sponsors argent", "items": [] },
+      { "name": "Partenaires", "items": [] },
+      { "name": "Partenaires médias", "items": [] }
+    ],
+    "call": {
+      "title": "Devenir partenaire",
+      "text": "Associez votre marque à la première édition d’un rendez-vous qui fédère les futurs ingénieurs et techniciens du pays. Téléchargez le dossier de sponsoring.",
+      "ctaLabel": "Demander le dossier",
+      "href": "/sponsors.html#devenir-partenaire",
+      "visual": "/assets/affiches/CALL_SPONSORS_&_PATNERS.jpg"
+    }
+  },
+  "gallery": {
+    "status": "a_venir",
+    "items": [
+      { "src": "/assets/affiches/FULL.jpg", "alt": "Affiche officielle du Gala de Confraternité des STIM", "caption": "Affiche officielle" },
+      { "src": "/assets/affiches/BILLETERIE_OUVERTE_.jpg", "alt": "Visuel billetterie ouverte", "caption": "Billetterie" },
+      { "src": "/assets/affiches/CALL_SPONSORS_&_PATNERS.jpg", "alt": "Visuel appel aux sponsors et partenaires", "caption": "Appel aux partenaires" }
+    ]
+  },
+  "news": {
+    "status": "a_venir",
+    "items": []
+  },
+  "downloads": [
+    { "title": "Affiche officielle", "format": "JPG", "size": "À confirmer", "href": "/assets/affiches/FULL.jpg", "description": "Visuel officiel de l’Édition 1.0." },
+    { "title": "Visuel appel aux partenaires", "format": "JPG", "size": "À confirmer", "href": "/assets/affiches/CALL_SPONSORS_&_PATNERS.jpg", "description": "Support de communication pour le sponsoring." },
+    { "title": "Affiche J’y serai", "format": "JPG", "size": "À confirmer", "href": "/assets/affiches/J_Y_SERAI.jpg", "description": "Modèle utilisé par le générateur d’affiche." }
+  ],
+  "faq": [
+    { "q": "Comment acheter un pass ?", "a": "Rends-toi sur la page Billetterie, choisis ta formule, renseigne tes informations puis suis la procédure de paiement indiquée. Si le paiement en ligne n’est pas encore actif, un mode de paiement manuel sera proposé." },
+    { "q": "Puis-je payer par Mobile Money ?", "a": "Le paiement Mobile Money est prévu. Les moyens de paiement exacts seront confirmés par le comité avant l’ouverture définitive des ventes." },
+    { "q": "Que couvre le pass groupe ?", "a": "Le pass groupe couvre un accès groupe à 55 000 F CFA. Le nombre exact de personnes incluses et les avantages détaillés seront confirmés par le comité." },
+    { "q": "Puis-je offrir ou transférer mon ticket ?", "a": "La politique de transfert sera précisée dans les conditions de vente. Avant confirmation, contacte le comité via WhatsApp ou le formulaire de contact." },
+    { "q": "Quelle tenue porter ?", "a": "Le dress code est traditionnel. Les tenues de cérémonie, pagne, wax, bazin et accessoires soignés sont encouragés." },
+    { "q": "Où se déroule le gala ?", "a": "Le lieu sera annoncé prochainement. Inscris-toi aux alertes pour être informé dès la confirmation." },
+    { "q": "Comment obtenir mon affiche personnalisée ?", "a": "Utilise la page J’y serai : importe ta photo, ajuste le cadrage, écris ton nom puis télécharge ton affiche en PNG." },
+    { "q": "Mes photos sont-elles conservées ?", "a": "Non. Le générateur traite ta photo localement dans ton navigateur. Aucune photo n’est envoyée à un serveur par l’outil." }
+  ],
+  "contact": {
+    "intro": "Une question sur les pass, le programme ou le partenariat ? Écris-nous.",
+    "subjects": ["Information générale", "Billetterie", "Sponsoring et partenariat", "Presse", "Autre"],
+    "responseTime": "Réponse habituelle : à confirmer par le comité."
+  },
+  "legal": {
+    "editor": "Bureaux de Sections Fédérales d’Entités — informations légales à compléter.",
+    "hosting": "Hébergement statique à confirmer.",
+    "privacy": "Les données collectées via les formulaires sont limitées aux informations nécessaires au traitement de la demande. La politique complète sera validée par le comité avant mise en ligne définitive.",
+    "terms": "Les conditions de vente et de remboursement seront publiées avant l’ouverture définitive de la billetterie."
+  },
+  "footer": {
+    "note": "Tous STIM, une même soirée.",
+    "credit": "Conçu par GABF Graphika — à valider"
+  }
+}

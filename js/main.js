@@ -1,0 +1,171 @@
+import { CONFIG } from "../config.js";
+
+export async function loadContent() {
+  const res = await fetch(CONFIG.contentPath, { cache: "no-store" });
+  if (!res.ok) throw new Error("Impossible de charger content.json");
+  return res.json();
+}
+
+const ICONS = {
+  calendar: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+  location: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>`,
+  dress: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 3 4-2-2 6v13H7V9L5 3l4 2 3-3z"/></svg>`,
+  ticket: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"/><path d="M9 6v12"/></svg>`,
+  arrow: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
+  plus: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
+  close: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"/></svg>`,
+  menu: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`,
+  phone: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1A19.5 19.5 0 0 1 3.2 8.8 2 2 0 0 1 5.2 6h3a2 2 0 0 1 2 1.7c.1.9.4 1.7.7 2.5a2 2 0 0 1-.5 2.1L9.1 13a16 16 0 0 0 6.9 6.9l.7-1.3a2 2 0 0 1 2.1-.5c.8.3 1.6.6 2.5.7a2 2 0 0 1 1.7 2z"/></svg>`,
+  download: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>`,
+  check: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>`
+};
+export function icon(name) { return ICONS[name] || ""; }
+
+function headerHTML(content, currentPath) {
+  const nav = content.navigation.slice(0, 7);
+  const navLinks = nav.map((item) => {
+    const current = currentPath.endsWith(item.href) ? ' aria-current="page"' : "";
+    return `<a href="${item.href}"${current}>${item.label}</a>`;
+  }).join("");
+  return `
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header" data-header>
+    <div class="container">
+      <a class="brand" href="/index.html" aria-label="Accueil Gala de Confraternité des STIM">
+        <span class="brand__mark">STIM</span>
+        <span class="brand__text">
+          <span class="brand__name">Gala des STIM</span>
+          <span class="brand__sub">Édition 1.0</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">${navLinks}</nav>
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm" href="/billetterie.html">Prendre mon pass</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+          ${icon("menu")}
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
+    <div class="mobile-menu__inner">
+      <nav class="mobile-menu__nav" aria-label="Navigation mobile">
+        ${content.navigation.map((item, i) => `<a href="${item.href}"><span>${String(i+1).padStart(2,"0")}</span>${item.label}</a>`).join("")}
+      </nav>
+      <div class="mobile-menu__cta">
+        <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
+        <a class="btn btn--ghost" href="/j-y-serai.html">Créer mon affiche</a>
+        <p class="mobile-menu__meta">${content.event.dateLabel} · ${content.event.location.name}</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+function footerHTML(content) {
+  const year = new Date().getFullYear();
+  return `
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/index.html">
+            <span class="brand__mark">STIM</span>
+            <span class="brand__text">
+              <span class="brand__name">Gala des STIM</span>
+              <span class="brand__sub">Édition 1.0</span>
+            </span>
+          </a>
+          <p>${content.footer.note}</p>
+          <p class="muted" style="margin-top:.75rem;font-size:.88rem">${content.event.organizers}</p>
+        </div>
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="/a-propos.html">À propos</a></li>
+            <li><a href="/programme.html">Programme</a></li>
+            <li><a href="/billetterie.html">Billetterie</a></li>
+            <li><a href="/j-y-serai.html">J’y serai</a></li>
+            <li><a href="/sponsors.html">Sponsors</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="${content.event.contactPhoneHref}">${content.event.contactPhone}</a></li>
+            <li><a href="${content.event.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a href="/contact.html">Formulaire de contact</a></li>
+            <li><a href="/mentions-legales.html">Mentions légales</a></li>
+            <li><a href="/confidentialite.html">Confidentialité</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ${year} Gala de Confraternité des STIM. Tous droits réservés.</span>
+        <span>${content.footer.credit}</span>
+      </div>
+    </div>
+  </footer>`;
+}
+
+function setupMenu() {
+  const toggle = document.querySelector("[data-menu-toggle]");
+  const menu = document.querySelector("[data-mobile-menu]");
+  if (!toggle || !menu) return;
+  const close = () => {
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Ouvrir le menu");
+    menu.classList.remove("is-open");
+    menu.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+  const open = () => {
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Fermer le menu");
+    menu.classList.add("is-open");
+    menu.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  };
+  toggle.addEventListener("click", () => (menu.classList.contains("is-open") ? close() : open()));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("is-open")) close(); });
+}
+
+export function mountShell(content) {
+  const mountHeader = document.querySelector("[data-mount-header]");
+  const mountFooter = document.querySelector("[data-mount-footer]");
+  const path = window.location.pathname.replace(/\/$/, "") || "/index.html";
+  if (mountHeader) mountHeader.innerHTML = headerHTML(content, path);
+  if (mountFooter) mountFooter.innerHTML = footerHTML(content);
+  setupMenu();
+}
+
+export function initAccordions(root = document) {
+  root.querySelectorAll("[data-accordion]").forEach((acc) => {
+    acc.querySelectorAll(".accordion__trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        const panel = document.getElementById(btn.getAttribute("aria-controls"));
+        btn.setAttribute("aria-expanded", String(!expanded));
+        if (panel) panel.hidden = expanded;
+      });
+    });
+  });
+}
+
+export function initReveal(root = document) {
+  const items = root.querySelectorAll("[data-reveal]");
+  if (!items.length) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  items.forEach((el) => io.observe(el));
+}
+
+export function formatPrice(value) {
+  return new Intl.NumberFormat("fr-FR").format(value) + " F CFA";
+}
