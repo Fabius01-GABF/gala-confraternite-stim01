@@ -10,8 +10,25 @@
 }
 .site-header.is-hidden { transform: translateY(calc(-100% - 2px)); }
 .site-header .container {
+  position: relative; z-index: 2;
   height: 100%;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+@media (max-width: 1079px) {
+  .site-header { overflow: clip; }
+  .site-header::before,
+  .site-header::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+  }
+  .site-header::before {
+    z-index: 0;
+    background: url("/assets/images/header-mobile-bg.jpg") center 26% / cover no-repeat;
+    opacity: 0.24;
+  }
+  .site-header::after {
+    z-index: 1;
+    background: linear-gradient(to top, rgba(30, 8, 4, 0.88) 0%, rgba(30, 8, 4, 0.42) 55%, rgba(30, 8, 4, 0.14) 100%);
+  }
 }
 .brand { display: inline-flex; align-items: center; gap: 0.75rem; min-width: 0; }
 .brand__badge {
