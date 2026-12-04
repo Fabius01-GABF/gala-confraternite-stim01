@@ -1,13 +1,14 @@
 import { icon } from "./main.js";
 
-export function mountFloatingTickets(content) {
+export function mountFloatingTickets(content, opts = {}) {
   const path = window.location.pathname;
   if (path.endsWith("/billetterie.html")) return;
   if (document.querySelector("[data-floating-tickets]")) return;
 
+  const target = opts.target ? (typeof opts.target === "string" ? document.querySelector(opts.target) : opts.target) : null;
   const passes = content.passes || [];
   const root = document.createElement("div");
-  root.className = "floating-tickets";
+  root.className = "floating-tickets" + (target ? " floating-tickets--section" : "");
   root.setAttribute("data-floating-tickets", "");
   root.innerHTML = `
     <div class="floating-tickets__visuals" aria-hidden="true">
@@ -43,8 +44,13 @@ export function mountFloatingTickets(content) {
       <a class="floating-tickets__all" href="/billetterie.html">Voir tous les détails</a>
     </div>
   `;
-  document.body.appendChild(root);
-  document.body.classList.add("has-floating-bar");
+  if (target) {
+    target.style.position = target.style.position || "relative";
+    target.appendChild(root);
+  } else {
+    document.body.appendChild(root);
+    document.body.classList.add("has-floating-bar");
+  }
 
   const toggle = root.querySelector(".floating-tickets__toggle");
   const closeBtn = root.querySelector("[data-ft-close]");
@@ -65,39 +71,41 @@ export function mountFloatingTickets(content) {
     if (root.classList.contains("is-open") && !root.contains(e.target)) close();
   });
 
-  let lastY = window.scrollY;
-  let ticking = false;
-  const onScroll = () => {
-    const y = window.scrollY;
-    const down = y > lastY;
-    const delta = Math.abs(y - lastY);
-    const menuOpen = document.querySelector("[data-mobile-menu]")?.classList.contains("is-open");
-    if (!menuOpen) {
-      if (y < 80) {
-        root.classList.remove("is-scroll-hidden");
-      } else if (delta > 8) {
-        if (down) { close(); root.classList.add("is-scroll-hidden"); }
-        else root.classList.remove("is-scroll-hidden");
+  if (!target) {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const down = y > lastY;
+      const delta = Math.abs(y - lastY);
+      const menuOpen = document.querySelector("[data-mobile-menu]")?.classList.contains("is-open");
+      if (!menuOpen) {
+        if (y < 80) {
+          root.classList.remove("is-scroll-hidden");
+        } else if (delta > 8) {
+          if (down) { close(); root.classList.add("is-scroll-hidden"); }
+          else root.classList.remove("is-scroll-hidden");
+        }
       }
+      lastY = y;
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+
+    const mobileMenu = document.querySelector("[data-mobile-menu]");
+    if (mobileMenu) {
+      const obs = new MutationObserver(() => {
+        const open = mobileMenu.classList.contains("is-open");
+        root.hidden = open;
+        if (open) close();
+      });
+      obs.observe(mobileMenu, { attributes: true, attributeFilter: ["class"] });
     }
-    lastY = y;
-    ticking = false;
-  };
-  window.addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
 
-  const mobileMenu = document.querySelector("[data-mobile-menu]");
-  if (mobileMenu) {
-    const obs = new MutationObserver(() => {
-      const open = mobileMenu.classList.contains("is-open");
-      root.hidden = open;
-      if (open) close();
+    document.addEventListener("dialog:open", () => { root.hidden = true; close(); });
+    document.addEventListener("dialog:close", () => {
+      const menuOpen = mobileMenu && mobileMenu.classList.contains("is-open");
+      if (!menuOpen) root.hidden = false;
     });
-    obs.observe(mobileMenu, { attributes: true, attributeFilter: ["class"] });
   }
-
-  document.addEventListener("dialog:open", () => { root.hidden = true; close(); });
-  document.addEventListener("dialog:close", () => {
-    const menuOpen = mobileMenu && mobileMenu.classList.contains("is-open");
-    if (!menuOpen) root.hidden = false;
-  });
 }

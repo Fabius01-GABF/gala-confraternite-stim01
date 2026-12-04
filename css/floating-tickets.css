@@ -160,3 +160,35 @@
 @media (prefers-reduced-motion: reduce) {
   .floating-tickets, .ft-ticket, .ft-ticket__shine { transition: none !important; animation: none !important; }
 }
+
+/* Section mode: inside billetterie/pass section, not fixed to viewport */
+.floating-tickets--section {
+  position: absolute;
+  right: 0;
+  bottom: 1rem;
+  z-index: 5;
+}
+.floating-tickets--section .floating-tickets__panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + .75rem);
+}
+@media (max-width: 719px) {
+  .floating-tickets--section {
+    position: relative;
+    right: auto; bottom: auto; left: auto;
+    align-items: stretch;
+    margin-top: 1.5rem;
+  }
+  .floating-tickets--section .floating-tickets__toggle {
+    width: 100%; border-radius: 999px; justify-content: center;
+    box-shadow: 0 10px 30px rgba(245,166,35,0.3);
+  }
+  .floating-tickets--section .floating-tickets__panel {
+    position: static;
+    width: 100%; max-width: none;
+    border-radius: 18px; border-bottom: 1px solid rgba(245,166,35,.22);
+    padding: 1rem; max-height: none; overflow: visible;
+  }
+  .floating-tickets--section .floating-tickets__visuals { margin-right: 0; }
+}

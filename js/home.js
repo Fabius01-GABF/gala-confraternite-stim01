@@ -185,7 +185,7 @@ function renderFaq(content) {
   }).join("");
 }
 
-export function initHome(content) {
+export async function initHome(content) {
   renderMarquee(content);
   renderAnchorNav(content);
   renderFacts(content);
@@ -197,4 +197,9 @@ export function initHome(content) {
   renderSponsors(content);
   renderFaq(content);
   initCountdown(content.event?.date || "2026-12-19");
+  const passSection = document.querySelector("#pass .container") || document.getElementById("pass");
+  if (passSection) {
+    const { mountFloatingTickets } = await import("./floating-tickets.js");
+    mountFloatingTickets(content, { target: passSection });
+  }
 }

@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/floating-tickets.css">
-  <script type="application/ld+json" data-seo>{"@context":"https://schema.org","@type":"Event","name":"Gala de Confraternit? des STIM, ?dition 1.0","description":"Le premier Gala de Confraternité des STIM réunit les étudiants et les établissements le 19 décembre 2026. Dress code traditionnel. Pass dès 6 000 F CFA. Crée ton affiche « J’y serai ».","startDate":"2026-12-19","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Lieu à venir","address":{"@type":"PostalAddress","addressCountry":"BJ","addressLocality":"B?nin"}},"image":["https://gala-stim.example/assets/affiches/FULL.jpg"],"organizer":{"@type":"Organization","name":"Les Bureaux de Sections Fédérales d’Entités"},"offers":[{"@type":"Offer","name":"Pass simple","price":"6000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=simple","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Pass bin?me","price":"10000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=binome","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Pass groupe","price":"55000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=groupe","availability":"https://schema.org/InStock"}]}</script>
+<script type="application/ld+json" data-seo>{"@context":"https://schema.org","@type":"Event","name":"Gala de Confraternit? des STIM, ?dition 1.0","description":"Le premier Gala de Confraternité des STIM réunit les étudiants et les établissements le 19 décembre 2026. Dress code traditionnel. Pass dès 6 000 F CFA. Crée ton affiche « J’y serai ».","startDate":"2026-12-19","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Lieu à venir","address":{"@type":"PostalAddress","addressCountry":"BJ","addressLocality":"B?nin"}},"image":["https://gala-stim.example/assets/affiches/FULL.jpg"],"organizer":{"@type":"Organization","name":"Les Bureaux de Sections Fédérales d’Entités"},"offers":[{"@type":"Offer","name":"Pass simple","price":"6000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=simple","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Pass bin?me","price":"10000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=binome","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Pass groupe","price":"55000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=groupe","availability":"https://schema.org/InStock"}]}</script>
   <script type="application/ld+json" data-seo>{"@context":"https://schema.org","@type":"Organization","name":"Gala de Confraternit? des STIM","url":"https://gala-stim.example/","telephone":"+2290162382449"}</script>
 </head>
 <body class="page-home">
@@ -276,8 +276,7 @@
 
   <script type="module">
     import { loadContent, mountShell, initAccordions, initReveal } from "/js/main.js";
-    import { mountFloatingTickets } from "/js/floating-tickets.js";
-    import { initHome } from "/js/home.js";
+import { initHome } from "/js/home.js";
     const content = await loadContent();
     // Loader: brief, non-blocking, skipped on reduced motion
     const loader = document.getElementById('loader');
@@ -285,8 +284,7 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) hideLoader();
     else setTimeout(hideLoader, 900);
     mountShell(content);
-    mountFloatingTickets(content);
-    initHome(content);
+await initHome(content);
     initAccordions();
     initReveal();
   </script>
