@@ -118,7 +118,7 @@ function footerHTML(content) {
       </div>
       <div class="footer-bottom">
         <span>© ${year} Gala de Confraternité des STIM. Tous droits réservés.</span>
-        <span>${content.footer.credit}</span>
+        <span>Conçu avec ❤️ par gabf graphika</span>
       </div>
     </div>
   </footer>`;
