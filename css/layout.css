@@ -32,6 +32,8 @@
 .nav a:hover, .nav a[aria-current="page"] { color: var(--or-clair); background: rgba(245,166,35,0.06); }
 .header-actions { display: flex; align-items: center; gap: 0.5rem; }
 
+.header-cta { }
+@media (max-width: 859px) { .header-cta { display: none; } }
 .menu-toggle {
   width: 44px; height: 44px; display: inline-grid; place-items: center;
   border-radius: 10px; border: 1px solid var(--line-soft); color: var(--blanc);
@@ -49,6 +51,10 @@
   display: none; overflow: auto;
 }
 .mobile-menu.is-open { display: block; }
+.mobile-menu__head { display:flex; align-items:center; justify-content:space-between; padding:1rem 0 .5rem; border-bottom:1px solid var(--line-soft); }
+.mobile-menu__title { font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--or); }
+.mobile-menu__close { width:44px; height:44px; display:grid; place-items:center; border-radius:10px; color:var(--beige); border:1px solid var(--line-soft); background:rgba(255,255,255,.02); }
+.mobile-menu__close:hover { color:var(--blanc); border-color:var(--line); background:rgba(255,255,255,.05); }
 .mobile-menu__inner { width: min(100%, 560px); margin: 0 auto; display: grid; gap: 1.5rem; }
 .mobile-menu__nav { display: grid; gap: 0.25rem; }
 .mobile-menu__nav a {

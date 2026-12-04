@@ -47,7 +47,7 @@ function headerHTML(content, currentPath) {
       </a>
       <nav class="nav" aria-label="Navigation principale">${navLinks}</nav>
       <div class="header-actions">
-        <a class="btn btn--primary btn--sm" href="/billetterie.html">Prendre mon pass</a>
+        <a class="btn btn--primary btn--sm header-cta" href="/billetterie.html">Prendre mon pass</a>
         <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
           ${icon("menu")}
         </button>
@@ -55,12 +55,15 @@ function headerHTML(content, currentPath) {
     </div>
   </header>
   <div class="mobile-menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
+    <div class="container mobile-menu__head">
+      <span class="mobile-menu__title">Menu</span>
+      <button class="mobile-menu__close" type="button" data-menu-close aria-label="Fermer le menu">${icon("close")}</button>
+    </div>
     <div class="mobile-menu__inner">
       <nav class="mobile-menu__nav" aria-label="Navigation mobile">
         ${content.navigation.map((item, i) => `<a href="${item.href}"><span>${String(i+1).padStart(2,"0")}</span>${item.label}</a>`).join("")}
       </nav>
       <div class="mobile-menu__cta">
-        <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
         <a class="btn btn--ghost" href="/j-y-serai.html">Créer mon affiche</a>
         <p class="mobile-menu__meta">${content.event.dateLabel} · ${content.event.location.name}</p>
       </div>
@@ -144,7 +147,9 @@ function setupMenu() {
     menu.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
   };
+  const closeBtn = menu.querySelector("[data-menu-close]");
   toggle.addEventListener("click", () => (menu.classList.contains("is-open") ? close() : open()));
+  closeBtn?.addEventListener("click", close);
   menu.addEventListener("click", (e) => { if (e.target.closest("a")) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("is-open")) close(); });
 }
