@@ -18,13 +18,6 @@ export function mountFloatingTickets(content) {
         <span class="floating-tickets__title">Choisir un pass</span>
         <button class="floating-tickets__close" type="button" data-ft-close aria-label="Fermer">${icon("close")}</button>
       </div>
-      <div class="floating-tickets__visuals" aria-hidden="true">
-        ${passes.map((p, i) => `
-          <span class="ft-ticket ft-ticket--${p.id}" style="--i:${i}">
-            <img src="${p.image || ''}" alt="" loading="lazy" width="220" height="140">
-          </span>
-        `).join("")}
-      </div>
       <div class="floating-tickets__list">
         ${passes.map((p) => `
           <a class="floating-tickets__item floating-tickets__item--${p.id}" href="/billetterie.html?pass=${p.id}">

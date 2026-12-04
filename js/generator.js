@@ -1,13 +1,12 @@
 const TEMPLATE_SRC = "/assets/affiches/J_Y_SERAI.jpg";
 const SIZE = 1080;
-const ZONE = { x: 315, y: 433, w: 497, h: 371 };
-const NAME_BOX = { x: 565, y: 822, w: 361, h: 51 };
+const ZONE = Object.freeze({ x: 311, y: 429, w: 510, h: 515, shadeStartY: 640 });
+const GOLD_BOX = Object.freeze({ x: 565, y: 822, w: 360, h: 50, cx: 745, cy: 848, padX: 16 });
 
 const state = {
-  img: null, imgW: 0, imgH: 0,
-  zoom: 1, offsetX: 0, offsetY: 0, baseScale: 1,
-  name: "", nameColor: "#2C120B",
-  template: null, dragging: false, dragStart: null, pointers: new Map(), pinchStart: null,
+  templateReady: false, fgCanvas: null, shadeCanvas: null, userCanvas: null,
+  zoom: 1, offsetX: 0, offsetY: 0, name: "", nameColor: "#2C120B",
+  pointers: new Map(), lastPinchDist: null, lastDragPos: null,
 };
 
 const $ = (s) => document.querySelector(s);
@@ -20,6 +19,8 @@ function setStatus(msg, type = "") {
   el.className = "gen-status" + (type ? " is-" + type : "");
 }
 
+function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
 function loadImage(src) {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -29,175 +30,182 @@ function loadImage(src) {
   });
 }
 
-async function ensureTemplate() {
-  if (state.template) return state.template;
-  state.template = await loadImage(TEMPLATE_SRC);
-  return state.template;
+async function loadTemplate() {
+  const img = await loadImage(TEMPLATE_SRC);
+  buildChromaLayers(img);
+  state.templateReady = true;
 }
 
-function fitCover() {
-  if (!state.img) return;
-  const scale = Math.max(ZONE.w / state.imgW, ZONE.h / state.imgH);
-  state.baseScale = scale;
-  state.zoom = 1;
-  state.offsetX = 0;
-  state.offsetY = 0;
-  syncControls();
+function buildChromaLayers(tplImg) {
+  const size = SIZE;
+  const tplCanvas = document.createElement("canvas");
+  tplCanvas.width = size; tplCanvas.height = size;
+  const tctx = tplCanvas.getContext("2d", { willReadFrequently: true });
+  tctx.drawImage(tplImg, 0, 0, size, size);
+  const imgData = tctx.getImageData(0, 0, size, size);
+  const d = imgData.data;
+
+  for (let y = ZONE.y; y <= ZONE.y + ZONE.h; y += 1) {
+    for (let x = ZONE.x; x <= ZONE.x + ZONE.w; x += 1) {
+      const idx = (y * size + x) * 4;
+      const r = d[idx], g = d[idx + 1], b = d[idx + 2];
+      if ((r > 120 && r - g > 20) || (b > 170 && r > 170)) continue;
+      const domB = g - b;
+      const domR = g - r;
+      if (domB > 15 && domR > -28) {
+        const fgAlpha = Math.max(0, Math.min(1, (b - 12) / 145));
+        if (fgAlpha > 0.05) d[idx + 1] = Math.min(g, Math.round(0.5 * (r + b)) + 12);
+        d[idx + 3] = Math.round(fgAlpha * 255);
+      }
+    }
+  }
+
+  const fgCanvas = document.createElement("canvas");
+  fgCanvas.width = size; fgCanvas.height = size;
+  fgCanvas.getContext("2d").putImageData(imgData, 0, 0);
+
+  const shadeCanvas = document.createElement("canvas");
+  shadeCanvas.width = size; shadeCanvas.height = size;
+  const sctx = shadeCanvas.getContext("2d");
+  const grad = sctx.createLinearGradient(0, ZONE.shadeStartY, 0, ZONE.y + ZONE.h);
+  grad.addColorStop(0, "rgba(30, 8, 4, 0)");
+  grad.addColorStop(0.6, "rgba(30, 8, 4, 0.42)");
+  grad.addColorStop(1, "rgba(30, 8, 4, 0.84)");
+  sctx.fillStyle = grad;
+  sctx.fillRect(ZONE.x, ZONE.shadeStartY, ZONE.w, ZONE.y + ZONE.h - ZONE.shadeStartY);
+
+  state.fgCanvas = fgCanvas;
+  state.shadeCanvas = shadeCanvas;
+}
+
+async function decodeImage(file) {
+  const maxDim = 2000;
+  if (typeof createImageBitmap === "function") {
+    try {
+      const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+      const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+      const w = Math.max(1, Math.round(bitmap.width * scale));
+      const h = Math.max(1, Math.round(bitmap.height * scale));
+      const off = document.createElement("canvas");
+      off.width = w; off.height = h;
+      off.getContext("2d").drawImage(bitmap, 0, 0, w, h);
+      bitmap.close();
+      return off;
+    } catch (_) {}
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await loadImage(url);
+    let w = img.naturalWidth, h = img.naturalHeight;
+    const s = Math.min(1, maxDim / Math.max(w, h));
+    w = Math.max(1, Math.round(w * s)); h = Math.max(1, Math.round(h * s));
+    const off = document.createElement("canvas");
+    off.width = w; off.height = h;
+    off.getContext("2d").drawImage(img, 0, 0, w, h);
+    return off;
+  } finally { URL.revokeObjectURL(url); }
+}
+
+async function handleFile(file) {
+  if (!file) return;
+  const ok = ["image/jpeg", "image/png", "image/webp"];
+  if (!ok.includes(file.type) && !/\.(jpe?g|png|webp)$/i.test(file.name)) { setStatus("Format non pris en charge. Utilise JPG, PNG ou WebP.", "error"); return; }
+  if (file.size > 20 * 1024 * 1024) { setStatus("Image trop volumineuse (20 Mo max).", "error"); return; }
+  setStatus("Chargement de la photo…");
+  try {
+    state.userCanvas = await decodeImage(file);
+    state.zoom = 1; state.offsetX = 0; state.offsetY = 0;
+    syncControls();
+    draw();
+    setStatus("Photo chargée. Ajuste le cadrage puis télécharge ton affiche.", "ok");
+  } catch (e) {
+    setStatus("Impossible de lire cette image. Essaie avec un autre fichier.", "error");
+  }
+}
+
+function getMaxOffsets() {
+  if (!state.userCanvas) return { maxX: 400, maxY: 400 };
+  const baseScale = Math.max(ZONE.w / state.userCanvas.width, ZONE.h / state.userCanvas.height);
+  const scale = baseScale * state.zoom;
+  const dw = state.userCanvas.width * scale;
+  const dh = state.userCanvas.height * scale;
+  return { maxX: Math.max(0, (dw - ZONE.w) / 2), maxY: Math.max(0, (dh - ZONE.h) / 2) };
 }
 
 function syncControls() {
   const z = $("#gen-zoom"), x = $("#gen-x"), y = $("#gen-y");
+  const { maxX, maxY } = getMaxOffsets();
   if (z) { z.value = String(state.zoom); $("#gen-zoom-val").textContent = Math.round(state.zoom * 100) + " %"; }
-  if (x) { x.value = String(state.offsetX); $("#gen-x-val").textContent = String(state.offsetX); }
-  if (y) { y.value = String(state.offsetY); $("#gen-y-val").textContent = String(state.offsetY); }
+  if (x) { x.min = String(-Math.ceil(maxX)); x.max = String(Math.ceil(maxX)); x.value = String(Math.round(state.offsetX)); $("#gen-x-val").textContent = String(Math.round(state.offsetX)); }
+  if (y) { y.min = String(-Math.ceil(maxY)); y.max = String(Math.ceil(maxY)); y.value = String(Math.round(state.offsetY)); $("#gen-y-val").textContent = String(Math.round(state.offsetY)); }
 }
 
 function clampOffsets() {
-  if (!state.img) return;
-  const scale = state.baseScale * state.zoom;
-  const dw = state.imgW * scale;
-  const dh = state.imgH * scale;
-  const maxX = Math.max(0, (dw - ZONE.w) / 2);
-  const maxY = Math.max(0, (dh - ZONE.h) / 2);
-  state.offsetX = Math.min(maxX, Math.max(-maxX, state.offsetX));
-  state.offsetY = Math.min(maxY, Math.max(-maxY, state.offsetY));
-}
-
-function draw() {
-  const canvas = $("#gen-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const t = state.template;
-  if (!t) return;
-
-  ctx.clearRect(0, 0, SIZE, SIZE);
-  ctx.drawImage(t, 0, 0, SIZE, SIZE);
-
-  if (state.img) {
-    const off = document.createElement("canvas");
-    off.width = SIZE; off.height = SIZE;
-    const o = off.getContext("2d");
-
-    const scale = state.baseScale * state.zoom;
-    const dw = state.imgW * scale;
-    const dh = state.imgH * scale;
-    const dx = ZONE.x + (ZONE.w - dw) / 2 + state.offsetX;
-    const dy = ZONE.y + (ZONE.h - dh) / 2 + state.offsetY;
-
-    o.save();
-    o.beginPath();
-    o.rect(ZONE.x, ZONE.y, ZONE.w, ZONE.h);
-    o.clip();
-    o.drawImage(state.img, dx, dy, dw, dh);
-    o.restore();
-
-    const tplData = ctx.getImageData(ZONE.x, ZONE.y, ZONE.w, ZONE.h);
-    const usrData = o.getImageData(ZONE.x, ZONE.y, ZONE.w, ZONE.h);
-    const td = tplData.data;
-    const ud = usrData.data;
-    const bottomFadeStart = ZONE.h * 0.62;
-
-    for (let py = 0; py < ZONE.h; py++) {
-      for (let px = 0; px < ZONE.w; px++) {
-        const i = (py * ZONE.w + px) * 4;
-        const r = td[i], g = td[i + 1], b = td[i + 2];
-        const maxRB = Math.max(r, b);
-        const dominance = g - maxRB;
-        let alpha = (dominance - 20) / 45;
-        alpha = Math.max(0, Math.min(1, alpha));
-        const greenish = g > 90 && g > r * 0.95;
-        if (!greenish) alpha = 0;
-
-        if (alpha > 0) {
-          let ur = ud[i], ug = ud[i + 1], ub = ud[i + 2];
-          if (py > bottomFadeStart) {
-            const tFade = (py - bottomFadeStart) / (ZONE.h - bottomFadeStart);
-            const darkness = 1 - tFade * 0.72;
-            const tplLum = (r + g + b) / 3 / 255;
-            const blend = darkness * (0.55 + 0.45 * Math.min(1, tplLum + 0.2));
-            ur *= blend; ug *= blend; ub *= blend;
-          }
-          td[i] = Math.round(ur * alpha + r * (1 - alpha));
-          td[i + 1] = Math.round(ug * alpha + g * (1 - alpha));
-          td[i + 2] = Math.round(ub * alpha + b * (1 - alpha));
-          td[i + 3] = 255;
-        }
-      }
-    }
-    ctx.putImageData(tplData, ZONE.x, ZONE.y);
-  }
-
-  drawName(ctx);
+  if (!state.userCanvas) return;
+  const { maxX, maxY } = getMaxOffsets();
+  state.offsetX = clamp(state.offsetX, -maxX, maxX);
+  state.offsetY = clamp(state.offsetY, -maxY, maxY);
 }
 
 function drawName(ctx) {
   const raw = (state.name || "").trim();
   if (!raw) return;
   const text = raw.toUpperCase();
-  const box = NAME_BOX;
-  const padding = 16;
-  const maxW = box.w - padding * 2;
-  let size = 34;
+  const maxWidth = GOLD_BOX.w - GOLD_BOX.padX * 2;
+  let fontSize = 29;
   ctx.save();
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = state.nameColor;
-  while (size > 14) {
-    ctx.font = `800 ${size}px Montserrat, Arial, sans-serif`;
-    if (ctx.measureText(text).width <= maxW) break;
-    size -= 1;
+  while (fontSize > 12) {
+    ctx.font = `800 ${fontSize}px "Montserrat", Arial, sans-serif`;
+    if (ctx.measureText(text).width <= maxWidth) break;
+    fontSize -= 1;
   }
-  ctx.font = `800 ${size}px Montserrat, Arial, sans-serif`;
-  ctx.shadowColor = state.nameColor === "#FFFFFF" ? "rgba(0,0,0,0.35)" : "rgba(255,255,255,0.15)";
-  ctx.shadowBlur = 2;
-  ctx.fillText(text, box.x + box.w / 2, box.y + box.h / 2 + 1, maxW);
+  ctx.font = `800 ${fontSize}px "Montserrat", Arial, sans-serif`;
+  if (ctx.measureText(text).width <= maxWidth) {
+    ctx.fillText(text, GOLD_BOX.cx, GOLD_BOX.cy, maxWidth);
+  } else {
+    const words = text.split(/\s+/);
+    let l1 = "", l2 = "";
+    words.forEach((w) => {
+      const test = l1 ? l1 + " " + w : w;
+      if (!l2 && ctx.measureText(test).width <= maxWidth) l1 = test;
+      else l2 = l2 ? l2 + " " + w : w;
+    });
+    if (!l1) { l1 = text.slice(0, Math.ceil(text.length / 2)); l2 = text.slice(Math.ceil(text.length / 2)); }
+    ctx.fillText(l1, GOLD_BOX.cx, GOLD_BOX.cy - fontSize * 0.62, maxWidth);
+    ctx.fillText(l2, GOLD_BOX.cx, GOLD_BOX.cy + fontSize * 0.62, maxWidth);
+  }
   ctx.restore();
 }
 
-async function handleFile(file) {
-  if (!file) return;
-  const okTypes = ["image/jpeg", "image/png", "image/webp"];
-  if (!okTypes.includes(file.type)) { setStatus("Format non pris en charge. Utilise un fichier JPG, PNG ou WebP.", "error"); return; }
-  if (file.size > 20 * 1024 * 1024) { setStatus("Image trop volumineuse (20 Mo max).", "error"); return; }
-  setStatus("Chargement de la photo…");
-  try {
-    let source;
-    if ("createImageBitmap" in window) {
-      source = await createImageBitmap(file, { imageOrientation: "from-image" });
-    } else {
-      const url = URL.createObjectURL(file);
-      source = await loadImage(url);
-      URL.revokeObjectURL(url);
-    }
-    let w = source.width || source.naturalWidth;
-    let h = source.height || source.naturalHeight;
-    const maxDim = 2000;
-    if (w > maxDim || h > maxDim) {
-      const s = maxDim / Math.max(w, h);
-      const c = document.createElement("canvas");
-      c.width = Math.round(w * s); c.height = Math.round(h * s);
-      c.getContext("2d").drawImage(source, 0, 0, c.width, c.height);
-      if (source.close) source.close();
-      const small = await loadImage(c.toDataURL("image/jpeg", 0.92));
-      state.img = small; state.imgW = small.naturalWidth; state.imgH = small.naturalHeight;
-    } else {
-      if (source instanceof ImageBitmap) {
-        const c = document.createElement("canvas");
-        c.width = w; c.height = h;
-        c.getContext("2d").drawImage(source, 0, 0);
-        source.close();
-        const img = await loadImage(c.toDataURL("image/png"));
-        state.img = img; state.imgW = w; state.imgH = h;
-      } else {
-        state.img = source; state.imgW = w; state.imgH = h;
-      }
-    }
-    fitCover();
-    draw();
-    setStatus("Photo chargée. Ajuste le cadrage puis télécharge ton affiche.", "ok");
-  } catch (e) {
-    setStatus("Impossible de lire cette image. Essaie avec un autre fichier.", "error");
+function draw() {
+  const canvas = $("#gen-canvas");
+  if (!canvas || !state.templateReady) return;
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, SIZE, SIZE);
+  ctx.fillStyle = "#1E0804";
+  ctx.fillRect(0, 0, SIZE, SIZE);
+
+  if (state.userCanvas) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(ZONE.x, ZONE.y, ZONE.w, ZONE.h);
+    ctx.clip();
+    const baseScale = Math.max(ZONE.w / state.userCanvas.width, ZONE.h / state.userCanvas.height);
+    const scale = baseScale * state.zoom;
+    const dw = state.userCanvas.width * scale;
+    const dh = state.userCanvas.height * scale;
+    const dx = ZONE.x + (ZONE.w - dw) / 2 + state.offsetX;
+    const dy = ZONE.y + (ZONE.h - dh) / 2 + state.offsetY;
+    ctx.drawImage(state.userCanvas, dx, dy, dw, dh);
+    ctx.drawImage(state.shadeCanvas, 0, 0);
+    ctx.restore();
   }
+
+  ctx.drawImage(state.fgCanvas, 0, 0);
+  drawName(ctx);
 }
 
 function bindControls() {
@@ -207,7 +215,7 @@ function bindControls() {
   $("#gen-x").addEventListener("input", (e) => { state.offsetX = parseFloat(e.target.value); clampOffsets(); syncControls(); draw(); });
   $("#gen-y").addEventListener("input", (e) => { state.offsetY = parseFloat(e.target.value); clampOffsets(); syncControls(); draw(); });
   document.querySelectorAll('input[name="nameColor"]').forEach((r) => r.addEventListener("change", (e) => { state.nameColor = e.target.value; draw(); }));
-  $("#gen-reset").addEventListener("click", () => { if (!state.img) return; fitCover(); draw(); setStatus("Cadrage réinitialisé.", "ok"); });
+  $("#gen-reset").addEventListener("click", () => { if (!state.userCanvas) return; state.zoom = 1; state.offsetX = 0; state.offsetY = 0; syncControls(); draw(); setStatus("Cadrage réinitialisé.", "ok"); });
   $("#gen-download").addEventListener("click", downloadPoster);
   $("#gen-share").addEventListener("click", sharePoster);
   bindPointer();
@@ -217,79 +225,63 @@ function bindPointer() {
   const wrap = $("#gen-canvas-wrap");
   const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
   wrap.addEventListener("pointerdown", (e) => {
-    if (!state.img) return;
+    if (!state.userCanvas) return;
     wrap.setPointerCapture(e.pointerId);
     state.pointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
-    if (state.pointers.size === 1) {
-      state.dragging = true;
-      state.dragStart = { x: e.clientX, y: e.clientY, ox: state.offsetX, oy: state.offsetY };
-      wrap.classList.add("is-dragging");
-    } else if (state.pointers.size === 2) {
-      const [p1, p2] = [...state.pointers.values()];
-      state.pinchStart = { dist: dist(p1, p2), zoom: state.zoom, ox: state.offsetX, oy: state.offsetY };
-      state.dragging = false;
-    }
+    if (state.pointers.size === 1) state.lastDragPos = { x: e.clientX, y: e.clientY, ox: state.offsetX, oy: state.offsetY };
+    else if (state.pointers.size === 2) { const [p1, p2] = [...state.pointers.values()]; state.lastPinchDist = dist(p1, p2); state.pinchZoom = state.zoom; }
   });
   wrap.addEventListener("pointermove", (e) => {
     if (!state.pointers.has(e.pointerId)) return;
     state.pointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
-    if (state.pointers.size === 2 && state.pinchStart) {
+    if (state.pointers.size === 2 && state.lastPinchDist) {
       const [p1, p2] = [...state.pointers.values()];
       const d = dist(p1, p2);
-      if (state.pinchStart.dist > 0) {
-        state.zoom = Math.min(4, Math.max(1, state.pinchStart.zoom * (d / state.pinchStart.dist)));
-        clampOffsets(); syncControls(); draw();
-      }
+      if (state.lastPinchDist > 0) { state.zoom = clamp(state.pinchZoom * (d / state.lastPinchDist), 1, 4); clampOffsets(); syncControls(); draw(); }
       return;
     }
-    if (state.dragging && state.dragStart && state.pointers.size === 1) {
+    if (state.pointers.size === 1 && state.lastDragPos) {
       const rect = wrap.getBoundingClientRect();
       const ratio = SIZE / rect.width;
-      state.offsetX = state.dragStart.ox + (e.clientX - state.dragStart.x) * ratio;
-      state.offsetY = state.dragStart.oy + (e.clientY - state.dragStart.y) * ratio;
+      state.offsetX = state.lastDragPos.ox + (e.clientX - state.lastDragPos.x) * ratio;
+      state.offsetY = state.lastDragPos.oy + (e.clientY - state.lastDragPos.y) * ratio;
       clampOffsets(); syncControls(); draw();
     }
   });
-  const endDrag = (e) => {
+  const end = (e) => {
     state.pointers.delete(e.pointerId);
-    if (state.pointers.size < 2) state.pinchStart = null;
-    if (state.pointers.size === 1) {
-      const [p] = [...state.pointers.values()];
-      state.dragging = true;
-      state.dragStart = { x: p.clientX, y: p.clientY, ox: state.offsetX, oy: state.offsetY };
-    } else if (state.pointers.size === 0) {
-      state.dragging = false; wrap.classList.remove("is-dragging");
-    }
+    if (state.pointers.size < 2) state.lastPinchDist = null;
+    if (state.pointers.size === 1) { const [p] = [...state.pointers.values()]; state.lastDragPos = { x: p.clientX, y: p.clientY, ox: state.offsetX, oy: state.offsetY }; }
+    else state.lastDragPos = null;
   };
-  wrap.addEventListener("pointerup", endDrag);
-  wrap.addEventListener("pointercancel", endDrag);
+  wrap.addEventListener("pointerup", end);
+  wrap.addEventListener("pointercancel", end);
   wrap.addEventListener("wheel", (e) => {
-    if (!state.img) return;
+    if (!state.userCanvas) return;
     e.preventDefault();
-    const delta = -e.deltaY * 0.0015;
-    state.zoom = Math.min(4, Math.max(1, state.zoom + delta));
+    state.zoom = clamp(state.zoom + (-e.deltaY * 0.0015), 1, 4);
     clampOffsets(); syncControls(); draw();
   }, { passive: false });
 }
 
 function downloadPoster() {
-  if (!state.img) { setStatus("Ajoute d’abord ta photo avant de télécharger.", "error"); return; }
+  if (!state.userCanvas) { setStatus("Ajoute d’abord ta photo avant de télécharger.", "error"); return; }
   draw();
   const canvas = $("#gen-canvas");
-  const name = (state.name || "gala-stim").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "gala-stim";
+  const name = (state.name || "gala-stim").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "gala-stim";
   canvas.toBlob((blob) => {
-    if (!blob) { setStatus("Export impossible sur ce navigateur. Essaie avec une capture d’écran.", "error"); return; }
+    if (!blob) { setStatus("Export impossible sur ce navigateur.", "error"); return; }
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `j-y-serai-${name}.png`;
     a.click();
     URL.revokeObjectURL(a.href);
-    setStatus("Affiche téléchargée. Partage-la avec le hashtag du gala.", "ok");
+    setStatus("Affiche téléchargée. Partage-la avec #GalaSTIM.", "ok");
   }, "image/png");
 }
 
 async function sharePoster() {
-  if (!state.img) { setStatus("Ajoute d’abord ta photo avant de partager.", "error"); return; }
+  if (!state.userCanvas) { setStatus("Ajoute d’abord ta photo avant de partager.", "error"); return; }
   draw();
   const canvas = $("#gen-canvas");
   const name = (state.name || "Gala STIM").trim();
@@ -302,24 +294,20 @@ async function sharePoster() {
         await navigator.share({ files: [file], title: "J’y serai — Gala des STIM", text });
         setStatus("Partage lancé.", "ok"); return;
       }
-    } catch (_) {  }
+    } catch (_) {}
   }
-  try {
-    await navigator.clipboard?.writeText(text);
-    setStatus("Texte de partage copié. Télécharge l’affiche puis partage-la.", "ok");
-  } catch (_) {
-    setStatus("Télécharge l’affiche puis partage-la sur tes réseaux.", "ok");
-  }
+  try { await navigator.clipboard?.writeText(text); setStatus("Texte de partage copié. Télécharge l’affiche puis partage-la.", "ok"); }
+  catch (_) { setStatus("Télécharge l’affiche puis partage-la sur tes réseaux.", "ok"); }
 }
 
 export async function initGenerator() {
   setStatus("Chargement du modèle d’affiche…");
   try {
-    await ensureTemplate();
+    await loadTemplate();
     draw();
     bindControls();
     setStatus("Importe ta photo pour commencer.");
   } catch (e) {
-    setStatus("Impossible de charger le modèle d’affiche. Vérifie ta connexion ou recharge la page.", "error");
+    setStatus("Impossible de charger le modèle d’affiche. Recharge la page.", "error");
   }
 }
