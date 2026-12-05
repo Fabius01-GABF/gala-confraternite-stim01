@@ -3,7 +3,7 @@
     "siteName": "Gala de Confraternité des STIM, Édition 1.0",
     "signature": "Tous STIM, une même soirée.",
     "edition": "Édition 1.0",
-    "description": "Le premier Gala de Confraternité des STIM réunit les étudiants et les établissements le 19 décembre 2026. Dress code traditionnel. Pass dès 6 000 F CFA. Crée ton affiche « J’y serai ».",
+    "description": "Le premier Gala de Confraternité des STIM réunit les étudiants des STIM du centre universitaire d’Abomey le 19 décembre 2026. Dress code traditionnel. Pass dès 6 000 F CFA. Crée ton affiche « J’y serai ».",
     "locale": "fr-BJ",
     "domain": "https://gala-stim.example",
     "ogImage": "/assets/affiches/FULL.jpg",
@@ -138,7 +138,7 @@
     ],
     "highlightWord": "Confraternité",
     "signature": "Tous STIM, une même soirée.",
-    "subtitle": "La première rencontre officielle qui rassemble les étudiants des filières scientifiques et techniques dans une même soirée.",
+    "subtitle": "La première rencontre officielle qui rassemble les étudiants des STIM du centre universitaire d’Abomey dans une même soirée.",
     "ctaPrimary": {
       "label": "Prendre mon pass",
       "href": "/billetterie.html"
@@ -195,7 +195,7 @@
   ],
   "about": {
     "title": "Une première soirée pour rassembler les STIM",
-    "lead": "Le Gala de Confraternité des STIM est la première rencontre officielle qui rassemble, dans une même soirée, les étudiants des filières scientifiques et techniques de nos établissements.",
+    "lead": "Le Gala de Confraternité des STIM est la première rencontre officielle qui rassemble, dans une même soirée, les étudiants des STIM du centre universitaire d’Abomey.",
     "body": [
       "Il est porté par les Bureaux de Sections Fédérales d’Entités, avec l’ambition de créer un rendez-vous annuel de rencontre, de culture et de réseau.",
       "La soirée mettra en valeur la fraternité entre étudiants, le savoir-faire, l’élégance du traditionnel et la fierté d’appartenir aux STIM."
