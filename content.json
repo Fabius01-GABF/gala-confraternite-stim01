@@ -469,11 +469,11 @@
           {
             "name": "O Nickel",
             "logo": "/assets/logos/o-nickel.PNG",
-            "url": "",
+            "url": "https://o-nickel.com",
             "status": "confirme",
             "label": "Partenaire confirmé",
-            "text": "Partenaire de l'Édition 1.0 du Gala de Confraternité des STIM.",
-            "urlLabel": ""
+            "text": "Pressing haut de gamme et restauration textile à Abomey-Calavi, Cotonou et leurs environs.",
+            "urlLabel": "o-nickel.com"
           },
           {
             "name": "Petiero",
@@ -481,7 +481,7 @@
             "url": "",
             "status": "confirme",
             "label": "Partenaire confirmé",
-            "text": "Partenaire de l'Édition 1.0 du Gala de Confraternité des STIM.",
+            "text": "PETIERO Soins & Beauté (coiffure homme et onglerie) — Bohicon, Carrefour Soglogon · +229 01 40 56 50 99.",
             "urlLabel": ""
           },
           {
@@ -517,9 +517,29 @@
         "caption": "Affiche officielle"
       },
       {
+        "src": "/assets/affiches/JJ-14.jpg",
+        "alt": "Compte à rebours J-14 du Gala de Confraternité des STIM",
+        "caption": "Compte à rebours J-14"
+      },
+      {
         "src": "/assets/affiches/BILLETERIE_OUVERTE_.jpg",
         "alt": "Visuel billetterie ouverte",
         "caption": "Billetterie"
+      },
+      {
+        "src": "/assets/affiches/DECOUVREZ_FEUA.jpg",
+        "alt": "Affiche sponsor FEUA",
+        "caption": "Sponsor — FEUA"
+      },
+      {
+        "src": "/assets/affiches/DECOUVREZ_O-NICKEL.jpg",
+        "alt": "Affiche sponsor O’NICKEL",
+        "caption": "Sponsor — O’NICKEL"
+      },
+      {
+        "src": "/assets/affiches/DECOUVREZ_PETIERO.jpg",
+        "alt": "Affiche sponsor PETIERO Soins & Beauté",
+        "caption": "Sponsor — PETIERO"
       },
       {
         "src": "/assets/affiches/CALL_SPONSORS_&_PATNERS.jpg",
@@ -539,6 +559,34 @@
       "size": "À confirmer",
       "href": "/assets/affiches/FULL.jpg",
       "description": "Visuel officiel de l’Édition 1.0."
+    },
+    {
+      "title": "Compte à rebours J-14",
+      "format": "JPG",
+      "size": "À confirmer",
+      "href": "/assets/affiches/JJ-14.jpg",
+      "description": "Visuel officiel du décompte J-14."
+    },
+    {
+      "title": "Découvrir nos sponsors — FEUA",
+      "format": "JPG",
+      "size": "À confirmer",
+      "href": "/assets/affiches/DECOUVREZ_FEUA.jpg",
+      "description": "Affiche dédiée au partenaire FEUA."
+    },
+    {
+      "title": "Découvrir nos sponsors — O’NICKEL",
+      "format": "JPG",
+      "size": "À confirmer",
+      "href": "/assets/affiches/DECOUVREZ_O-NICKEL.jpg",
+      "description": "Affiche dédiée au partenaire O’NICKEL."
+    },
+    {
+      "title": "Découvrir nos sponsors — PETIERO",
+      "format": "JPG",
+      "size": "À confirmer",
+      "href": "/assets/affiches/DECOUVREZ_PETIERO.jpg",
+      "description": "Affiche dédiée au partenaire PETIERO Soins & Beauté."
     },
     {
       "title": "Visuel appel aux partenaires",
@@ -582,7 +630,7 @@
     },
     {
       "q": "Comment obtenir mon affiche personnalisée ?",
-      "a": "Utilise la page J’y serai : importe ta photo, ajuste le cadrage, écris ton nom puis télécharge ton affiche en PNG."
+      "a": "Utilise la page J’y serai : importe ta photo, zoome/dézoome et ajuste le cadrage sur l’aperçu puis télécharge ton affiche en PNG."
     },
     {
       "q": "Mes photos sont-elles conservées ?",

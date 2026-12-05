@@ -117,7 +117,7 @@ async function handleFile(file) {
     state.zoom = 1; state.offsetX = 0; state.offsetY = 0;
     syncControls();
     draw();
-    setStatus("Photo chargée. Ajuste le cadrage puis télécharge ton affiche.", "ok");
+    setStatus("Photo chargée. Zoome, dézoome et ajuste le cadrage directement sur l’aperçu puis télécharge ton affiche.", "ok");
   } catch (e) {
     setStatus("Impossible de lire cette image. Essaie avec un autre fichier.", "error");
   }
@@ -209,15 +209,15 @@ function draw() {
 }
 
 function bindControls() {
-  $("#gen-file").addEventListener("change", (e) => handleFile(e.target.files?.[0]));
-  $("#gen-name").addEventListener("input", (e) => { state.name = e.target.value; draw(); });
-  $("#gen-zoom").addEventListener("input", (e) => { state.zoom = parseFloat(e.target.value); clampOffsets(); syncControls(); draw(); });
-  $("#gen-x").addEventListener("input", (e) => { state.offsetX = parseFloat(e.target.value); clampOffsets(); syncControls(); draw(); });
-  $("#gen-y").addEventListener("input", (e) => { state.offsetY = parseFloat(e.target.value); clampOffsets(); syncControls(); draw(); });
+  $("#gen-file")?.addEventListener("change", (e) => handleFile(e.target.files?.[0]));
+  $("#gen-name")?.addEventListener("input", (e) => { state.name = e.target.value; draw(); });
+  $("#gen-zoom")?.addEventListener("input", (e) => { state.zoom = parseFloat(e.target.value); clampOffsets(); syncControls(); draw(); });
+  $("#gen-x")?.addEventListener("input", (e) => { state.offsetX = parseFloat(e.target.value); clampOffsets(); syncControls(); draw(); });
+  $("#gen-y")?.addEventListener("input", (e) => { state.offsetY = parseFloat(e.target.value); clampOffsets(); syncControls(); draw(); });
   document.querySelectorAll('input[name="nameColor"]').forEach((r) => r.addEventListener("change", (e) => { state.nameColor = e.target.value; draw(); }));
-  $("#gen-reset").addEventListener("click", () => { if (!state.userCanvas) return; state.zoom = 1; state.offsetX = 0; state.offsetY = 0; syncControls(); draw(); setStatus("Cadrage réinitialisé.", "ok"); });
-  $("#gen-download").addEventListener("click", downloadPoster);
-  $("#gen-share").addEventListener("click", sharePoster);
+  $("#gen-reset")?.addEventListener("click", () => { if (!state.userCanvas) return; state.zoom = 1; state.offsetX = 0; state.offsetY = 0; syncControls(); draw(); setStatus("Cadrage réinitialisé.", "ok"); });
+  $("#gen-download")?.addEventListener("click", downloadPoster);
+  $("#gen-share")?.addEventListener("click", sharePoster);
   bindPointer();
 }
 
