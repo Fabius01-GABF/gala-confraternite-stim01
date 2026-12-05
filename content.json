@@ -38,56 +38,67 @@
   "navigation": [
     {
       "label": "Accueil",
+      "subtitle": "Temps forts et vue d’ensemble de l’édition 1.0",
       "href": "/index.html",
       "id": "home"
     },
     {
       "label": "À propos",
+      "subtitle": "Vision, esprit du gala et Bureaux fédéraux",
       "href": "/a-propos.html",
       "id": "about"
     },
     {
       "label": "Programme",
+      "subtitle": "Temps d’ouverture, dîner et animations",
       "href": "/programme.html",
       "id": "program"
     },
     {
       "label": "Billetterie",
+      "subtitle": "Commander ton pass simple, binôme ou groupe",
       "href": "/billetterie.html",
       "id": "tickets"
     },
     {
       "label": "Dress code",
+      "subtitle": "Élégance traditionnelle, pagne, wax et bazin",
       "href": "/dress-code.html",
       "id": "dresscode"
     },
     {
       "label": "Lieu",
+      "subtitle": "Lieu de la soirée et informations d’accès",
       "href": "/lieu.html",
       "id": "venue"
     },
     {
       "label": "J’y serai",
+      "subtitle": "Crée et télécharge ton affiche personnalisée",
       "href": "/j-y-serai.html",
       "id": "generator"
     },
     {
       "label": "Comité",
+      "subtitle": "Pôles d’organisation et représentants STIM",
       "href": "/comite.html",
       "id": "committee"
     },
     {
       "label": "Sponsors",
+      "subtitle": "Sponsors confirmés, partenaires et dossier",
       "href": "/sponsors.html",
       "id": "sponsors"
     },
     {
       "label": "FAQ",
+      "subtitle": "Réponses aux questions sur les pass et l’entrée",
       "href": "/faq.html",
       "id": "faq"
     },
     {
       "label": "Contact",
+      "subtitle": "Écrire au comité sur WhatsApp ou par formulaire",
       "href": "/contact.html",
       "id": "contact"
     }

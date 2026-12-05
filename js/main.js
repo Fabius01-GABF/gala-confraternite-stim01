@@ -86,17 +86,34 @@ function headerHTML(content, currentPath) {
     </div>
   </header>
   <div class="mobile-menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
-    <div class="container mobile-menu__head">
-      <span class="mobile-menu__title">Menu</span>
-      <button class="mobile-menu__close" type="button" data-menu-close aria-label="Fermer le menu">${icon("close")}</button>
-    </div>
     <div class="mobile-menu__inner">
+      <div class="mobile-menu__head">
+        <div>
+          <span class="mobile-menu__title">Navigation · Gala STIM 1.0</span>
+          <p class="mobile-menu__tagline">Accède rapidement à chaque rubrique</p>
+        </div>
+        <button class="mobile-menu__close" type="button" data-menu-close aria-label="Fermer le menu">${icon("close")}</button>
+      </div>
       <nav class="mobile-menu__nav" aria-label="Navigation mobile">
-        ${content.navigation.map((item, i) => `<a href="${item.href}"><span>${String(i+1).padStart(2,"0")}</span>${item.label}</a>`).join("")}
+        ${content.navigation.map((item, i) => {
+          const current = currentPath.endsWith(item.href) ? ' aria-current="page"' : "";
+          const sub = item.subtitle ? `<span class="mobile-menu__sub">${item.subtitle}</span>` : "";
+          return `<a href="${item.href}"${current}>
+            <span class="mobile-menu__link-main">
+              <span class="mobile-menu__num">${String(i + 1).padStart(2, "0")}</span>
+              <span class="mobile-menu__text">
+                <span class="mobile-menu__label">${item.label}</span>
+                ${sub}
+              </span>
+            </span>
+            <span class="mobile-menu__arrow" aria-hidden="true">${icon("arrow")}</span>
+          </a>`;
+        }).join("")}
       </nav>
       <div class="mobile-menu__cta">
-        <a class="btn btn--ghost" href="/j-y-serai.html">Créer mon affiche</a>
-        <p class="mobile-menu__meta">${content.event.dateLabel} · ${content.event.location.name}</p>
+        <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
+        <a class="btn btn--ghost" href="/j-y-serai.html">Créer mon affiche « J’y serai »</a>
+        <p class="mobile-menu__meta">${content.event.dateLabel} · ${content.event.timeLabel || "22h00"} · Dress code traditionnel</p>
       </div>
     </div>
   </div>`;
