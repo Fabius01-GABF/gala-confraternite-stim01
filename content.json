@@ -448,8 +448,51 @@
       "text": "Fédération des Étudiants de l’Université d’Abomey, organisation estudiantine la plus représentative de l’UNSTIM d’Abomey.",
       "url": "",
       "urlLabel": "Page Facebook à confirmer",
-      "status": "confirme"
+      "status": "confirme",
+      "label": "Sponsor confirmé"
     },
+    "confirmed": [
+      {
+        "name": "O'Nickel",
+        "logo": "/assets/logos/o-nickel.PNG",
+        "url": "https://o-nickel.com",
+        "status": "confirme",
+        "label": "Sponsor confirmé",
+        "text": "Pressing haut de gamme et restauration textile à Abomey-Calavi, Cotonou et leurs environs.",
+        "urlLabel": "o-nickel.com"
+      },
+      {
+        "name": "Petiero",
+        "logo": "/assets/logos/petiero.jpeg",
+        "url": "",
+        "status": "confirme",
+        "label": "Sponsor confirmé",
+        "text": "PETIERO Soins & Beauté (coiffure homme et onglerie) — Bohicon, Carrefour Soglogon · +229 01 40 56 50 99.",
+        "urlLabel": ""
+      }
+    ],
+    "partners": [
+      {
+        "name": "UNSTIM",
+        "logo": "/assets/logos/unstim.png"
+      },
+      {
+        "name": "ENSTP",
+        "logo": "/assets/logos/logo_ENSTP.png"
+      },
+      {
+        "name": "ENSGEP",
+        "logo": "/assets/logos/logo_ensgep.jpg"
+      },
+      {
+        "name": "ENSGMM",
+        "logo": "/assets/logos/logo_gmm.png"
+      },
+      {
+        "name": "INSPEI",
+        "logo": "/assets/logos/logo_inspei.png"
+      }
+    ],
     "levels": [
       {
         "name": "Sponsor principal",
@@ -466,33 +509,11 @@
       {
         "name": "Partenaires",
         "items": [
-          {
-            "name": "O Nickel",
-            "logo": "/assets/logos/o-nickel.PNG",
-            "url": "https://o-nickel.com",
-            "status": "confirme",
-            "label": "Partenaire confirmé",
-            "text": "Pressing haut de gamme et restauration textile à Abomey-Calavi, Cotonou et leurs environs.",
-            "urlLabel": "o-nickel.com"
-          },
-          {
-            "name": "Petiero",
-            "logo": "/assets/logos/petiero.jpeg",
-            "url": "",
-            "status": "confirme",
-            "label": "Partenaire confirmé",
-            "text": "PETIERO Soins & Beauté (coiffure homme et onglerie) — Bohicon, Carrefour Soglogon · +229 01 40 56 50 99.",
-            "urlLabel": ""
-          },
-          {
-            "name": "UNSTIM",
-            "logo": "/assets/logos/unstim.png",
-            "url": "",
-            "status": "confirme",
-            "label": "Partenaire confirmé",
-            "text": "Université des Sciences, Technologies, Ingénierie et Mathématiques, cadre des établissements représentés.",
-            "urlLabel": ""
-          }
+          { "name": "UNSTIM" },
+          { "name": "ENSTP" },
+          { "name": "ENSGEP" },
+          { "name": "ENSGMM" },
+          { "name": "INSPEI" }
         ]
       },
       {

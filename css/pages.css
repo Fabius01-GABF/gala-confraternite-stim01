@@ -316,6 +316,14 @@
 @media (min-width: 900px) { .sponsor-logos { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 .sponsor-feature--card { padding: 1.35rem; }
 .sponsor-feature--card .sponsor-feature__logo { width: 96px; height: 96px; flex-basis: 96px; padding: 10px; }
+.partner-logos-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .partner-logos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .partner-logos-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.partner-logo-tile { display: flex; flex-direction: column; align-items: center; gap: 0.65rem; padding: 1rem; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(255,255,255,0.02); transition: transform .26s var(--ease), border-color .26s var(--ease); }
+.partner-logo-tile:hover { transform: translateY(-3px); border-color: rgba(245,166,35,0.35); }
+.partner-logo-tile__img { width: 88px; height: 88px; border-radius: 14px; background: #fff; padding: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+.partner-logo-tile__img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.partner-logo-tile__name { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; color: var(--beige); text-align: center; }
 .sponsor-call { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; }
 
 .cta-banner { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; padding: 2.25rem; border: 1px solid rgba(245,166,35,0.22); border-radius: var(--radius); background: linear-gradient(135deg, rgba(245,166,35,0.06), rgba(255,255,255,0.02)); box-shadow: 0 20px 44px rgba(0,0,0,0.2); }

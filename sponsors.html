@@ -30,11 +30,12 @@
     <section class="page-hero motif-filigrane"><div class="container"><p class="eyebrow">Sponsors et partenaires</p><h1>Soutenir la <span class="gold-text">première édition</span></h1><p class="lead">Les partenaires accompagnent la rencontre des futurs ingénieurs et techniciens du pays. Associez votre marque à l’Édition 1.0.</p></div></section>
 
     <section class="section"><div class="container">
-      <div class="section__head"><p class="eyebrow">Sponsor confirmé</p><h2>FEUA</h2></div>
+      <div class="section__head"><p class="eyebrow">Sponsors confirmés</p><h2>Ils accompagnent <span class="gold-text">l’édition 1.0</span></h2></div>
       <div class="sponsor-feature" id="featured-sponsor"></div>
-      <div style="margin-top:2rem">
-        <div class="section__head"><p class="eyebrow">Sponsors et partenaires</p><h2>Ils soutiennent <span class="gold-text">l’édition 1.0</span></h2></div>
-        <div class="sponsor-logos" id="sponsor-logos" style="margin-top:1.25rem"></div>
+      <div class="sponsor-logos" id="confirmed-sponsors" style="margin-top:1rem"></div>
+      <div style="margin-top:2.5rem">
+        <div class="section__head"><p class="eyebrow">Partenaires</p><h2>UNSTIM & <span class="gold-text">écoles d’Abomey</span></h2></div>
+        <div class="partner-logos-grid" id="sponsor-logos" style="margin-top:1.25rem"></div>
       </div>
     </section>
 
@@ -74,26 +75,34 @@ import { whatsappLink } from "/config.js";
 const f = content.sponsors?.featured;
     document.getElementById('featured-sponsor').innerHTML = `
       <div class="sponsor-feature__logo"><img src="${f.logo}" alt="Logo ${f.name}" width="96" height="96"></div>
-      <div><p class="sponsor-feature__label">Sponsor confirmé</p><h3 class="sponsor-feature__name">${f.name}</h3><p class="sponsor-feature__text">${f.text}</p></div>
+      <div><p class="sponsor-feature__label">${f.label || "Sponsor confirmé"}</p><h3 class="sponsor-feature__name">${f.name}</h3><p class="sponsor-feature__text">${f.text}</p></div>
       <div>${f.url ? `<a class="btn btn--ghost btn--sm" href="${f.url}" target="_blank" rel="noopener noreferrer">Page Facebook</a>` : `<span class="badge-status badge-status--soon">Lien Facebook à confirmer</span>`}</div>`;
-        const levels = content.sponsors?.levels || [];
-    const logosRoot = document.getElementById('sponsor-logos');
-    if (logosRoot) {
-      const all = [];
-      levels.forEach(l => (l.items||[]).forEach(i => { if (i.logo) all.push(i); }));
-      logosRoot.innerHTML = all.length ? all.map(i => {
+    const confirmedRoot = document.getElementById('confirmed-sponsors');
+    const confirmed = content.sponsors?.confirmed || [];
+    if (confirmedRoot) {
+      confirmedRoot.innerHTML = confirmed.map(i => {
         const action = i.url ? `<a class="btn btn--ghost btn--sm" href="${i.url}" target="_blank" rel="noopener noreferrer">${i.urlLabel || "Voir"}</a>` : `<span class="badge-status badge-status--soon">Lien à confirmer</span>`;
         return `
         <article class="sponsor-feature sponsor-feature--card">
           <div class="sponsor-feature__logo"><img src="${i.logo}" alt="Logo ${i.name}" loading="lazy" decoding="async" width="96" height="96"></div>
           <div>
-            <p class="sponsor-feature__label">${i.label || "Partenaire confirmé"}</p>
+            <p class="sponsor-feature__label">${i.label || "Sponsor confirmé"}</p>
             <h3 class="sponsor-feature__name">${i.name}</h3>
             <p class="sponsor-feature__text">${i.text || ""}</p>
           </div>
           <div>${action}</div>
         </article>`;
-      }).join('') : '<p class="muted">D’autres partenaires seront annoncés prochainement.</p>';
+      }).join('');
+    }
+    const levels = content.sponsors?.levels || [];
+    const logosRoot = document.getElementById('sponsor-logos');
+    if (logosRoot) {
+      const partners = content.sponsors?.partners || [];
+      logosRoot.innerHTML = partners.length ? partners.map(p => `
+        <div class="partner-logo-tile" title="${p.name}">
+          <div class="partner-logo-tile__img"><img src="${p.logo}" alt="Logo ${p.name}" loading="lazy" decoding="async" width="96" height="96"></div>
+          <span class="partner-logo-tile__name">${p.name}</span>
+        </div>`).join('') : '<p class="muted">D’autres partenaires seront annoncés prochainement.</p>';
     }
     document.getElementById('sponsor-levels').innerHTML = levels.map(l => `
       <div class="card"><h3 class="card__title">${l.name}</h3><p class="card__text">${(l.items && l.items.length) ? l.items.map(i=>i.name).join(', ') : 'Emplacement disponible — votre logo ici.'}</p></div>

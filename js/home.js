@@ -178,34 +178,43 @@ function renderInstitutions(content) {
 function renderSponsors(content) {
   const root = document.getElementById("sponsor-feature");
   const f = content.sponsors?.featured;
-  if (!root || !f) return;
-  const link = f.url ? `<a class="btn btn--ghost btn--sm" href="${f.url}" target="_blank" rel="noopener noreferrer">${f.urlLabel || "Voir le site"}</a>` : `<span class="badge-status badge-status--soon">Lien Facebook à confirmer</span>`;
-  root.innerHTML = `
-    <div class="sponsor-feature__logo"><img src="${f.logo}" alt="Logo ${f.name}" loading="lazy" decoding="async" width="96" height="96"></div>
-    <div>
-      <p class="sponsor-feature__label">Sponsor confirmé</p>
-      <h3 class="sponsor-feature__name">${f.name}</h3>
-      <p class="sponsor-feature__text">${f.text}</p>
-    </div>
-    <div>${link}</div>
-  `;
-  const logosRoot = document.getElementById("sponsor-logos");
-  if (logosRoot) {
-    const all = [];
-    (content.sponsors?.levels || []).forEach(l => (l.items||[]).forEach(i => { if (i.logo) all.push(i); }));
-    logosRoot.innerHTML = all.map(i => {
+  if (root && f) {
+    const link = f.url ? `<a class="btn btn--ghost btn--sm" href="${f.url}" target="_blank" rel="noopener noreferrer">${f.urlLabel || "Voir le site"}</a>` : `<span class="badge-status badge-status--soon">Lien Facebook à confirmer</span>`;
+    root.innerHTML = `
+      <div class="sponsor-feature__logo"><img src="${f.logo}" alt="Logo ${f.name}" loading="lazy" decoding="async" width="96" height="96"></div>
+      <div>
+        <p class="sponsor-feature__label">${f.label || "Sponsor confirmé"}</p>
+        <h3 class="sponsor-feature__name">${f.name}</h3>
+        <p class="sponsor-feature__text">${f.text}</p>
+      </div>
+      <div>${link}</div>
+    `;
+  }
+  const confirmedRoot = document.getElementById("sponsor-confirmed");
+  const confirmed = content.sponsors?.confirmed || [];
+  if (confirmedRoot) {
+    confirmedRoot.innerHTML = confirmed.map((i) => {
       const action = i.url ? `<a class="btn btn--ghost btn--sm" href="${i.url}" target="_blank" rel="noopener noreferrer">${i.urlLabel || "Voir"}</a>` : `<span class="badge-status badge-status--soon">Lien à confirmer</span>`;
       return `
       <article class="sponsor-feature sponsor-feature--card">
         <div class="sponsor-feature__logo"><img src="${i.logo}" alt="Logo ${i.name}" loading="lazy" decoding="async" width="96" height="96"></div>
         <div>
-          <p class="sponsor-feature__label">${i.label || "Partenaire confirmé"}</p>
+          <p class="sponsor-feature__label">${i.label || "Sponsor confirmé"}</p>
           <h3 class="sponsor-feature__name">${i.name}</h3>
           <p class="sponsor-feature__text">${i.text || ""}</p>
         </div>
         <div>${action}</div>
       </article>`;
     }).join("");
+  }
+  const logosRoot = document.getElementById("sponsor-logos");
+  if (logosRoot) {
+    const partners = content.sponsors?.partners || [];
+    logosRoot.innerHTML = partners.map((p) => `
+      <div class="partner-logo-tile" title="${p.name}">
+        <div class="partner-logo-tile__img"><img src="${p.logo}" alt="Logo ${p.name}" loading="lazy" decoding="async" width="96" height="96"></div>
+        <span class="partner-logo-tile__name">${p.name}</span>
+      </div>`).join("");
   }
 }
 
