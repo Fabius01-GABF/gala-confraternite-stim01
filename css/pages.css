@@ -81,6 +81,7 @@
 .anchor-nav__link::after { content: ""; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.2rem; height: 2px; border-radius: 999px; background: linear-gradient(90deg, var(--or-clair), var(--or)); transform: scaleX(0); transition: transform .25s var(--ease); }
 .anchor-nav__link.is-active::after { transform: scaleX(1); }
 .anchor-nav__cta { margin-left: auto; flex: 0 0 auto; }
+@media (max-width: 1079px) { .anchor-nav { display: none; } }
 @media (max-width: 859px) { .anchor-nav__cta { display: none; } }
 
 [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
