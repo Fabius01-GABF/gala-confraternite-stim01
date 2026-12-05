@@ -109,11 +109,12 @@ function footerHTML(content) {
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="/index.html">
-            <span class="brand__mark">STIM</span>
-            <span class="brand__text">
-              <span class="brand__name">Gala des STIM</span>
-              <span class="brand__sub">Édition 1.0</span>
+          <a class="brand" href="/index.html" aria-label="Accueil Gala de Confraternité des STIM">
+            <span class="brand__badge">
+              <span class="brand__type-wrap">
+                <span class="brand__ghost" aria-hidden="true">Gala de Confraternité des STIM<span class="brand__cursor"></span></span>
+                <span class="brand__typed" data-brand-typed aria-hidden="true">Gala de Confraternité <span class="brand__typed-gold">des STIM</span></span>
+              </span>
             </span>
           </a>
           <p class="footer-brand__quote">${content.footer.note}</p>
@@ -327,13 +328,14 @@ function initMusicPlayer() {
 }
 
 function initHeaderTypewriter() {
-  const el = document.querySelector("[data-brand-typed]");
-  if (!el || el.dataset.twBound) return;
-  el.dataset.twBound = "1";
+  const els = [...document.querySelectorAll("[data-brand-typed]")].filter((el) => !el.dataset.twBound);
+  if (!els.length) return;
+  els.forEach((el) => { el.dataset.twBound = "1"; });
   const prefix = "Gala de Confraternité ";
   const full = `${prefix}des STIM`;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    el.innerHTML = `${prefix}<span class="brand__typed-gold">des STIM</span>`;
+    const html = `${prefix}<span class="brand__typed-gold">des STIM</span>`;
+    els.forEach((el) => { el.innerHTML = html; });
     return;
   }
 
@@ -345,7 +347,8 @@ function initHeaderTypewriter() {
     const slice = full.slice(0, len);
     const whitePart = slice.slice(0, prefix.length);
     const goldPart = slice.slice(prefix.length);
-    el.innerHTML = `${whitePart}${goldPart ? `<span class="brand__typed-gold">${goldPart}</span>` : ""}<span class="brand__cursor" aria-hidden="true"></span>`;
+    const html = `${whitePart}${goldPart ? `<span class="brand__typed-gold">${goldPart}</span>` : ""}<span class="brand__cursor" aria-hidden="true"></span>`;
+    els.forEach((el) => { el.innerHTML = html; });
   };
 
   const step = () => {
