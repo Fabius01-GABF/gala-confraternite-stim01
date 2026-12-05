@@ -1,6 +1,6 @@
-const TEMPLATE_SRC = "/assets/affiches/J_Y_SERAI.jpg?v=2";
+const TEMPLATE_SRC = "/assets/affiches/J_Y_SERAI.jpg?v=3";
 const SIZE = 1080;
-const ZONE = Object.freeze({ x: 303, y: 386, w: 512, h: 556, shadeStartY: 610 });
+const ZONE = Object.freeze({ x: 311, y: 378, w: 510, h: 564, shadeStartY: 610 });
 const GOLD_BOX = Object.freeze({ x: 565, y: 777, w: 360, h: 50, cx: 745, cy: 803, padX: 16 });
 
 const state = {

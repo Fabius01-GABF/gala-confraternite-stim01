@@ -7,7 +7,7 @@ export function initCountdown(targetDate) {
   if (!root || !targetDate) return;
   root.classList.add("countdown--enhanced");
 
-  const isoTarget = String(targetDate).includes("T") ? String(targetDate) : `${targetDate}T18:00:00+01:00`;
+  const isoTarget = String(targetDate).includes("T") ? String(targetDate) : `${targetDate}T22:00:00+01:00`;
   const target = new Date(isoTarget).getTime();
   if (!Number.isFinite(target)) return;
 
@@ -254,7 +254,7 @@ export async function initHome(content) {
   renderInstitutions(content);
   renderSponsors(content);
   renderFaq(content);
-  initCountdown(content.event?.date || "2026-12-19");
+  initCountdown(content.event?.countdownTarget || content.event?.date || "2026-12-19T22:00:00+01:00");
   initAnchorSpy();
   const passSection = document.querySelector("#pass .container") || document.getElementById("pass");
   if (passSection) {

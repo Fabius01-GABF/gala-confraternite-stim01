@@ -14,9 +14,10 @@
     "edition": "Édition 1.0",
     "signature": "Tous STIM, une même soirée.",
     "date": "2026-12-19",
+    "countdownTarget": "2026-12-19T22:00:00+01:00",
     "dateLabel": "Samedi 19 décembre 2026",
-    "timeLabel": "Heure à confirmer",
-    "timeStatus": "a_venir",
+    "timeLabel": "22h00",
+    "timeStatus": "confirme",
     "location": {
       "name": "Lieu à venir",
       "status": "a_venir",
