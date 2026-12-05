@@ -15,9 +15,9 @@
 .tcard__band {
   display:flex; align-items:center; justify-content:space-between; gap:.75rem;
   padding:.7rem 1.5rem; background:var(--pc-band); color:var(--pc-fg);
-  font-size:.75rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+  font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
 }
-.tcard__status { padding:.15rem .55rem; border-radius:999px; background:rgba(30,8,4,.85); color:#fff; font-size:.7rem; font-weight:700; letter-spacing:0; text-transform:none; }
+.tcard__status { padding:.15rem .55rem; border-radius:999px; background:rgba(30,8,4,.85); color:#fff; font-size:.7rem; font-weight:600; letter-spacing:0; text-transform:none; }
 .tcard__stage {
   position:relative; display:flex; align-items:center; justify-content:center;
   padding:1rem 1rem 0; min-height:210px;
@@ -34,9 +34,9 @@
 .tcard:hover .tcard__artwork { transform:scale(1.06) translateY(-4px); animation-play-state:paused; }
 @keyframes ticketFloat { 0%,100%{ transform:translateY(0) rotate(-2deg); } 50%{ transform:translateY(-6px) rotate(1deg); } }
 .tcard__top { padding:1.5rem 1.5rem 1.25rem; display:flex; flex-direction:column; gap:.5rem; }
-.tcard__name{font-size:1.25rem;font-weight:800;margin:0;color:var(--blanc)}
+.tcard__name{font-size:1.25rem;font-weight:600;margin:0;color:var(--blanc)}
 .tcard__people{font-size:.875rem;color:var(--beige);margin:0}
-.tcard__price{font-size:clamp(1.75rem,3.5vw,2.25rem);font-weight:800;line-height:1.1;color:var(--blanc)}
+.tcard__price{font-size:clamp(1.75rem,3.5vw,2.25rem);font-weight:600;line-height:1.1;color:var(--blanc)}
 .tcard__perforation { position:relative; height:24px; display:flex; align-items:center; padding-inline:1rem; }
 .tcard__perforation::before,.tcard__perforation::after{
   content:""; position:absolute; top:50%; width:22px; height:22px; border-radius:50%;
