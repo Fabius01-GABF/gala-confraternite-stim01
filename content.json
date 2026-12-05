@@ -673,13 +673,13 @@
     "responseTime": "Réponse habituelle : à confirmer par le comité."
   },
   "legal": {
-    "editor": "Bureaux de Sections Fédérales d’Entités — informations légales à compléter.",
-    "hosting": "Hébergement statique à confirmer.",
-    "privacy": "Les données collectées via les formulaires sont limitées aux informations nécessaires au traitement de la demande. La politique complète sera validée par le comité avant mise en ligne définitive.",
-    "terms": "Les conditions de vente et de remboursement seront publiées avant l’ouverture définitive de la billetterie."
+    "editor": "Comité d’organisation du Gala de Confraternité des STIM — Édition 1.0 (Bureaux de Sections Fédérales d’Entités : ENSTP, ENSGEP, ENSGMM et INSPEI, centre universitaire d’Abomey).",
+    "hosting": "Site statique déployé en HTTPS ; conception graphique et intégration par gabf graphika.",
+    "privacy": "Aucune donnée de billetterie ou de sponsoring n’est stockée sur un serveur ; les demandes sont transmises à votre initiative sur WhatsApp (+229 01 62 38 24 49) et le générateur « J’y serai » traite les images 100 % en local.",
+    "terms": "Aucun paiement en ligne ni billet à code QR : la commande se fait sur WhatsApp avec règlement et remise du ticket en livraison ou retrait auprès du comité."
   },
   "footer": {
     "note": "Tous STIM, une même soirée.",
-    "credit": "Conçu par GABF Graphika — à valider"
+    "credit": "Conçu avec ❤️ par gabf graphika"
   }
 }
