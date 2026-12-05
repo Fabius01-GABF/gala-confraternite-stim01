@@ -242,6 +242,12 @@
 }
 .footer-bottom a { color: rgba(217,185,166,0.8); }
 .footer-bottom a:hover { color: var(--or-clair); }
+.footer-credit { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; }
+.footer-heart {
+  width: 15px; height: 15px; flex: 0 0 15px; display: inline-block;
+  filter: drop-shadow(0 0 6px rgba(245, 166, 35, 0.45));
+  vertical-align: -0.15em;
+}
 
 .page-hero {
   padding: clamp(3rem, 6vw, 5rem) 0 3rem;
