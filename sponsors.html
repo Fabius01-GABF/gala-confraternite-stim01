@@ -40,7 +40,7 @@
     </section>
 
     <section class="section section--alt"><div class="container">
-      <div class="section__head"><p class="eyebrow">Niveaux de partenariat</p><h2>Des espaces <span class="gold-text">ouverts</span></h2><p class="lead">Les emplacements ci-dessous sont disponibles. Ils seront remplacés par les partenaires confirmés.</p></div>
+      <div class="section__head"><p class="eyebrow">Soutien & visibilité</p><h2>Sponsors & <span class="gold-text">partenaires</span></h2><p class="lead">Deux catégories simples sans distinction de grade : les Sponsors qui financent ou soutiennent l’événement et les Partenaires institutionnels. Des espaces restent ouverts aux nouvelles marques.</p></div>
       <div class="info-grid info-grid--2" id="sponsor-levels"></div>
     </section>
 
@@ -48,7 +48,7 @@
       <div>
         <p class="eyebrow">Devenir partenaire</p>
         <h2>Associez votre marque au <span class="gold-text">Gala STIM</span></h2>
-        <p class="lead" style="margin:1rem 0 1.5rem">Associez votre marque à la première édition d’un rendez-vous qui fédère les futurs ingénieurs et techniciens du pays.</p>
+        <p class="lead" style="margin:1rem 0 1.5rem">Associez votre marque à la première édition d’un rendez-vous qui fédère les étudiants des STIM du centre universitaire d’Abomey.</p>
         <div class="card card--soft" style="margin-bottom:1.25rem"><h3 class="card__title">Dossier de sponsoring</h3><p class="card__text">Le dossier de sponsoring est transmis directement sur demande via WhatsApp au même numéro que la billetterie. Renseigne le formulaire ou écris-nous directement pour le recevoir.</p><div style="margin-top:.9rem"><a class="btn btn--ghost btn--sm" id="dossier-wa-quick" href="https://wa.me/2290162382449" target="_blank" rel="noopener noreferrer">Demander le dossier sur WhatsApp</a></div></div>
         <img src="/assets/affiches/CALL_SPONSORS_&_PATNERS.jpg" alt="Visuel appel aux sponsors et partenaires" loading="lazy" decoding="async" style="border-radius:14px;border:1px solid var(--line-soft);width:100%">
       </div>
@@ -58,7 +58,7 @@
           <div class="field"><label for="org">Organisation / entreprise</label><input class="input" id="org" name="organization" required><p class="field__error" data-error-for="organization"></p></div>
           <div class="field"><label for="pname">Nom du contact</label><input class="input" id="pname" name="name" required><p class="field__error" data-error-for="name"></p></div>
           <div class="field"><label for="pphone">Téléphone</label><input class="input" id="pphone" name="phone" inputmode="tel"><p class="field__error" data-error-for="phone"></p></div>
-          <div class="field"><label for="level">Niveau souhaité</label><select class="input" id="level" name="level"><option>Sponsor principal</option><option>Sponsor or</option><option>Sponsor argent</option><option>Partenaire</option><option>Partenaire média</option><option>À discuter</option></select></div>
+          <div class="field"><label for="level">Catégorie souhaitée</label><select class="input" id="level" name="level"><option>Sponsors</option><option>Partenaire</option><option>À discuter</option></select></div>
           <div class="field"><label for="pmsg">Message</label><textarea class="input" id="pmsg" name="message" placeholder="Précise tes besoins ou demande simplement le dossier de sponsoring." required></textarea><p class="field__error" data-error-for="message"></p></div>
           <div class="field field--hp" aria-hidden="true"><label for="company">Entreprise</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
           <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><button class="btn btn--primary" type="submit">Demander via WhatsApp</button><span class="gen-status" data-form-status aria-live="polite"></span></div>
@@ -129,7 +129,7 @@ const f = content.sponsors?.featured;
           "Je vous contacte pour demander le dossier de sponsoring et échanger au sujet d'un partenariat :",
           `- Organisation / entreprise : ${(data.organization || "").trim()}`,
           `- Contact : ${(data.name || "").trim()}`,
-          `- Niveau souhaité : ${(data.level || "À discuter").trim()}`
+          `- Catégorie souhaitée : ${(data.level || "Sponsors").trim()}`
         ];
         if ((data.phone || "").trim()) lines.push(`- Téléphone : ${data.phone.trim()}`);
         if ((data.message || "").trim()) lines.push(`- Message : ${data.message.trim()}`);

@@ -506,16 +506,12 @@
     ],
     "levels": [
       {
-        "name": "Sponsor principal",
-        "items": []
-      },
-      {
-        "name": "Sponsors or",
-        "items": []
-      },
-      {
-        "name": "Sponsors argent",
-        "items": []
+        "name": "Sponsors",
+        "items": [
+          { "name": "FEUA" },
+          { "name": "O'Nickel" },
+          { "name": "Petiero" }
+        ]
       },
       {
         "name": "Partenaires",
@@ -526,10 +522,6 @@
           { "name": "ENSGMM" },
           { "name": "INSPEI" }
         ]
-      },
-      {
-        "name": "Partenaires médias",
-        "items": []
       }
     ],
     "call": {
