@@ -39,7 +39,7 @@
       <div class="container">
         <p class="eyebrow">Générateur d’affiche</p>
         <h1>J’y <span class="gold-text">serai</span></h1>
-        <p class="lead">Ajoute ta photo, zoome et ajuste le cadrage directement sur l’aperçu, puis télécharge et partage ton affiche.</p>
+        <p class="lead">Ajoute ta photo, inscris ton nom, zoome et ajuste le cadrage directement sur l’aperçu, puis télécharge et partage ton affiche.</p>
       </div>
     </section>
 
@@ -65,6 +65,17 @@
               <p class="gen-note gen-note--desktop">Note (affichage ordinateur) : une fois ta photo importée, zoome ou dézoome avec la molette de la souris et fais glisser l’image directement sur l’aperçu pour l’ajuster comme il se doit.</p>
               <p class="gen-note gen-note--touch">Note (affichage mobile / tactile) : une fois ta photo importée, zoome ou dézoome en pinçant à deux doigts et fais glisser l’image au doigt directement sur l’aperçu pour l’ajuster comme il se doit.</p>
               <button class="btn btn--ghost btn--sm" type="button" id="gen-reset">Réinitialiser le cadrage</button>
+              <div class="field">
+                <label for="gen-name">Nom sur l’affiche</label>
+                <input class="input" id="gen-name" type="text" maxlength="40" autocomplete="name" placeholder="Inscris ton nom ou pseudo">
+              </div>
+              <div class="field">
+                <span class="field__label">Couleur du nom</span>
+                <div class="gen-color-row" role="radiogroup" aria-label="Couleur du nom">
+                  <label class="gen-color"><input type="radio" name="nameColor" value="#2C120B" checked> Brun foncé</label>
+                  <label class="gen-color"><input type="radio" name="nameColor" value="#FFFFFF"> Blanc</label>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -82,7 +93,7 @@
             <ul class="gen-tips">
               <li>Utilise une photo nette, visage centré, avec une lumière de face.</li>
               <li>Évite les arrière-plans trop chargés pour un rendu plus propre.</li>
-              <li>Zoome, dézoome et ajuste ta photo directement sur l’aperçu selon ton écran.</li>
+              <li>Zoome, dézoome et ajuste ta photo directement sur l’aperçu selon ton écran ; si ton nom est long, la taille s’ajuste automatiquement.</li>
             </ul>
           </div>
         </div>

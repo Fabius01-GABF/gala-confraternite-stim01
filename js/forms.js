@@ -12,7 +12,7 @@ function clearErrors(form) { form.querySelectorAll("[data-error-for]").forEach(e
 export function validateEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 export function validatePhone(v){ return /^[+]?[\d\s().-]{8,20}$/.test(v); }
 
-export async function submitForm(form, { subject = "Formulaire site Gala STIM", onSuccess } = {}) {
+export async function submitForm(form, { subject = "Formulaire site Gala STIM", mode, buildMessage, onSuccess } = {}) {
   clearErrors(form);
   const hp = getVal(form, "company");
   if (hp) return { ok: true, spam: true };
@@ -24,6 +24,26 @@ export async function submitForm(form, { subject = "Formulaire site Gala STIM", 
   if (btn) btn.disabled = true;
   setStatus("Envoi en cours…");
   try {
+    if (mode === "whatsapp") {
+      const message = buildMessage
+        ? buildMessage(data)
+        : [subject, "", ...Object.entries(data).filter(([, v]) => String(v).trim()).map(([k, v]) => `- ${k} : ${String(v).trim()}`)].join("\n");
+      const waUrl = whatsappLink(message);
+      if (status) {
+        status.textContent = "Redirection vers WhatsApp… ";
+        const link = document.createElement("a");
+        link.href = waUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Ouvrir WhatsApp";
+        link.style.cssText = "color:var(--or);text-decoration:underline";
+        status.appendChild(link);
+        status.className = "gen-status is-ok";
+      }
+      onSuccess?.(data, waUrl);
+      window.location.assign(waUrl);
+      return { ok: true, whatsapp: true, waUrl };
+    }
     if (CONFIG.forms.mode === "endpoint" && CONFIG.forms.endpoint) {
       const res = await fetch(CONFIG.forms.endpoint, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify({ ...data, _subject: subject }) });
       if (!res.ok) throw new Error("endpoint");
@@ -50,7 +70,7 @@ export async function submitForm(form, { subject = "Formulaire site Gala STIM", 
   }
 }
 
-export function bindSimpleForm(form, { required = [], validators = {}, subject, onSuccess } = {}) {
+export function bindSimpleForm(form, { required = [], validators = {}, subject, mode, buildMessage, onSuccess } = {}) {
   if (!form) return;
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -65,6 +85,6 @@ export function bindSimpleForm(form, { required = [], validators = {}, subject, 
       if (v && !fn(v)) { setError(form, name, "Format invalide."); bad = true; }
     }
     if (bad) { form.querySelector("[aria-invalid='true']")?.focus(); return; }
-    await submitForm(form, { subject, onSuccess });
+    await submitForm(form, { subject, mode, buildMessage, onSuccess });
   });
 }

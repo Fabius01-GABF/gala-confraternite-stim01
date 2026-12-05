@@ -502,7 +502,7 @@
     ],
     "call": {
       "title": "Devenir partenaire",
-      "text": "Associez votre marque à la première édition d’un rendez-vous qui fédère les futurs ingénieurs et techniciens du pays. Téléchargez le dossier de sponsoring.",
+      "text": "Associez votre marque à la première édition d’un rendez-vous qui fédère les futurs ingénieurs et techniciens du pays. Demandez le dossier de sponsoring via WhatsApp.",
       "ctaLabel": "Demander le dossier",
       "href": "/sponsors.html#devenir-partenaire",
       "visual": "/assets/affiches/CALL_SPONSORS_&_PATNERS.jpg"
@@ -630,7 +630,7 @@
     },
     {
       "q": "Comment obtenir mon affiche personnalisée ?",
-      "a": "Utilise la page J’y serai : importe ta photo, zoome/dézoome et ajuste le cadrage sur l’aperçu puis télécharge ton affiche en PNG."
+      "a": "Utilise la page J’y serai : importe ta photo, inscris ton nom, zoome/dézoome et ajuste le cadrage sur l’aperçu puis télécharge ton affiche en PNG."
     },
     {
       "q": "Mes photos sont-elles conservées ?",
