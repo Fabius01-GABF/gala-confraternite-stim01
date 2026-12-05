@@ -116,8 +116,16 @@ function footerHTML(content) {
               <span class="brand__sub">Édition 1.0</span>
             </span>
           </a>
-          <p>${content.footer.note}</p>
-          <p class="muted" style="margin-top:.75rem;font-size:.88rem">${content.event.organizers}</p>
+          <p class="footer-brand__quote">${content.footer.note}</p>
+          <p class="footer-brand__org">${content.event.organizers}</p>
+          <div class="footer-chips">
+            <span class="footer-chip">19 déc. 2026 · 22h00</span>
+            <span class="footer-chip">Dress code : ${content.event.dressCode || "Traditionnel"}</span>
+          </div>
+          <div class="footer-brand__actions">
+            <a class="btn btn--primary btn--sm" href="/billetterie.html">Prendre mon pass</a>
+            <a class="btn btn--ghost btn--sm" href="/j-y-serai.html">J’y serai</a>
+          </div>
         </div>
         <div class="footer-col">
           <h3>Navigation</h3>

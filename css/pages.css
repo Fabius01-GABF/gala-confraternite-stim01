@@ -318,9 +318,9 @@
 .sponsor-feature--card .sponsor-feature__logo { width: 96px; height: 96px; flex-basis: 96px; padding: 10px; }
 .sponsor-call { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; }
 
-.cta-banner { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; padding: 2rem; border: 1px solid var(--line-soft); border-radius: var(--radius); background: rgba(255,255,255,0.02); }
+.cta-banner { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; padding: 2.25rem; border: 1px solid rgba(245,166,35,0.22); border-radius: var(--radius); background: linear-gradient(135deg, rgba(245,166,35,0.06), rgba(255,255,255,0.02)); box-shadow: 0 20px 44px rgba(0,0,0,0.2); }
 .cta-banner__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.final-cta { padding: clamp(4rem, 8vw, 7rem) 0; }
+.final-cta { position: relative; padding: clamp(4rem, 8vw, 6.5rem) 0; background: radial-gradient(ellipse 65% 60% at 50% 50%, rgba(245,166,35,0.07), transparent 72%); }
 .final-cta__inner { text-align: center; }
 .final-cta__script { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 0.5rem; }
 
