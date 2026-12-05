@@ -102,9 +102,20 @@
 @media (max-width: 859px) { .header-cta { display: none; } }
 .menu-toggle {
   width: 44px; height: 44px; display: inline-grid; place-items: center;
-  border-radius: 10px; border: 1px solid var(--line-soft); color: var(--blanc);
+  border-radius: 10px;
+  border: 1px solid rgba(245, 166, 35, 0.42);
+  background: rgba(27, 3, 1, 0.9);
+  color: var(--blanc);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(245, 166, 35, 0.08);
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
-.menu-toggle:hover { border-color: var(--line); }
+.menu-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--or);
+  background: rgba(245, 166, 35, 0.1);
+  box-shadow: 0 6px 18px rgba(245, 166, 35, 0.18);
+}
+.menu-toggle .icon--menu { width: 22px; height: 22px; stroke-width: 2; }
 @media (min-width: 1080px) {
   .nav { display: flex; }
   .menu-toggle { display: none; }
@@ -255,15 +266,19 @@
 .music-player__meta { display: flex; flex-direction: column; text-align: left; line-height: 1.1; }
 .music-player__title { font-size: 0.74rem; font-weight: 700; color: var(--blanc); white-space: nowrap; }
 .music-player__sub { font-size: 0.62rem; font-weight: 600; color: var(--or-clair); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
-.music-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.music-eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
 .music-eq span {
-  width: 2.5px; height: 4px; border-radius: 2px; background: var(--or);
-  transition: height 0.2s ease;
+  width: 3px; height: 5px; border-radius: 999px;
+  background: linear-gradient(180deg, var(--or-clair), var(--or));
+  transition: height 0.2s ease, opacity 0.2s ease;
 }
+.music-eq span:nth-child(1) { height: 6px; }
+.music-eq span:nth-child(2) { height: 11px; }
+.music-eq span:nth-child(3) { height: 8px; }
 .music-player.is-playing .music-eq span:nth-child(1) { animation: eqBar 0.75s ease-in-out infinite alternate; }
 .music-player.is-playing .music-eq span:nth-child(2) { animation: eqBar 0.55s ease-in-out 0.18s infinite alternate; }
 .music-player.is-playing .music-eq span:nth-child(3) { animation: eqBar 0.68s ease-in-out 0.34s infinite alternate; }
-@keyframes eqBar { from { height: 4px; } to { height: 12px; } }
+@keyframes eqBar { from { height: 4px; } to { height: 14px; } }
 @media (max-width: 1240px) {
   .music-player { padding-right: 0.55rem; }
   .music-player__meta { display: none; }

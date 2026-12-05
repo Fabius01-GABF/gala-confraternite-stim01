@@ -302,7 +302,7 @@
       "people": "10 personnes",
       "includes": [
         "Accès pour 10 personnes",
-        "Détails complémentaires à confirmer"
+        "Possibilité de table réservée entre amis"
       ],
       "status": "available",
       "ticketImage": "/assets/webp/ticket-groupe.webp",
@@ -635,7 +635,7 @@
     },
     {
       "q": "Que couvre le pass groupe ?",
-      "a": "Le pass groupe couvre un accès pour 10 personnes à 55 000 F CFA. Les avantages détaillés seront confirmés par le comité."
+      "a": "Le pass groupe offre un accès pour 10 personnes à 55 000 F CFA. Il permet notamment de disposer d’une table réservée afin de vivre pleinement le gala entre amis."
     },
     {
       "q": "Puis-je offrir ou transférer mon ticket ?",

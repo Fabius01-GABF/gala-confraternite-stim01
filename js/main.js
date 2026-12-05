@@ -21,7 +21,7 @@ const ICONS = {
   arrow: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
   plus: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
   close: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"/></svg>`,
-  menu: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`,
+  menu: `<svg class="icon icon--menu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.2" cy="7" r="1.45" fill="var(--or-clair)" stroke="none"/><path d="M9.5 7h10"/><circle cx="5.2" cy="12" r="1.45" fill="var(--or-clair)" stroke="none"/><path d="M9.5 12h10"/><circle cx="5.2" cy="17" r="1.45" fill="var(--or-clair)" stroke="none"/><path d="M9.5 17h10"/></svg>`,
   phone: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1A19.5 19.5 0 0 1 3.2 8.8 2 2 0 0 1 5.2 6h3a2 2 0 0 1 2 1.7c.1.9.4 1.7.7 2.5a2 2 0 0 1-.5 2.1L9.1 13a16 16 0 0 0 6.9 6.9l.7-1.3a2 2 0 0 1 2.1-.5c.8.3 1.6.6 2.5.7a2 2 0 0 1 1.7 2z"/></svg>`,
   download: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>`,
   check: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>`
