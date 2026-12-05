@@ -97,14 +97,10 @@ function headerHTML(content, currentPath) {
       <nav class="mobile-menu__nav" aria-label="Navigation mobile">
         ${content.navigation.map((item, i) => {
           const current = currentPath.endsWith(item.href) ? ' aria-current="page"' : "";
-          const sub = item.subtitle ? `<span class="mobile-menu__sub">${item.subtitle}</span>` : "";
           return `<a href="${item.href}"${current}>
             <span class="mobile-menu__link-main">
               <span class="mobile-menu__num">${String(i + 1).padStart(2, "0")}</span>
-              <span class="mobile-menu__text">
-                <span class="mobile-menu__label">${item.label}</span>
-                ${sub}
-              </span>
+              <span class="mobile-menu__label">${item.label}</span>
             </span>
             <span class="mobile-menu__arrow" aria-hidden="true">${icon("arrow")}</span>
           </a>`;
