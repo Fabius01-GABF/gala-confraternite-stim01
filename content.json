@@ -425,17 +425,17 @@
     },
     {
       "name": "ENSGMM",
-      "fullName": "ENSGMM",
+      "fullName": "École Nationale Supérieure de Génie Mathématiques et Modélisation",
       "logo": "/assets/logos/logo_gmm.png",
-      "description": "Nom complet à confirmer. Lien officiel à confirmer.",
+      "description": "Établissement de formation en génie mathématiques et modélisation. Lien officiel à confirmer.",
       "url": "",
-      "status": "a_venir"
+      "status": "confirme"
     },
     {
       "name": "INSPEI",
-      "fullName": "INSPEI — nom complet à confirmer",
+      "fullName": "Institut National Supérieur des classes Préparatoires aux Études d’Ingénieur",
       "logo": "/assets/logos/logo_inspei.png",
-      "description": "Établissement représenté au Gala de Confraternité des STIM. Lien officiel et informations complémentaires à confirmer.",
+      "description": "Institut national préparatoire aux études d’ingénieur représenté au Gala de Confraternité des STIM. Lien officiel à confirmer.",
       "url": "",
       "status": "confirme"
     }

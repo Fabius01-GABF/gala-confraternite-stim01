@@ -166,7 +166,7 @@ function renderInstitutions(content) {
   if (!root) return;
   root.innerHTML = (content.institutions || []).map((inst) => `
     <div class="inst-mini">
-      <div class="inst-mini__logo">${inst.logo ? `<img src="${inst.logo}" alt="Logo ${inst.name}" loading="lazy" decoding="async" width="52" height="52">` : `<span style="font-size:.65rem;color:var(--muted);font-weight:700">À venir</span>`}</div>
+      <div class="inst-mini__logo${inst.name === "ENSTP" ? " inst-mini__logo--white" : ""}">${inst.logo ? `<img src="${inst.logo}" alt="Logo ${inst.name}" loading="lazy" decoding="async" width="52" height="52">` : `<span style="font-size:.65rem;color:var(--muted);font-weight:700">À venir</span>`}</div>
       <div>
         <div class="inst-mini__name">${inst.name}</div>
         <div class="inst-mini__full">${inst.fullName}</div>

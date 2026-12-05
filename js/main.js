@@ -142,7 +142,6 @@ function footerHTML(content) {
         <div class="footer-col">
           <h3>Contact</h3>
           <ul>
-            <li><a href="${content.event.contactPhoneHref}">${content.event.contactPhone}</a></li>
             <li><a href="${content.event.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
             <li><a href="/contact.html">Formulaire de contact</a></li>
             <li><a href="/mentions-legales.html">Mentions légales</a></li>

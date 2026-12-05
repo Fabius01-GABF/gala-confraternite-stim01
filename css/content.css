@@ -23,6 +23,7 @@
 @media(min-width:720px){ .logo-grid{ grid-template-columns:repeat(4,1fr);} }
 .logo-card { padding:1.25rem; border:1px solid var(--line-soft); border-radius:12px; background:rgba(255,255,255,.02); display:grid; gap:.75rem; align-content:start; text-align:center; }
 .logo-card__img { height:72px; display:grid; place-items:center; }
+.logo-card__img--white { background:#fff; border-radius:10px; padding:8px; }
 .logo-card__img img { max-height:72px; width:auto; max-width:100%; object-fit:contain; }
 .logo-card__name { font-weight:700; font-size:.92rem; }
 .logo-card__meta { font-size:.78rem; color:var(--muted); }
