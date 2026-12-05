@@ -111,6 +111,11 @@ h3, .h3 { font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 700; line-height:
   color: transparent;
   animation: goldShimmer 6s linear infinite;
 }
+h1 .gold-text, h2 .gold-text, .h1 .gold-text, .h2 .gold-text {
+  font-style: italic;
+  padding-right: 0.08em;
+}
+.italic-text { font-style: italic; }
 @keyframes goldShimmer {
   0% { background-position: 0% center; }
   100% { background-position: 220% center; }
