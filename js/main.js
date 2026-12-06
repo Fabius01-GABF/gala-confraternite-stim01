@@ -256,7 +256,7 @@ function initMusicPlayer() {
   audio.loop = true;
   audio.preload = "metadata";
   audio.volume = 0.4;
-  audio.innerHTML = `<source src="/musique/single.mp3" type="audio/mpeg"><source src="/musique/single.mpeg" type="audio/mpeg">`;
+  audio.innerHTML = `<source src="/musique/single.mp3?v=2" type="audio/mpeg"><source src="/musique/single.mpeg?v=2" type="audio/mpeg">`;
 
   const btn = document.createElement("button");
   btn.type = "button";
@@ -267,7 +267,7 @@ function initMusicPlayer() {
   btn.innerHTML = `
     <span class="music-player__btn" aria-hidden="true">${playSvg}</span>
     <span class="music-player__meta">
-      <span class="music-player__title">Ambiance · Gala STIM</span>
+      <span class="music-player__title">Bamanou · Stan Tohon</span>
       <span class="music-player__sub" data-music-state>Écouter</span>
     </span>
     <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span></span>`;
