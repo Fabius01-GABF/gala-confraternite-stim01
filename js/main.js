@@ -1,4 +1,7 @@
 import { CONFIG } from "../config.js";
+import { bootMusic, mountMusicPlayer } from "./music.js";
+
+bootMusic();
 
 export async function loadContent() {
   try {
@@ -247,153 +250,7 @@ function initCardSpotlight() {
   }, { passive: true });
 }
 
-function initMusicPlayer() {
-  if (document.querySelector("[data-music-player]")) return;
-  const playSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,5 19,12 7,19"/></svg>`;
-  const pauseSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
-
-  const audio = document.createElement("audio");
-  audio.loop = true;
-  audio.preload = "auto";
-  audio.volume = 0.4;
-  audio.innerHTML = `<source src="/musique/single.mp3?v=2" type="audio/mpeg"><source src="/musique/single.mpeg?v=2" type="audio/mpeg">`;
-
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "music-player";
-  btn.setAttribute("data-music-player", "");
-  btn.setAttribute("aria-pressed", "false");
-  btn.setAttribute("aria-label", "Lire la musique d’ambiance");
-  btn.innerHTML = `
-    <span class="music-player__btn" aria-hidden="true">${playSvg}</span>
-    <span class="music-player__meta">
-      <span class="music-player__title">Bamanou · Stan Tohon</span>
-      <span class="music-player__sub" data-music-state>Écouter</span>
-    </span>
-    <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span></span>`;
-
-  const actions = document.querySelector(".header-actions");
-  document.body.appendChild(audio);
-  if (actions) actions.prepend(btn);
-  else document.body.appendChild(btn);
-
-  const iconWrap = btn.querySelector(".music-player__btn");
-  const stateEl = btn.querySelector("[data-music-state]");
-  const KEY_STATE = "gala-stim-music-playing";
-  const KEY_TIME = "gala-stim-music-time";
-  const KEY_TRACK = "gala-stim-music-track";
-  const TRACK_ID = "bamanou-v2";
-
-  if (sessionStorage.getItem(KEY_TRACK) !== TRACK_ID) {
-    sessionStorage.setItem(KEY_TRACK, TRACK_ID);
-    sessionStorage.removeItem(KEY_TIME);
-  }
-
-  const syncUI = (playing) => {
-    btn.classList.toggle("is-playing", playing);
-    btn.setAttribute("aria-pressed", playing ? "true" : "false");
-    btn.setAttribute("aria-label", playing ? "Mettre en pause la musique d’ambiance" : "Lire la musique d’ambiance");
-    iconWrap.innerHTML = playing ? pauseSvg : playSvg;
-    stateEl.textContent = playing ? "En lecture" : "Écouter";
-  };
-
-  audio.addEventListener("play", () => syncUI(true));
-  audio.addEventListener("playing", () => syncUI(true));
-  audio.addEventListener("pause", () => syncUI(false));
-  audio.addEventListener("error", () => syncUI(false));
-  audio.addEventListener("ended", () => {
-    if (sessionStorage.getItem(KEY_STATE) !== "0") {
-      try { audio.currentTime = 0; } catch {}
-      audio.play().catch(() => syncUI(false));
-    }
-  });
-
-  const savedTime = parseFloat(sessionStorage.getItem(KEY_TIME) || "0");
-  if (Number.isFinite(savedTime) && savedTime > 0) {
-    audio.addEventListener("canplay", () => {
-      try {
-        if (!Number.isFinite(audio.duration) || savedTime >= audio.duration - 1) return;
-        for (let i = 0; i < audio.seekable.length; i++) {
-          if (savedTime >= audio.seekable.start(i) && savedTime <= audio.seekable.end(i)) {
-            audio.currentTime = savedTime;
-            break;
-          }
-        }
-      } catch {
-        // Ignore seek errors on servers without byte-range support
-      }
-    }, { once: true });
-  }
-  let lastSavedAt = 0;
-  audio.addEventListener("timeupdate", () => {
-    if (audio.paused) return;
-    const now = Date.now();
-    if (now - lastSavedAt > 1000) {
-      lastSavedAt = now;
-      sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0));
-    }
-  });
-  window.addEventListener("pagehide", () => {
-    if (!audio.paused) sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0));
-  });
-
-  const UNLOCK_EVENTS = ["click", "touchend", "keydown"];
-  const disarmUnlock = () => {
-    UNLOCK_EVENTS.forEach((evt) => document.removeEventListener(evt, unlock, true));
-  };
-
-  let pendingPlay = null;
-  const startPlayback = async () => {
-    if (pendingPlay) return pendingPlay;
-    pendingPlay = (async () => {
-      try {
-        if (audio.error) audio.load();
-        await audio.play();
-        sessionStorage.setItem(KEY_STATE, "1");
-        syncUI(true);
-        disarmUnlock();
-        return true;
-      } catch {
-        syncUI(false);
-        return false;
-      } finally {
-        pendingPlay = null;
-      }
-    })();
-    return pendingPlay;
-  };
-
-  const pausePlayback = () => {
-    disarmUnlock();
-    audio.pause();
-    sessionStorage.setItem(KEY_STATE, "0");
-    sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0));
-    syncUI(false);
-  };
-
-  const unlock = (e) => {
-    if (btn.contains(e.target)) return;
-    if (sessionStorage.getItem(KEY_STATE) === "0") {
-      disarmUnlock();
-      return;
-    }
-    if (audio.paused) startPlayback();
-    else disarmUnlock();
-  };
-
-  btn.addEventListener("click", () => {
-    if (audio.paused) startPlayback();
-    else pausePlayback();
-  });
-
-  const pref = sessionStorage.getItem(KEY_STATE);
-  if (pref !== "0") {
-    startPlayback().then((ok) => {
-      if (ok || sessionStorage.getItem(KEY_STATE) === "0") return;
-      UNLOCK_EVENTS.forEach((evt) => document.addEventListener(evt, unlock, { capture: true, passive: true }));
-    });
-  }
-}
+// Le moteur audio autonome est gere dans ./music.js et lance des l'import.
 
 function initHeaderTypewriter() {
   const els = [...document.querySelectorAll("[data-brand-typed]")].filter((el) => !el.dataset.twBound);
@@ -454,7 +311,7 @@ export function mountShell(content) {
   initHeaderTypewriter();
   mountAmbientMotes();
   initCardSpotlight();
-  initMusicPlayer();
+  mountMusicPlayer();
 
   let progress = document.querySelector(".scroll-progress");
   if (!progress) {
