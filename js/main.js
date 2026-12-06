@@ -254,7 +254,7 @@ function initMusicPlayer() {
 
   const audio = document.createElement("audio");
   audio.loop = true;
-  audio.preload = "metadata";
+  audio.preload = "auto";
   audio.volume = 0.4;
   audio.innerHTML = `<source src="/musique/single.mp3?v=2" type="audio/mpeg"><source src="/musique/single.mpeg?v=2" type="audio/mpeg">`;
 
@@ -281,6 +281,13 @@ function initMusicPlayer() {
   const stateEl = btn.querySelector("[data-music-state]");
   const KEY_STATE = "gala-stim-music-playing";
   const KEY_TIME = "gala-stim-music-time";
+  const KEY_TRACK = "gala-stim-music-track";
+  const TRACK_ID = "bamanou-v2";
+
+  if (sessionStorage.getItem(KEY_TRACK) !== TRACK_ID) {
+    sessionStorage.setItem(KEY_TRACK, TRACK_ID);
+    sessionStorage.removeItem(KEY_TIME);
+  }
 
   const syncUI = (playing) => {
     btn.classList.toggle("is-playing", playing);
@@ -290,33 +297,69 @@ function initMusicPlayer() {
     stateEl.textContent = playing ? "En lecture" : "Écouter";
   };
 
+  audio.addEventListener("play", () => syncUI(true));
+  audio.addEventListener("playing", () => syncUI(true));
+  audio.addEventListener("pause", () => syncUI(false));
+  audio.addEventListener("error", () => syncUI(false));
+
   const savedTime = parseFloat(sessionStorage.getItem(KEY_TIME) || "0");
   if (Number.isFinite(savedTime) && savedTime > 0) {
     audio.addEventListener("loadedmetadata", () => {
-      if (savedTime < (audio.duration || Infinity)) audio.currentTime = savedTime;
+      try {
+        if (Number.isFinite(audio.duration) && savedTime < audio.duration - 1) {
+          audio.currentTime = savedTime;
+        }
+      } catch {
+        // Ignore seek errors on servers without byte-range support
+      }
     }, { once: true });
   }
   window.addEventListener("pagehide", () => {
     if (!audio.paused) sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0));
   });
 
+  const UNLOCK_EVENTS = ["click", "touchend", "keydown"];
+  const disarmUnlock = () => {
+    UNLOCK_EVENTS.forEach((evt) => document.removeEventListener(evt, unlock, true));
+  };
+
+  let pendingPlay = null;
   const startPlayback = async () => {
-    try {
-      await audio.play();
-      sessionStorage.setItem(KEY_STATE, "1");
-      syncUI(true);
-      return true;
-    } catch {
-      syncUI(false);
-      return false;
-    }
+    if (pendingPlay) return pendingPlay;
+    pendingPlay = (async () => {
+      try {
+        if (audio.error) audio.load();
+        await audio.play();
+        sessionStorage.setItem(KEY_STATE, "1");
+        syncUI(true);
+        disarmUnlock();
+        return true;
+      } catch {
+        syncUI(false);
+        return false;
+      } finally {
+        pendingPlay = null;
+      }
+    })();
+    return pendingPlay;
   };
 
   const pausePlayback = () => {
+    disarmUnlock();
     audio.pause();
     sessionStorage.setItem(KEY_STATE, "0");
     sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0));
     syncUI(false);
+  };
+
+  const unlock = (e) => {
+    if (btn.contains(e.target)) return;
+    if (sessionStorage.getItem(KEY_STATE) === "0") {
+      disarmUnlock();
+      return;
+    }
+    if (audio.paused) startPlayback();
+    else disarmUnlock();
   };
 
   btn.addEventListener("click", () => {
@@ -327,15 +370,8 @@ function initMusicPlayer() {
   const pref = sessionStorage.getItem(KEY_STATE);
   if (pref !== "0") {
     startPlayback().then((ok) => {
-      if (ok) return;
-      const unlock = (e) => {
-        if (btn.contains(e.target)) return;
-        document.removeEventListener("pointerdown", unlock);
-        document.removeEventListener("keydown", unlock);
-        if (sessionStorage.getItem(KEY_STATE) !== "0" && audio.paused) startPlayback();
-      };
-      document.addEventListener("pointerdown", unlock, { passive: true });
-      document.addEventListener("keydown", unlock, { passive: true });
+      if (ok || sessionStorage.getItem(KEY_STATE) === "0") return;
+      UNLOCK_EVENTS.forEach((evt) => document.addEventListener(evt, unlock, { capture: true, passive: true }));
     });
   }
 }
