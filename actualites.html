@@ -44,10 +44,86 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-const content = await loadContent(); mountShell(content);
-const items = content.news?.items || [];
+    const content = await loadContent(); mountShell(content);
+
+    const JJ_AVAILABLE_DAYS = new Set([14, 13, 10, 8, 7, 5, 4, 3, 2, 1]);
+    const targetDay = String(content.event?.date || "2026-12-19").slice(0, 10);
+    const [ey, em, ed] = targetDay.split("-").map(Number);
+
+    function getBeninDaysLeft(nowMs = Date.now()) {
+      const benin = new Date(nowMs + 3600000);
+      const todayUtc = Date.UTC(benin.getUTCFullYear(), benin.getUTCMonth(), benin.getUTCDate());
+      const eventUtc = Date.UTC(ey, em - 1, ed);
+      return Math.round((eventUtc - todayUtc) / 86400000);
+    }
+
+    function formatBeninDate(nowMs = Date.now()) {
+      const dateStr = new Intl.DateTimeFormat("fr-FR", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Porto-Novo"
+      }).format(new Date(nowMs));
+      return dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+    }
+
+    function buildJjReminder(days) {
+      if (days === 1) {
+        return {
+          title: `Demain, c’est le <span class="gold-text italic-text">grand soir</span> !`,
+          text: "J-1 avant le Gala de Confraternité des STIM (samedi 19 décembre 2026 à 22h00). Prépare ta tenue traditionnelle, finalise la remise de ton pass sur WhatsApp et partage ton affiche « J’y serai » avant l’ouverture."
+        };
+      }
+      if (days <= 5) {
+        return {
+          title: `Plus que <span class="gold-text italic-text">${days} jours</span> avant le Gala !`,
+          text: "Le compte à rebours s’accélère : rendez-vous le samedi 19 décembre 2026 à 22h00 pour célébrer les STIM du centre universitaire d’Abomey en tenue traditionnelle. Si tu n’as pas encore ton pass, passe commande dès maintenant sur WhatsApp."
+        };
+      }
+      if (days <= 10) {
+        return {
+          title: `<span class="gold-text italic-text">J-${days}</span> avant la soirée des STIM`,
+          text: "L’échéance approche ! Petit rappel : le Gala de Confraternité des STIM aura lieu le samedi 19 décembre 2026 à 22h00. Pense à réserver ton pass (simple, binôme ou groupe) et à créer ton affiche personnalisée « J’y serai »."
+        };
+      }
+      return {
+        title: `Compte à rebours : <span class="gold-text italic-text">J-${days}</span>`,
+        text: `Encore ${days} jours avant le grand rendez-vous des étudiants des STIM du centre universitaire d’Abomey ! Rendez-vous le samedi 19 décembre 2026 à 22h00 en tenue traditionnelle. Réserve ton pass dès aujourd’hui ou réalise ton affiche « J’y serai ».`
+      };
+    }
+
+    const newsList = document.getElementById("news-list");
+    const daysLeft = getBeninDaysLeft();
+    const parts = [];
+
+    if (JJ_AVAILABLE_DAYS.has(daysLeft)) {
+      const msg = buildJjReminder(daysLeft);
+      const src = `/assets/jj_flyers/JJ-${daysLeft}.jpg`;
+      parts.push(`
+        <article class="news-jj" data-jj-day="${daysLeft}">
+          <div class="news-jj__media">
+            <img src="${src}" alt="Affiche compte à rebours J-${daysLeft} du Gala de Confraternité des STIM" width="1080" height="1080">
+          </div>
+          <div class="news-jj__body">
+            <div class="news-jj__meta">
+              <span class="tag">J-${daysLeft}</span>
+              <span class="badge-status badge-status--ok">${formatBeninDate()}</span>
+            </div>
+            <h2 class="news-jj__title">${msg.title}</h2>
+            <p class="news-jj__text">${msg.text}</p>
+            <div class="news-jj__actions">
+              <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
+              <a class="btn btn--ghost" href="/j-y-serai.html">Créer mon affiche « J’y serai »</a>
+            </div>
+          </div>
+        </article>
+      `);
+    }
+
+    const items = content.news?.items || [];
     if (items.length) {
-      document.getElementById('news-list').innerHTML = `<div class="list-cards">${items.map(n=>`<article class="card"><p class="eyebrow">${n.date||''}</p><h2 class="card__title">${n.title}</h2><p class="card__text">${n.excerpt||''}</p></article>`).join('')}</div>`;
+      parts.push(`<div class="list-cards">${items.map(n=>`<article class="card"><p class="eyebrow">${n.date||''}</p><h2 class="card__title">${n.title}</h2><p class="card__text">${n.excerpt||''}</p></article>`).join('')}</div>`);
+    }
+
+    if (parts.length) {
+      newsList.innerHTML = parts.join("");
       document.querySelector('#news-list + .card').style.display = 'none';
     }
   </script>
