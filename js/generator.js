@@ -1,7 +1,7 @@
-const TEMPLATE_SRC = "/assets/affiches/J_Y_SERAI.jpg?v=4";
+const TEMPLATE_SRC = "/assets/affiches/J_Y_SERAI.jpg?v=5";
 const SIZE = 1080;
-const ZONE = Object.freeze({ x: 313, y: 379, w: 506, h: 563, shadeStartY: 610 });
-const GOLD_BOX = Object.freeze({ x: 565, y: 777, w: 360, h: 50, cx: 745, cy: 803, padX: 16 });
+const ZONE = Object.freeze({ x: 306, y: 388, w: 506, h: 570, shadeStartY: 660 });
+const GOLD_BOX = Object.freeze({ x: 565, y: 777, w: 360, h: 50, cx: 745, cy: 802, padX: 16 });
 
 const state = {
   templateReady: false, fgCanvas: null, shadeCanvas: null, userCanvas: null,
@@ -69,8 +69,8 @@ function buildChromaLayers(tplImg) {
   const sctx = shadeCanvas.getContext("2d");
   const grad = sctx.createLinearGradient(0, ZONE.shadeStartY, 0, ZONE.y + ZONE.h);
   grad.addColorStop(0, "rgba(30, 8, 4, 0)");
-  grad.addColorStop(0.6, "rgba(30, 8, 4, 0.42)");
-  grad.addColorStop(1, "rgba(30, 8, 4, 0.84)");
+  grad.addColorStop(0.6, "rgba(30, 8, 4, 0.45)");
+  grad.addColorStop(1, "rgba(30, 8, 4, 0.96)");
   sctx.fillStyle = grad;
   sctx.fillRect(ZONE.x, ZONE.shadeStartY, ZONE.w, ZONE.y + ZONE.h - ZONE.shadeStartY);
 
