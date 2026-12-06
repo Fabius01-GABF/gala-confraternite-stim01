@@ -1,0 +1,78 @@
+export const JJ_AVAILABLE_DAYS = Object.freeze([14, 13, 10, 8, 7, 5, 4, 3, 2, 1]);
+
+/**
+ * Calcule le nombre de jours calendaires restants jusqu'au gala (fuseau horaire Bénin UTC+1).
+ */
+export function getBeninDaysLeft(targetDate = "2026-12-19", nowMs = Date.now()) {
+  const dayStr = String(targetDate || "2026-12-19").slice(0, 10);
+  const [ey, em, ed] = dayStr.split("-").map(Number);
+  const benin = new Date(nowMs + 3600000);
+  const todayUtc = Date.UTC(benin.getUTCFullYear(), benin.getUTCMonth(), benin.getUTCDate());
+  const eventUtc = Date.UTC(ey, em - 1, ed);
+  return Math.round((eventUtc - todayUtc) / 86400000);
+}
+
+/**
+ * Formate la date courante au fuseau horaire du Bénin.
+ */
+export function formatBeninDate(nowMs = Date.now()) {
+  const dateStr = new Intl.DateTimeFormat("fr-FR", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Porto-Novo"
+  }).format(new Date(nowMs));
+  return dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+}
+
+/**
+ * Retourne le flyer JJ- actif pendant toute la journée concernée, ou null.
+ */
+export function getActiveJjFlyer(targetDate = "2026-12-19", nowMs = Date.now()) {
+  const daysLeft = getBeninDaysLeft(targetDate, nowMs);
+  if (!JJ_AVAILABLE_DAYS.includes(daysLeft)) return null;
+  return {
+    day: daysLeft,
+    src: `/assets/jj_flyers/JJ-${daysLeft}.jpg`,
+    caption: `Compte à rebours J-${daysLeft}`,
+    alt: `Affiche compte à rebours J-${daysLeft} du Gala de Confraternité des STIM`
+  };
+}
+
+/**
+ * Retourne les flyers JJ- dont la journée est déjà clôturée (dans l'ordre chronologique J-14 -> J-1).
+ */
+export function getClosedJjFlyers(targetDate = "2026-12-19", nowMs = Date.now()) {
+  const daysLeft = getBeninDaysLeft(targetDate, nowMs);
+  return JJ_AVAILABLE_DAYS
+    .filter((d) => d > daysLeft)
+    .map((d) => ({
+      day: d,
+      src: `/assets/jj_flyers/JJ-${d}.jpg`,
+      caption: `Compte à rebours J-${d}`,
+      alt: `Affiche compte à rebours J-${d} du Gala de Confraternité des STIM`
+    }));
+}
+
+/**
+ * Fusionne les flyers JJ- clôturés dans la liste d'éléments de la galerie sans doublon.
+ */
+export function mergeClosedJjIntoGallery(baseItems = [], targetDate = "2026-12-19", nowMs = Date.now()) {
+  const items = [...baseItems];
+  const seenDays = new Set();
+  let lastJjIdx = -1;
+
+  items.forEach((it, idx) => {
+    const m = String(it?.src || "").match(/JJ-(\d+)\./i);
+    if (m) {
+      seenDays.add(Number(m[1]));
+      lastJjIdx = idx;
+    }
+  });
+
+  const closedToAdd = getClosedJjFlyers(targetDate, nowMs)
+    .filter((f) => !seenDays.has(f.day))
+    .map(({ src, alt, caption }) => ({ src, alt, caption }));
+
+  if (!closedToAdd.length) return items;
+  const insertAt = lastJjIdx >= 0 ? lastJjIdx + 1 : 1;
+  items.splice(insertAt, 0, ...closedToAdd);
+  return items;
+}

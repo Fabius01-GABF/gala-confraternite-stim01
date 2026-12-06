@@ -52,8 +52,9 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-const content = await loadContent(); mountShell(content);
-const items = content.gallery?.items || [];
+    import { mergeClosedJjIntoGallery } from "/js/jj-flyers.js";
+    const content = await loadContent(); mountShell(content);
+    const items = mergeClosedJjIntoGallery(content.gallery?.items || [], content.event?.date);
     const grid = document.getElementById('gallery-grid');
     grid.innerHTML = items.map((it,i)=>`<button class="gallery-item" type="button" data-i="${i}"><img src="${it.src}" alt="${it.alt}" loading="lazy" decoding="async"><div class="gallery-item__cap">${it.caption||''}</div></button>`).join('');
     const lb = document.getElementById('lightbox'), img = document.getElementById('lightbox-img'), cap = document.getElementById('lightbox-cap');

@@ -44,25 +44,8 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
+    import { getActiveJjFlyer, formatBeninDate } from "/js/jj-flyers.js";
     const content = await loadContent(); mountShell(content);
-
-    const JJ_AVAILABLE_DAYS = new Set([14, 13, 10, 8, 7, 5, 4, 3, 2, 1]);
-    const targetDay = String(content.event?.date || "2026-12-19").slice(0, 10);
-    const [ey, em, ed] = targetDay.split("-").map(Number);
-
-    function getBeninDaysLeft(nowMs = Date.now()) {
-      const benin = new Date(nowMs + 3600000);
-      const todayUtc = Date.UTC(benin.getUTCFullYear(), benin.getUTCMonth(), benin.getUTCDate());
-      const eventUtc = Date.UTC(ey, em - 1, ed);
-      return Math.round((eventUtc - todayUtc) / 86400000);
-    }
-
-    function formatBeninDate(nowMs = Date.now()) {
-      const dateStr = new Intl.DateTimeFormat("fr-FR", {
-        weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Porto-Novo"
-      }).format(new Date(nowMs));
-      return dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
-    }
 
     function buildJjReminder(days) {
       if (days === 1) {
@@ -90,20 +73,19 @@
     }
 
     const newsList = document.getElementById("news-list");
-    const daysLeft = getBeninDaysLeft();
+    const activeJj = getActiveJjFlyer(content.event?.date);
     const parts = [];
 
-    if (JJ_AVAILABLE_DAYS.has(daysLeft)) {
-      const msg = buildJjReminder(daysLeft);
-      const src = `/assets/jj_flyers/JJ-${daysLeft}.jpg`;
+    if (activeJj) {
+      const msg = buildJjReminder(activeJj.day);
       parts.push(`
-        <article class="news-jj" data-jj-day="${daysLeft}">
+        <article class="news-jj" data-jj-day="${activeJj.day}">
           <div class="news-jj__media">
-            <img src="${src}" alt="Affiche compte à rebours J-${daysLeft} du Gala de Confraternité des STIM" width="1080" height="1080">
+            <img src="${activeJj.src}" alt="${activeJj.alt}" width="1080" height="1080">
           </div>
           <div class="news-jj__body">
             <div class="news-jj__meta">
-              <span class="tag">J-${daysLeft}</span>
+              <span class="tag">J-${activeJj.day}</span>
               <span class="badge-status badge-status--ok">${formatBeninDate()}</span>
             </div>
             <h2 class="news-jj__title">${msg.title}</h2>
