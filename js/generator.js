@@ -1,10 +1,10 @@
 const TEMPLATE_SRC = "/assets/affiches/J_Y_SERAI.jpg?v=5";
 const SIZE = 1080;
-const ZONE = Object.freeze({ x: 306, y: 388, w: 506, h: 570, shadeStartY: 660 });
+const ZONE = Object.freeze({ x: 306, y: 388, w: 506, h: 534, scanH: 579, shadeStartY: 680 });
 const GOLD_BOX = Object.freeze({ x: 565, y: 777, w: 360, h: 50, cx: 745, cy: 802, padX: 16 });
 
 const state = {
-  templateReady: false, fgCanvas: null, shadeCanvas: null, userCanvas: null,
+  templateReady: false, fgCanvas: null, userLayer: null, userCanvas: null,
   zoom: 1, offsetX: 0, offsetY: 0, name: "", nameColor: "#2C120B",
   pointers: new Map(), lastPinchDist: null, lastDragPos: null,
 };
@@ -44,15 +44,27 @@ function buildChromaLayers(tplImg) {
   tctx.drawImage(tplImg, 0, 0, size, size);
   const imgData = tctx.getImageData(0, 0, size, size);
   const d = imgData.data;
+  const fadeEndY = ZONE.y + ZONE.h;
+  const scanEndY = ZONE.y + ZONE.scanH;
 
-  for (let y = ZONE.y; y <= ZONE.y + ZONE.h; y += 1) {
+  for (let y = ZONE.y; y <= scanEndY; y += 1) {
+    const lIdx = (y * size + (ZONE.x - 8)) * 4;
+    const rIdx = (y * size + (ZONE.x + ZONE.w + 8)) * 4;
     for (let x = ZONE.x; x <= ZONE.x + ZONE.w; x += 1) {
       const idx = (y * size + x) * 4;
       const r = d[idx], g = d[idx + 1], b = d[idx + 2];
       if ((r > 120 && r >= g) || (b > 170 && r > 170)) continue;
+      if (y >= fadeEndY) {
+        const t = (x - ZONE.x) / ZONE.w;
+        d[idx] = Math.round(d[lIdx] + (d[rIdx] - d[lIdx]) * t);
+        d[idx + 1] = Math.round(d[lIdx + 1] + (d[rIdx + 1] - d[lIdx + 1]) * t);
+        d[idx + 2] = Math.round(d[lIdx + 2] + (d[rIdx + 2] - d[lIdx + 2]) * t);
+        d[idx + 3] = 255;
+        continue;
+      }
       const domB = g - b;
       const domR = g - r;
-      if (domB > 15 && domR > -28) {
+      if (domB > 12 && domR > -28) {
         const fgAlpha = Math.max(0, Math.min(1, (b - 12) / 145));
         if (fgAlpha > 0.05) d[idx + 1] = Math.min(g, Math.round(0.5 * (r + b)) + 12);
         d[idx + 3] = Math.round(fgAlpha * 255);
@@ -64,18 +76,11 @@ function buildChromaLayers(tplImg) {
   fgCanvas.width = size; fgCanvas.height = size;
   fgCanvas.getContext("2d").putImageData(imgData, 0, 0);
 
-  const shadeCanvas = document.createElement("canvas");
-  shadeCanvas.width = size; shadeCanvas.height = size;
-  const sctx = shadeCanvas.getContext("2d");
-  const grad = sctx.createLinearGradient(0, ZONE.shadeStartY, 0, ZONE.y + ZONE.h);
-  grad.addColorStop(0, "rgba(30, 8, 4, 0)");
-  grad.addColorStop(0.6, "rgba(30, 8, 4, 0.45)");
-  grad.addColorStop(1, "rgba(30, 8, 4, 0.96)");
-  sctx.fillStyle = grad;
-  sctx.fillRect(ZONE.x, ZONE.shadeStartY, ZONE.w, ZONE.y + ZONE.h - ZONE.shadeStartY);
+  const userLayer = document.createElement("canvas");
+  userLayer.width = size; userLayer.height = size;
 
   state.fgCanvas = fgCanvas;
-  state.shadeCanvas = shadeCanvas;
+  state.userLayer = userLayer;
 }
 
 async function decodeImage(file) {
@@ -185,23 +190,35 @@ function draw() {
   if (!canvas || !state.templateReady) return;
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, SIZE, SIZE);
-  ctx.fillStyle = "#1E0804";
+  ctx.fillStyle = "#2D0803";
   ctx.fillRect(0, 0, SIZE, SIZE);
 
-  if (state.userCanvas) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(ZONE.x, ZONE.y, ZONE.w, ZONE.h);
-    ctx.clip();
+  if (state.userCanvas && state.userLayer) {
+    const uctx = state.userLayer.getContext("2d");
+    uctx.clearRect(0, 0, SIZE, SIZE);
+    uctx.save();
+    uctx.beginPath();
+    uctx.rect(ZONE.x, ZONE.y, ZONE.w, ZONE.h);
+    uctx.clip();
     const baseScale = Math.max(ZONE.w / state.userCanvas.width, ZONE.h / state.userCanvas.height);
     const scale = baseScale * state.zoom;
     const dw = state.userCanvas.width * scale;
     const dh = state.userCanvas.height * scale;
     const dx = ZONE.x + (ZONE.w - dw) / 2 + state.offsetX;
     const dy = ZONE.y + (ZONE.h - dh) / 2 + state.offsetY;
-    ctx.drawImage(state.userCanvas, dx, dy, dw, dh);
-    ctx.drawImage(state.shadeCanvas, 0, 0);
-    ctx.restore();
+    uctx.drawImage(state.userCanvas, dx, dy, dw, dh);
+    uctx.globalCompositeOperation = "destination-in";
+    const fadeEnd = ZONE.y + ZONE.h;
+    const grad = uctx.createLinearGradient(0, ZONE.shadeStartY, 0, fadeEnd);
+    grad.addColorStop(0, "rgba(0, 0, 0, 1)");
+    grad.addColorStop(0.55, "rgba(0, 0, 0, 0.52)");
+    grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+    uctx.fillStyle = "#000";
+    uctx.fillRect(ZONE.x, ZONE.y, ZONE.w, ZONE.shadeStartY - ZONE.y);
+    uctx.fillStyle = grad;
+    uctx.fillRect(ZONE.x, ZONE.shadeStartY, ZONE.w, fadeEnd - ZONE.shadeStartY);
+    uctx.restore();
+    ctx.drawImage(state.userLayer, 0, 0);
   }
 
   ctx.drawImage(state.fgCanvas, 0, 0);
