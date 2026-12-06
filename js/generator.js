@@ -209,14 +209,14 @@ function draw() {
     uctx.drawImage(state.userCanvas, dx, dy, dw, dh);
     uctx.globalCompositeOperation = "destination-in";
     const fadeEnd = ZONE.y + ZONE.h;
-    const grad = uctx.createLinearGradient(0, ZONE.shadeStartY, 0, fadeEnd);
+    const stopStart = (ZONE.shadeStartY - ZONE.y) / ZONE.h;
+    const grad = uctx.createLinearGradient(0, ZONE.y, 0, fadeEnd);
     grad.addColorStop(0, "rgba(0, 0, 0, 1)");
-    grad.addColorStop(0.55, "rgba(0, 0, 0, 0.52)");
+    grad.addColorStop(stopStart, "rgba(0, 0, 0, 1)");
+    grad.addColorStop(stopStart + (1 - stopStart) * 0.55, "rgba(0, 0, 0, 0.52)");
     grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-    uctx.fillStyle = "#000";
-    uctx.fillRect(ZONE.x, ZONE.y, ZONE.w, ZONE.shadeStartY - ZONE.y);
     uctx.fillStyle = grad;
-    uctx.fillRect(ZONE.x, ZONE.shadeStartY, ZONE.w, fadeEnd - ZONE.shadeStartY);
+    uctx.fillRect(ZONE.x, ZONE.y, ZONE.w, ZONE.h);
     uctx.restore();
     ctx.drawImage(state.userLayer, 0, 0);
   }
