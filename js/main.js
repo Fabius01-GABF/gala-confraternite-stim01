@@ -301,19 +301,38 @@ function initMusicPlayer() {
   audio.addEventListener("playing", () => syncUI(true));
   audio.addEventListener("pause", () => syncUI(false));
   audio.addEventListener("error", () => syncUI(false));
+  audio.addEventListener("ended", () => {
+    if (sessionStorage.getItem(KEY_STATE) !== "0") {
+      try { audio.currentTime = 0; } catch {}
+      audio.play().catch(() => syncUI(false));
+    }
+  });
 
   const savedTime = parseFloat(sessionStorage.getItem(KEY_TIME) || "0");
   if (Number.isFinite(savedTime) && savedTime > 0) {
-    audio.addEventListener("loadedmetadata", () => {
+    audio.addEventListener("canplay", () => {
       try {
-        if (Number.isFinite(audio.duration) && savedTime < audio.duration - 1) {
-          audio.currentTime = savedTime;
+        if (!Number.isFinite(audio.duration) || savedTime >= audio.duration - 1) return;
+        for (let i = 0; i < audio.seekable.length; i++) {
+          if (savedTime >= audio.seekable.start(i) && savedTime <= audio.seekable.end(i)) {
+            audio.currentTime = savedTime;
+            break;
+          }
         }
       } catch {
         // Ignore seek errors on servers without byte-range support
       }
     }, { once: true });
   }
+  let lastSavedAt = 0;
+  audio.addEventListener("timeupdate", () => {
+    if (audio.paused) return;
+    const now = Date.now();
+    if (now - lastSavedAt > 1000) {
+      lastSavedAt = now;
+      sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0));
+    }
+  });
   window.addEventListener("pagehide", () => {
     if (!audio.paused) sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0));
   });
