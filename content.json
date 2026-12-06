@@ -453,6 +453,15 @@
     },
     "confirmed": [
       {
+        "name": "FEUNSTIM",
+        "logo": "/assets/logos/logo_feunstim.jpg",
+        "url": "",
+        "status": "confirme",
+        "label": "Sponsor confirmé",
+        "text": "Fédération des Étudiants de l’UNSTIM — deuxième organisation représentative des étudiants de l’UNSTIM auprès des instances administratives et rectorales.",
+        "urlLabel": "Page Facebook à confirmer"
+      },
+      {
         "name": "O'Nickel",
         "logo": "/assets/logos/o-nickel.PNG",
         "url": "https://o-nickel.com",
@@ -498,6 +507,7 @@
         "name": "Sponsors",
         "items": [
           { "name": "FEUA" },
+          { "name": "FEUNSTIM" },
           { "name": "O'Nickel" },
           { "name": "Petiero" }
         ]
@@ -545,6 +555,11 @@
         "caption": "Sponsor — FEUA"
       },
       {
+        "src": "/assets/affiches/DECOUVREZ_FEUNSTIM.jpg",
+        "alt": "Affiche sponsor FEUNSTIM",
+        "caption": "Sponsor — FEUNSTIM"
+      },
+      {
         "src": "/assets/affiches/DECOUVREZ_O-NICKEL.jpg",
         "alt": "Affiche sponsor O’NICKEL",
         "caption": "Sponsor — O’NICKEL"
@@ -585,21 +600,28 @@
       "format": "JPG",
       "size": "À confirmer",
       "href": "/assets/affiches/DECOUVREZ_FEUA.jpg",
-      "description": "Affiche dédiée au partenaire FEUA."
+      "description": "Affiche dédiée au sponsor FEUA."
+    },
+    {
+      "title": "Découvrir nos sponsors — FEUNSTIM",
+      "format": "JPG",
+      "size": "À confirmer",
+      "href": "/assets/affiches/DECOUVREZ_FEUNSTIM.jpg",
+      "description": "Affiche dédiée au sponsor FEUNSTIM."
     },
     {
       "title": "Découvrir nos sponsors — O’NICKEL",
       "format": "JPG",
       "size": "À confirmer",
       "href": "/assets/affiches/DECOUVREZ_O-NICKEL.jpg",
-      "description": "Affiche dédiée au partenaire O’NICKEL."
+      "description": "Affiche dédiée au sponsor O’NICKEL."
     },
     {
       "title": "Découvrir nos sponsors — PETIERO",
       "format": "JPG",
       "size": "À confirmer",
       "href": "/assets/affiches/DECOUVREZ_PETIERO.jpg",
-      "description": "Affiche dédiée au partenaire PETIERO Soins & Beauté."
+      "description": "Affiche dédiée au sponsor PETIERO Soins & Beauté."
     },
     {
       "title": "Visuel appel aux partenaires",

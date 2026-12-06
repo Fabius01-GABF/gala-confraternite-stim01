@@ -31,8 +31,7 @@
 
     <section class="section"><div class="container">
       <div class="section__head"><p class="eyebrow">Sponsors confirmés</p><h2>Ils accompagnent <span class="gold-text">l’édition 1.0</span></h2></div>
-      <div class="sponsor-feature" id="featured-sponsor"></div>
-      <div class="sponsor-logos" id="confirmed-sponsors" style="margin-top:1rem"></div>
+      <div class="sponsor-logos" id="confirmed-sponsors"></div>
       <div style="margin-top:2.5rem">
         <div class="section__head"><p class="eyebrow">Partenaires</p><h2>UNSTIM & <span class="gold-text">écoles d’Abomey</span></h2></div>
         <div class="partner-logos-grid" id="sponsor-logos" style="margin-top:1.25rem"></div>
@@ -72,16 +71,14 @@
 import { bindSimpleForm, validatePhone } from "/js/forms.js?v=2";
 import { whatsappLink } from "/config.js";
     const content = await loadContent(); mountShell(content);
-const f = content.sponsors?.featured;
-    document.getElementById('featured-sponsor').innerHTML = `
-      <div class="sponsor-feature__logo"><img src="${f.logo}" alt="Logo ${f.name}" width="96" height="96"></div>
-      <div><p class="sponsor-feature__label">${f.label || "Sponsor confirmé"}</p><h3 class="sponsor-feature__name">${f.name}</h3><p class="sponsor-feature__text">${f.text}</p></div>
-      <div>${f.url ? `<a class="btn btn--ghost btn--sm" href="${f.url}" target="_blank" rel="noopener noreferrer">Page Facebook</a>` : `<span class="badge-status badge-status--soon">Lien Facebook à confirmer</span>`}</div>`;
     const confirmedRoot = document.getElementById('confirmed-sponsors');
-    const confirmed = content.sponsors?.confirmed || [];
+    const allSponsors = [
+      ...(content.sponsors?.featured ? [content.sponsors.featured] : []),
+      ...(content.sponsors?.confirmed || [])
+    ];
     if (confirmedRoot) {
-      confirmedRoot.innerHTML = confirmed.map(i => {
-        const action = i.url ? `<a class="btn btn--ghost btn--sm" href="${i.url}" target="_blank" rel="noopener noreferrer">${i.urlLabel || "Voir"}</a>` : `<span class="badge-status badge-status--soon">Lien à confirmer</span>`;
+      confirmedRoot.innerHTML = allSponsors.map(i => {
+        const action = i.url ? `<a class="btn btn--ghost btn--sm" href="${i.url}" target="_blank" rel="noopener noreferrer">${i.urlLabel || "Voir"}</a>` : `<span class="badge-status badge-status--soon">${i.urlLabel || "Lien à confirmer"}</span>`;
         return `
         <article class="sponsor-feature sponsor-feature--card">
           <div class="sponsor-feature__logo"><img src="${i.logo}" alt="Logo ${i.name}" loading="lazy" decoding="async" width="96" height="96"></div>

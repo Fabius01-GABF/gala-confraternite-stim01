@@ -1,6 +1,6 @@
-const TEMPLATE_SRC = "/assets/affiches/J_Y_SERAI.jpg?v=3";
+const TEMPLATE_SRC = "/assets/affiches/J_Y_SERAI.jpg?v=4";
 const SIZE = 1080;
-const ZONE = Object.freeze({ x: 311, y: 378, w: 510, h: 564, shadeStartY: 610 });
+const ZONE = Object.freeze({ x: 313, y: 379, w: 506, h: 563, shadeStartY: 610 });
 const GOLD_BOX = Object.freeze({ x: 565, y: 777, w: 360, h: 50, cx: 745, cy: 803, padX: 16 });
 
 const state = {
@@ -49,7 +49,7 @@ function buildChromaLayers(tplImg) {
     for (let x = ZONE.x; x <= ZONE.x + ZONE.w; x += 1) {
       const idx = (y * size + x) * 4;
       const r = d[idx], g = d[idx + 1], b = d[idx + 2];
-      if ((r > 120 && r - g > 20) || (b > 170 && r > 170)) continue;
+      if ((r > 120 && r >= g) || (b > 170 && r > 170)) continue;
       const domB = g - b;
       const domR = g - r;
       if (domB > 15 && domR > -28) {
