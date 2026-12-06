@@ -22,10 +22,9 @@
 .logo-grid { display:grid; gap:1rem; grid-template-columns:repeat(2,1fr); }
 @media(min-width:720px){ .logo-grid{ grid-template-columns:repeat(4,1fr);} }
 .logo-card { padding:1.25rem; border:1px solid var(--line-soft); border-radius:12px; background:rgba(255,255,255,.02); display:grid; gap:.75rem; align-content:start; text-align:center; }
-.logo-card__img { height:72px; display:grid; place-items:center; }
-.logo-card__img--white { background:#fff; border-radius:10px; padding:8px; }
-.logo-card__img img { max-height:72px; width:auto; max-width:100%; object-fit:contain; }
-.logo-card__name { font-weight:700; font-size:.92rem; }
+.logo-card__img { height:76px; display:grid; place-items:center; background:#fff; border-radius:10px; padding:8px; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(30,8,4,.06); }
+.logo-card__img img { max-height:60px; width:auto; max-width:100%; object-fit:contain; }
+.logo-card__name { font-weight:600; font-size:.92rem; }
 .logo-card__meta { font-size:.78rem; color:var(--muted); }
 .contact-grid { display:grid; gap:1.5rem; }
 @media(min-width:960px){ .contact-grid{ grid-template-columns:1fr 1fr; align-items:start; } }

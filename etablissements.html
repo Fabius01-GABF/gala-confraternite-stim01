@@ -39,7 +39,7 @@ const content = await loadContent(); mountShell(content);
 const grid = document.getElementById('institutions-grid');
     grid.innerHTML = (content.institutions||[]).map(inst => `
       <article class="logo-card">
-        <div class="logo-card__img${inst.name === 'ENSTP' ? ' logo-card__img--white' : ''}">
+        <div class="logo-card__img">
           ${inst.logo ? `<img src="${inst.logo}" alt="Logo ${inst.name}" loading="lazy" decoding="async" width="120" height="72">` : `<span class="badge-status badge-status--soon">Logo à venir</span>`}
         </div>
         <div class="logo-card__name">${inst.name}</div>
