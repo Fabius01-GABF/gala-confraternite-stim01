@@ -1,6 +1,6 @@
-const TRACK_SRC = "/musique/single.mp3?v=3";
-const TRACK_TITLE = "Bamanou · Stan Tohon";
-const TRACK_ID = "bamanou-v3";
+const TRACK_SRC = "/musique/single.mp3?v=4";
+const TRACK_TITLE = "Ambiance · Gala STIM";
+const TRACK_ID = "pipi-v4";
 const KEY_STATE = "gala-stim-music-playing";
 const KEY_TIME = "gala-stim-music-time";
 const KEY_TRACK = "gala-stim-music-track";
