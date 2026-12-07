@@ -250,7 +250,7 @@
         "id": "p4",
         "time": "À confirmer",
         "title": "Animations et clôture",
-        "description": "Spectacles, musique et fin de soirée.",
+        "description": "Animation assurée par Marc Aurel, spectacles, musique et fin de soirée.",
         "status": "bientot",
         "category": "Spectacle"
       }
@@ -550,6 +550,11 @@
         "caption": "Billetterie"
       },
       {
+        "src": "/assets/affiches/ANIMATEUR_MARC_AUREL.jpg",
+        "alt": "Affiche de l’animateur officiel Marc Aurel pour le Gala de Confraternité des STIM",
+        "caption": "Animateur officiel — Marc Aurel"
+      },
+      {
         "src": "/assets/affiches/DECOUVREZ_FEUA.jpg",
         "alt": "Affiche sponsor FEUA",
         "caption": "Sponsor — FEUA"
@@ -577,8 +582,14 @@
     ]
   },
   "news": {
-    "status": "a_venir",
-    "items": []
+    "status": "actif",
+    "items": [
+      {
+        "date": "Annonce officielle",
+        "title": "Marc Aurel, animateur officiel du Gala",
+        "excerpt": "Le comité confirme Marc Aurel comme animateur officiel et maître de cérémonie de l’Édition 1.0, le samedi 19 décembre 2026."
+      }
+    ]
   },
   "downloads": [
     {
@@ -636,6 +647,13 @@
       "size": "À confirmer",
       "href": "/assets/affiches/J_Y_SERAI.jpg",
       "description": "Modèle utilisé par le générateur d’affiche."
+    },
+    {
+      "title": "Animateur officiel — Marc Aurel",
+      "format": "JPG",
+      "size": "À confirmer",
+      "href": "/assets/affiches/ANIMATEUR_MARC_AUREL.jpg",
+      "description": "Affiche officielle présentant l’animateur du gala, Marc Aurel."
     }
   ],
   "faq": [
