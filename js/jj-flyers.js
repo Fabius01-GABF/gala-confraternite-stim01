@@ -52,10 +52,30 @@ export function getClosedJjFlyers(targetDate = "2026-12-19", nowMs = Date.now())
 }
 
 /**
+ * Filtre les éléments possédant une contrainte revealAtDaysLeft (visibles dès que J-N est atteint).
+ */
+export function filterScheduledItems(items = [], targetDate = "2026-12-19", nowMs = Date.now()) {
+  const daysLeft = getBeninDaysLeft(targetDate, nowMs);
+  return (items || []).filter((it) => it?.revealAtDaysLeft == null || daysLeft <= Number(it.revealAtDaysLeft));
+}
+
+/**
+ * Résout la description d'un élément de programme selon sa date de révélation éventuelle.
+ */
+export function resolveProgramDescription(item, targetDate = "2026-12-19", nowMs = Date.now()) {
+  if (item?.revealAtDaysLeft != null && item?.revealedDescription) {
+    if (getBeninDaysLeft(targetDate, nowMs) <= Number(item.revealAtDaysLeft)) {
+      return item.revealedDescription;
+    }
+  }
+  return item?.description || "";
+}
+
+/**
  * Fusionne les flyers JJ- clôturés dans la liste d'éléments de la galerie sans doublon.
  */
 export function mergeClosedJjIntoGallery(baseItems = [], targetDate = "2026-12-19", nowMs = Date.now()) {
-  const items = [...baseItems];
+  const items = filterScheduledItems(baseItems, targetDate, nowMs);
   const seenDays = new Set();
   let lastJjIdx = -1;
 

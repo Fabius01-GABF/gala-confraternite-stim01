@@ -35,8 +35,9 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell, icon } from "/js/main.js";
+    import { filterScheduledItems } from "/js/jj-flyers.js?v=3";
 const content = await loadContent(); mountShell(content);
-const items = content.downloads || [];
+const items = filterScheduledItems(content.downloads || [], content.event?.date);
     document.getElementById('dl-list').innerHTML = items.map(d => `
       <article class="card" style="display:flex;gap:1rem;align-items:flex-start;justify-content:space-between;flex-wrap:wrap">
         <div>

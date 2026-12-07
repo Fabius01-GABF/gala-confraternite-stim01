@@ -1,4 +1,5 @@
 import { icon, buildTicketCardHtml } from "./main.js";
+import { getBeninDaysLeft, resolveProgramDescription } from "./jj-flyers.js?v=3";
 
 function fmt(n) { return String(n).padStart(2, "0"); }
 
@@ -126,6 +127,11 @@ function renderProgram(content) {
   const grid = document.getElementById("program-grid");
   if (!grid) return;
   const items = content.program?.items || [];
+  const hostReady = getBeninDaysLeft(content.event?.date) <= 11;
+  const ctaWrap = grid.parentElement?.querySelector(".section-cta");
+  if (hostReady && ctaWrap && !ctaWrap.querySelector("[data-host-cta]")) {
+    ctaWrap.insertAdjacentHTML("beforeend", `<a class="btn btn--ghost" href="/programme.html#invites" data-host-cta>Animateur &amp; invités</a>`);
+  }
   grid.innerHTML = items.map((it) => `
     <article class="program-card">
       <div class="program-card__meta">
@@ -133,7 +139,7 @@ function renderProgram(content) {
         <span class="badge-status ${it.status === "confirme" ? "badge-status--ok" : "badge-status--soon"}">${it.status === "confirme" ? "Confirmé" : "Bientôt"}</span>
       </div>
       <h3 class="program-card__title">${it.title}</h3>
-      <p class="program-card__desc">${it.description}</p>
+      <p class="program-card__desc">${resolveProgramDescription(it, content.event?.date)}</p>
     </article>
   `).join("");
 }

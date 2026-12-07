@@ -44,7 +44,7 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { getActiveJjFlyer, formatBeninDate } from "/js/jj-flyers.js?v=2";
+    import { getActiveJjFlyer, formatBeninDate, filterScheduledItems } from "/js/jj-flyers.js?v=3";
     const content = await loadContent(); mountShell(content);
 
     function buildJjReminder(days) {
@@ -99,7 +99,7 @@
       `);
     }
 
-    const items = content.news?.items || [];
+    const items = filterScheduledItems(content.news?.items || [], content.event?.date);
     if (items.length) {
       parts.push(`<div class="list-cards">${items.map(n=>`<article class="card"><p class="eyebrow">${n.date||''}</p><h2 class="card__title">${n.title}</h2><p class="card__text">${n.excerpt||''}</p></article>`).join('')}</div>`);
     }
