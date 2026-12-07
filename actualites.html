@@ -44,7 +44,7 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { getActiveJjFlyer, formatBeninDate } from "/js/jj-flyers.js";
+    import { getActiveJjFlyer, formatBeninDate } from "/js/jj-flyers.js?v=2";
     const content = await loadContent(); mountShell(content);
 
     function buildJjReminder(days) {

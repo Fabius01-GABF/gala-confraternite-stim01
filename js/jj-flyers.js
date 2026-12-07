@@ -1,4 +1,4 @@
-export const JJ_AVAILABLE_DAYS = Object.freeze([14, 13, 10, 8, 7, 5, 4, 3, 2, 1]);
+export const JJ_AVAILABLE_DAYS = Object.freeze([14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
 
 /**
  * Calcule le nombre de jours calendaires restants jusqu'au gala (fuseau horaire Bénin UTC+1).
