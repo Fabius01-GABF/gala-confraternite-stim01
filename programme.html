@@ -51,7 +51,7 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { getBeninDaysLeft, resolveProgramDescription } from "/js/jj-flyers.js?v=3";
+    import { getBeninDaysLeft, resolveProgramDescription } from "/js/jj-flyers.js?v=4";
     const content = await loadContent(); mountShell(content);
     const items = content.program?.items || [];
     document.getElementById('program-timeline').innerHTML = items.map(it => `

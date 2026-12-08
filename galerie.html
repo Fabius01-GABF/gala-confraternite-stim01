@@ -52,7 +52,7 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { mergeClosedJjIntoGallery } from "/js/jj-flyers.js?v=3";
+    import { mergeClosedJjIntoGallery } from "/js/jj-flyers.js?v=4";
     const content = await loadContent(); mountShell(content);
     const items = mergeClosedJjIntoGallery(content.gallery?.items || [], content.event?.date);
     const grid = document.getElementById('gallery-grid');

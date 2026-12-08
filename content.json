@@ -480,6 +480,15 @@
         "label": "Sponsor confirmé",
         "text": "PETIERO Soins & Beauté (coiffure homme et onglerie) — Bohicon, Carrefour Soglogon · +229 01 40 56 50 99.",
         "urlLabel": ""
+      },
+      {
+        "name": "La Voix de l’UNSTIM",
+        "logo": "/assets/logos/logo_voixunstim.jpeg",
+        "url": "",
+        "status": "confirme",
+        "label": "Sponsor confirmé",
+        "text": "La Voix de l’UNSTIM Abomey est un organe de presse universitaire dédié à l’information, à la communication et à la valorisation de l’actualité de l’UNSTIM.",
+        "urlLabel": "Page Facebook à confirmer"
       }
     ],
     "partners": [
@@ -511,7 +520,8 @@
           { "name": "FEUA" },
           { "name": "FEUNSTIM" },
           { "name": "O'Nickel" },
-          { "name": "Petiero" }
+          { "name": "Petiero" },
+          { "name": "La Voix de l’UNSTIM" }
         ]
       },
       {
@@ -542,9 +552,9 @@
         "caption": "Affiche officielle"
       },
       {
-        "src": "/assets/affiches/JJ-14.jpg",
-        "alt": "Compte à rebours J-14 du Gala de Confraternité des STIM",
-        "caption": "Compte à rebours J-14"
+        "src": "/assets/affiches/JJ-12.jpg",
+        "alt": "Compte à rebours J-12 du Gala de Confraternité des STIM",
+        "caption": "Compte à rebours J-12"
       },
       {
         "src": "/assets/affiches/BILLETERIE_OUVERTE_.jpg",
@@ -578,6 +588,11 @@
         "caption": "Sponsor — PETIERO"
       },
       {
+        "src": "/assets/affiches/DECOUVREZ_La_VOIX_DE_L_UNSTIM.jpg",
+        "alt": "Affiche sponsor La Voix de l’UNSTIM",
+        "caption": "Sponsor — La Voix de l’UNSTIM"
+      },
+      {
         "src": "/assets/affiches/CALL_SPONSORS_&_PATNERS.jpg",
         "alt": "Visuel appel aux sponsors et partenaires",
         "caption": "Appel aux partenaires"
@@ -604,11 +619,11 @@
       "description": "Visuel officiel de l’Édition 1.0."
     },
     {
-      "title": "Compte à rebours J-14",
+      "title": "Compte à rebours J-12",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/JJ-14.jpg",
-      "description": "Visuel officiel du décompte J-14."
+      "href": "/assets/affiches/JJ-12.jpg",
+      "description": "Visuel officiel du décompte J-12."
     },
     {
       "title": "Découvrir nos sponsors — FEUA",
@@ -637,6 +652,13 @@
       "size": "À confirmer",
       "href": "/assets/affiches/DECOUVREZ_PETIERO.jpg",
       "description": "Affiche dédiée au sponsor PETIERO Soins & Beauté."
+    },
+    {
+      "title": "Découvrir nos sponsors — La Voix de l’UNSTIM",
+      "format": "JPG",
+      "size": "À confirmer",
+      "href": "/assets/affiches/DECOUVREZ_La_VOIX_DE_L_UNSTIM.jpg",
+      "description": "Affiche dédiée au sponsor La Voix de l’UNSTIM Abomey."
     },
     {
       "title": "Visuel appel aux partenaires",
