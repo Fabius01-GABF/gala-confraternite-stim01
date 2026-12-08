@@ -130,7 +130,7 @@ function syncPreview() {
 }
 
 function buildFont(italic, bold, sizePx) {
-  return `${italic ? "italic " : ""}${bold ? 700 : 400} ${sizePx}px "Montserrat", Arial, sans-serif`;
+  return `${italic ? "italic " : ""}${bold ? 700 : 400} ${sizePx}px "Bricolage Grotesque", "Montserrat", Arial, sans-serif`;
 }
 
 function wrapRichLines(ctx, rawText, maxWidth, sizePx, italic, baseBold) {
@@ -189,7 +189,11 @@ function loadBgImage(src) {
 async function exportInvitationPng() {
   setStatus("Génération de l’invitation HD…");
   try {
-    await document.fonts.ready;
+    await Promise.allSettled([
+      document.fonts.load('400 30px "Bricolage Grotesque"'),
+      document.fonts.load('700 30px "Bricolage Grotesque"'),
+      document.fonts.ready,
+    ]);
     const bgImg = await loadBgImage(BG_SRC);
     const canvas = document.createElement("canvas");
     canvas.width = EXPORT_W;
@@ -211,7 +215,7 @@ async function exportInvitationPng() {
       { text: vals.p4, size: 0.0148 * EXPORT_W, lineH: 1.36, italic: true, baseBold: false, gap: 0 },
     ];
 
-    ctx.fillStyle = "#FFFFFF";
+    ctx.fillStyle = "#fff4df";
     ctx.textBaseline = "top";
     ctx.textAlign = "left";
 
