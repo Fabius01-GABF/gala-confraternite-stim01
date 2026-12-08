@@ -547,7 +547,7 @@
     "status": "a_venir",
     "items": [
       {
-        "src": "/assets/affiches/FULL.jpg",
+        "src": "/assets/affiches/FULL.jpg?v=2",
         "alt": "Affiche officielle du Gala de Confraternité des STIM",
         "caption": "Affiche officielle"
       },
@@ -562,28 +562,28 @@
         "caption": "Billetterie"
       },
       {
-        "src": "/assets/affiches/ANIMATEUR_MARC_AUREL.jpg",
+        "src": "/assets/affiches/ANIMATEUR_MARC_AUREL.jpg?v=2",
         "alt": "Affiche de l’animateur officiel Marc Aurel pour le Gala de Confraternité des STIM",
         "caption": "Animateur officiel — Marc Aurel",
         "revealAtDaysLeft": 11
       },
       {
-        "src": "/assets/affiches/DECOUVREZ_FEUA.jpg",
+        "src": "/assets/affiches/DECOUVREZ_FEUA.jpg?v=2",
         "alt": "Affiche sponsor FEUA",
         "caption": "Sponsor — FEUA"
       },
       {
-        "src": "/assets/affiches/DECOUVREZ_FEUNSTIM.jpg",
+        "src": "/assets/affiches/DECOUVREZ_FEUNSTIM.jpg?v=2",
         "alt": "Affiche sponsor FEUNSTIM",
         "caption": "Sponsor — FEUNSTIM"
       },
       {
-        "src": "/assets/affiches/DECOUVREZ_O-NICKEL.jpg",
+        "src": "/assets/affiches/DECOUVREZ_O-NICKEL.jpg?v=2",
         "alt": "Affiche sponsor O’NICKEL",
         "caption": "Sponsor — O’NICKEL"
       },
       {
-        "src": "/assets/affiches/DECOUVREZ_PETIERO.jpg",
+        "src": "/assets/affiches/DECOUVREZ_PETIERO.jpg?v=2",
         "alt": "Affiche sponsor PETIERO Soins & Beauté",
         "caption": "Sponsor — PETIERO"
       },
@@ -615,7 +615,7 @@
       "title": "Affiche officielle",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/FULL.jpg",
+      "href": "/assets/affiches/FULL.jpg?v=2",
       "description": "Visuel officiel de l’Édition 1.0."
     },
     {
@@ -629,28 +629,28 @@
       "title": "Découvrir nos sponsors — FEUA",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/DECOUVREZ_FEUA.jpg",
+      "href": "/assets/affiches/DECOUVREZ_FEUA.jpg?v=2",
       "description": "Affiche dédiée au sponsor FEUA."
     },
     {
       "title": "Découvrir nos sponsors — FEUNSTIM",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/DECOUVREZ_FEUNSTIM.jpg",
+      "href": "/assets/affiches/DECOUVREZ_FEUNSTIM.jpg?v=2",
       "description": "Affiche dédiée au sponsor FEUNSTIM."
     },
     {
       "title": "Découvrir nos sponsors — O’NICKEL",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/DECOUVREZ_O-NICKEL.jpg",
+      "href": "/assets/affiches/DECOUVREZ_O-NICKEL.jpg?v=2",
       "description": "Affiche dédiée au sponsor O’NICKEL."
     },
     {
       "title": "Découvrir nos sponsors — PETIERO",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/DECOUVREZ_PETIERO.jpg",
+      "href": "/assets/affiches/DECOUVREZ_PETIERO.jpg?v=2",
       "description": "Affiche dédiée au sponsor PETIERO Soins & Beauté."
     },
     {
@@ -671,14 +671,14 @@
       "title": "Affiche J’y serai",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/J_Y_SERAI.jpg",
+      "href": "/assets/affiches/J_Y_SERAI.jpg?v=6",
       "description": "Modèle utilisé par le générateur d’affiche."
     },
     {
       "title": "Animateur officiel — Marc Aurel",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/ANIMATEUR_MARC_AUREL.jpg",
+      "href": "/assets/affiches/ANIMATEUR_MARC_AUREL.jpg?v=2",
       "description": "Affiche officielle présentant l’animateur du gala, Marc Aurel.",
       "revealAtDaysLeft": 11
     }
