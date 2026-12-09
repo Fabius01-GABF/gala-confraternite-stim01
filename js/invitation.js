@@ -188,12 +188,39 @@ function loadBgImage(src) {
 
 const MM_TO_PT = 72 / 25.4;
 
-export const PDF_LAYOUTS = Object.freeze({
-  "4": { count: 4, pageW: 210, pageH: 297, cols: 1, rows: 4, cardW: 132, cardH: 66, gapX: 0, gapY: 5, label: "4 cartes / page · A4 Portrait" },
-  "6": { count: 6, pageW: 297, pageH: 210, cols: 2, rows: 3, cardW: 122, cardH: 61, gapX: 8, gapY: 6, label: "6 cartes / page · A4 Paysage" },
-  "8": { count: 8, pageW: 210, pageH: 297, cols: 2, rows: 4, cardW: 92, cardH: 46, gapX: 6, gapY: 8, label: "8 cartes / page · A4 Portrait" },
-  "10": { count: 10, pageW: 210, pageH: 297, cols: 2, rows: 5, cardW: 92, cardH: 46, gapX: 6, gapY: 6, label: "10 cartes / page · A4 Portrait" },
-});
+/**
+ * Calcule la mise en page A4 proportionnelle à une largeur de base (ratio 2:1 strictement conservé).
+ */
+export function computeProportionalA4Layout(cardWidthCm = 12, orient = "auto") {
+  const safeCm = Math.max(8, Math.min(19, Number(cardWidthCm) || 12));
+  const cardW = safeCm * 10;
+  const cardH = cardW / 2;
+  const margin = 8;
+  const gap = 5;
+
+  const fit = (pageW, pageH, label) => {
+    const cols = Math.max(0, Math.floor((pageW - 2 * margin + gap) / (cardW + gap)));
+    const rows = Math.max(0, Math.floor((pageH - 2 * margin + gap) / (cardH + gap)));
+    return {
+      count: cols * rows,
+      pageW,
+      pageH,
+      cols,
+      rows,
+      cardW,
+      cardH,
+      gapX: gap,
+      gapY: gap,
+      orientLabel: label,
+    };
+  };
+
+  const portrait = fit(210, 297, "Portrait");
+  const landscape = fit(297, 210, "Paysage");
+  if (orient === "portrait") return portrait;
+  if (orient === "landscape") return landscape;
+  return landscape.count > portrait.count ? landscape : portrait;
+}
 
 async function renderInvitationCanvas() {
   await Promise.allSettled([
@@ -262,10 +289,12 @@ function triggerDownload(blob, filename) {
 }
 
 /**
- * Assemble un document PDF 1.4 A4 intégrant N copies vectoriellement positionnées du JPEG HD avec traits de coupe.
+ * Assemble un document PDF 1.4 A4 intégrant N copies proportionnelles de taille fixe du JPEG HD avec traits de coupe.
  */
-export function buildA4MultiCardPdf(jpegBytes, layoutKey = "6") {
-  const cfg = PDF_LAYOUTS[String(layoutKey)] || PDF_LAYOUTS["6"];
+export function buildA4MultiCardPdf(jpegBytes, layoutOrCm = 12, orient = "auto") {
+  const cfg = typeof layoutOrCm === "object" && layoutOrCm !== null
+    ? layoutOrCm
+    : computeProportionalA4Layout(layoutOrCm, orient);
   const pageWPt = (cfg.pageW * MM_TO_PT).toFixed(2);
   const pageHPt = (cfg.pageH * MM_TO_PT).toFixed(2);
   const totalW = cfg.cols * cfg.cardW + (cfg.cols - 1) * cfg.gapX;
@@ -377,10 +406,33 @@ async function exportInvitationPng() {
   }
 }
 
+function getCurrentPdfLayout() {
+  const wCm = parseFloat($("#inv-card-width")?.value || "12");
+  const orient = $("#inv-pdf-orient")?.value || "auto";
+  return computeProportionalA4Layout(wCm, orient);
+}
+
+function syncPdfSummary() {
+  const cfg = getCurrentPdfLayout();
+  const sizeEl = $("#inv-card-size-val");
+  const sumEl = $("#inv-pdf-summary");
+  const wStr = (cfg.cardW / 10).toFixed(1).replace(".", ",");
+  const hStr = (cfg.cardH / 10).toFixed(1).replace(".", ",");
+  if (sizeEl) sizeEl.textContent = `${wStr} × ${hStr} cm`;
+  if (sumEl) {
+    sumEl.textContent = cfg.count > 0
+      ? `${cfg.count} carte${cfg.count > 1 ? "s" : ""} sur 1 feuille A4 (${cfg.orientLabel} · ${cfg.cols} × ${cfg.rows})`
+      : "Taille trop grande pour cette orientation A4.";
+  }
+}
+
 async function exportInvitationPdf() {
-  const layoutKey = $("#inv-pdf-layout")?.value || "6";
-  const cfg = PDF_LAYOUTS[layoutKey] || PDF_LAYOUTS["6"];
-  setStatus(`Génération de la planche A4 (${cfg.count} cartes)…`);
+  const cfg = getCurrentPdfLayout();
+  if (cfg.count < 1) {
+    setStatus("Réduis la largeur ou passe en orientation automatique pour tenir sur A4.", "error");
+    return;
+  }
+  setStatus(`Génération de la planche A4 (${cfg.count} cartes · ${(cfg.cardW / 10).toFixed(1)} × ${(cfg.cardH / 10).toFixed(1)} cm)…`);
   try {
     const { canvas, slug } = await renderInvitationCanvas();
     const jpegBlob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.94));
@@ -389,10 +441,10 @@ async function exportInvitationPdf() {
       return;
     }
     const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
-    const pdfBytes = buildA4MultiCardPdf(jpegBytes, layoutKey);
+    const pdfBytes = buildA4MultiCardPdf(jpegBytes, cfg);
     const pdfBlob = new Blob([pdfBytes], { type: "application/pdf" });
-    triggerDownload(pdfBlob, `planche-invitations-${cfg.count}x-A4-${slug}.pdf`);
-    setStatus(`Planche PDF A4 téléchargée (${cfg.count} cartes / page).`, "ok");
+    triggerDownload(pdfBlob, `planche-${cfg.count}x-${(cfg.cardW / 10).toFixed(1)}cm-A4-${slug}.pdf`);
+    setStatus(`Planche PDF A4 téléchargée (${cfg.count} cartes · ${(cfg.cardW / 10).toFixed(1)} × ${(cfg.cardH / 10).toFixed(1)} cm).`, "ok");
   } catch (err) {
     setStatus(err?.message || "Erreur lors de la génération du PDF.", "error");
   }
@@ -459,4 +511,7 @@ export function initInvitation() {
 
   $("#inv-download")?.addEventListener("click", exportInvitationPng);
   $("#inv-download-pdf")?.addEventListener("click", exportInvitationPdf);
+  $("#inv-card-width")?.addEventListener("input", syncPdfSummary);
+  $("#inv-pdf-orient")?.addEventListener("change", syncPdfSummary);
+  syncPdfSummary();
 }

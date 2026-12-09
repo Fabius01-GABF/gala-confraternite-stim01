@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/pages.css">
-  <link rel="stylesheet" href="/css/invitation.css?v=3">
+  <link rel="stylesheet" href="/css/invitation.css?v=4">
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"></div>
@@ -109,15 +109,25 @@
                 <button class="btn btn--ghost" type="button" id="inv-reset">Réinitialiser</button>
               </div>
               <div class="inv-print-box">
-                <div class="field">
-                  <label for="inv-pdf-layout">Planche d’impression PDF (A4)</label>
-                  <select class="input" id="inv-pdf-layout">
-                    <option value="6" selected>6 cartes / page · A4 Paysage (12,2 × 6,1 cm)</option>
-                    <option value="4">4 cartes / page · A4 Portrait (13,2 × 6,6 cm)</option>
-                    <option value="8">8 cartes / page · A4 Portrait (9,2 × 4,6 cm)</option>
-                    <option value="10">10 cartes / page · A4 Portrait (9,2 × 4,6 cm)</option>
-                  </select>
+                <div class="inv-print-head">
+                  <span class="eyebrow" style="margin:0">Planche d’impression PDF (A4)</span>
+                  <output class="inv-print-size" id="inv-card-size-val">12,0 × 6,0 cm</output>
                 </div>
+                <div class="inv-print-grid">
+                  <div class="field">
+                    <label for="inv-card-width">Largeur de base (cm)</label>
+                    <input class="input" id="inv-card-width" type="number" min="8" max="19" step="0.5" value="12">
+                  </div>
+                  <div class="field">
+                    <label for="inv-pdf-orient">Orientation A4</label>
+                    <select class="input" id="inv-pdf-orient">
+                      <option value="auto" selected>Automatique (max.)</option>
+                      <option value="portrait">A4 Portrait</option>
+                      <option value="landscape">A4 Paysage</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="inv-print-summary" id="inv-pdf-summary">6 cartes sur 1 feuille A4 (Paysage · 2 × 3)</p>
                 <button class="btn btn--ghost" type="button" id="inv-download-pdf">Télécharger planche PDF (A4)</button>
               </div>
               <p class="inv-status" id="inv-status" aria-live="polite"></p>
@@ -132,7 +142,7 @@
 
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { initInvitation } from "/js/invitation.js?v=3";
+    import { initInvitation } from "/js/invitation.js?v=4";
     const content = await loadContent();
     mountShell(content);
     initInvitation();
