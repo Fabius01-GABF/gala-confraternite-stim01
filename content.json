@@ -252,7 +252,7 @@
         "title": "Animations et clôture",
         "description": "Spectacles, musique et fin de soirée.",
         "revealAtDaysLeft": 11,
-        "revealedDescription": "Animation assurée par Marc Aurel, spectacles, musique et fin de soirée.",
+        "revealedDescription": "Animation assurée par Marc Aurel, mix par Angelo DJ, spectacles, musique et fin de soirée.",
         "status": "bientot",
         "category": "Spectacle"
       }
@@ -489,6 +489,15 @@
         "label": "Sponsor confirmé",
         "text": "La Voix de l’UNSTIM Abomey est un organe de presse universitaire dédié à l’information, à la communication et à la valorisation de l’actualité de l’UNSTIM.",
         "urlLabel": "Page Facebook à confirmer"
+      },
+      {
+        "name": "Iron Minds Gym",
+        "logo": "/assets/logos/logo_iron_minds_gym.jpg",
+        "url": "",
+        "status": "confirme",
+        "label": "Sponsor confirmé",
+        "text": "Salle de sport (musculation, cardio et remise en forme) ouverte 24h/24 et 7j/7 à Abomey, face à la base Porteo BTP, avec coaching sur mesure.",
+        "urlLabel": "Page Facebook à confirmer"
       }
     ],
     "partners": [
@@ -521,7 +530,8 @@
           { "name": "FEUNSTIM" },
           { "name": "O'Nickel" },
           { "name": "Petiero" },
-          { "name": "La Voix de l’UNSTIM" }
+          { "name": "La Voix de l’UNSTIM" },
+          { "name": "Iron Minds Gym" }
         ]
       },
       {
@@ -568,6 +578,16 @@
         "revealAtDaysLeft": 11
       },
       {
+        "src": "/assets/affiches/DJ_ANGELO.jpg",
+        "alt": "Affiche officielle du DJ officiel Angelo DJ pour le Gala de Confraternité des STIM",
+        "caption": "DJ officiel — Angelo DJ"
+      },
+      {
+        "src": "/assets/affiches/DEVINEZ_OU_LIEU.jpg",
+        "alt": "Affiche teasing du lieu : Hôtel des Princes, Amazone Hôtel ou Princesse Hôtel",
+        "caption": "Lieu — Devinez où !"
+      },
+      {
         "src": "/assets/affiches/DECOUVREZ_FEUA.jpg?v=2",
         "alt": "Affiche sponsor FEUA",
         "caption": "Sponsor — FEUA"
@@ -593,6 +613,11 @@
         "caption": "Sponsor — La Voix de l’UNSTIM"
       },
       {
+        "src": "/assets/affiches/DECOUVREZ_IRON_MINDS_GYM.jpg",
+        "alt": "Affiche sponsor Iron Minds Gym",
+        "caption": "Sponsor — Iron Minds Gym"
+      },
+      {
         "src": "/assets/affiches/CALL_SPONSORS_&_PATNERS.jpg",
         "alt": "Visuel appel aux sponsors et partenaires",
         "caption": "Appel aux partenaires"
@@ -607,6 +632,16 @@
         "title": "Marc Aurel, animateur officiel du Gala",
         "excerpt": "Le comité confirme Marc Aurel comme animateur officiel et maître de cérémonie de l’Édition 1.0, le samedi 19 décembre 2026.",
         "revealAtDaysLeft": 11
+      },
+      {
+        "date": "Annonce officielle",
+        "title": "Angelo DJ aux platines du Gala",
+        "excerpt": "Le comité confirme Angelo DJ comme DJ officiel pour animer et faire vibrer la soirée du samedi 19 décembre 2026 à 22h00."
+      },
+      {
+        "date": "Teasing lieu",
+        "title": "Devinez où aura lieu le Gala !",
+        "excerpt": "Hôtel des Princes, Amazone Hôtel ou Princesse Hôtel ? Le lieu officiel de l’Édition 1.0 sera révélé très prochainement."
       }
     ]
   },
@@ -661,6 +696,13 @@
       "description": "Affiche dédiée au sponsor La Voix de l’UNSTIM Abomey."
     },
     {
+      "title": "Découvrir nos sponsors — Iron Minds Gym",
+      "format": "JPG",
+      "size": "À confirmer",
+      "href": "/assets/affiches/DECOUVREZ_IRON_MINDS_GYM.jpg",
+      "description": "Affiche dédiée au sponsor Iron Minds Gym à Abomey."
+    },
+    {
       "title": "Visuel appel aux partenaires",
       "format": "JPG",
       "size": "À confirmer",
@@ -681,6 +723,20 @@
       "href": "/assets/affiches/ANIMATEUR_MARC_AUREL.jpg?v=2",
       "description": "Affiche officielle présentant l’animateur du gala, Marc Aurel.",
       "revealAtDaysLeft": 11
+    },
+    {
+      "title": "DJ officiel — Angelo DJ",
+      "format": "JPG",
+      "size": "À confirmer",
+      "href": "/assets/affiches/DJ_ANGELO.jpg",
+      "description": "Affiche officielle présentant le DJ du gala, Angelo DJ."
+    },
+    {
+      "title": "Teasing lieu — Devinez où !",
+      "format": "JPG",
+      "size": "À confirmer",
+      "href": "/assets/affiches/DEVINEZ_OU_LIEU.jpg",
+      "description": "Affiche teasing présentant les 3 lieux pressentis pour le gala."
     }
   ],
   "faq": [

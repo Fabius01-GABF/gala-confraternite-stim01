@@ -67,7 +67,7 @@
 
     if (getBeninDaysLeft(content.event?.date) <= 11) {
       document.getElementById('invites-eyebrow').textContent = 'Invités & animation';
-      document.getElementById('invites-lead').textContent = 'Découvrez l’animateur officiel confirmé pour l’Édition 1.0 ; les invités d’honneur et autres intervenants seront annoncés progressivement.';
+      document.getElementById('invites-lead').textContent = 'Découvrez l’animateur officiel et le DJ officiel confirmés pour l’Édition 1.0 ; les invités d’honneur et autres intervenants seront annoncés progressivement.';
       document.getElementById('invites-second-title').textContent = 'Autres intervenants & artistes';
       document.getElementById('host-showcase').innerHTML = `
         <article class="news-jj">
@@ -81,6 +81,23 @@
             </div>
             <h3 class="news-jj__title">Marc <span class="gold-text italic-text">Aurel</span></h3>
             <p class="news-jj__text">Maître de cérémonie et animateur officiel du Gala de Confraternité des STIM — Édition 1.0, le samedi 19 décembre 2026 à 22h00 (dress code traditionnel).</p>
+            <div class="news-jj__actions">
+              <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
+              <a class="btn btn--ghost" href="/j-y-serai.html">Créer mon affiche « J’y serai »</a>
+            </div>
+          </div>
+        </article>
+        <article class="news-jj">
+          <div class="news-jj__media">
+            <img src="/assets/affiches/DJ_ANGELO.jpg" alt="Affiche officielle du DJ Angelo DJ pour le Gala de Confraternité des STIM" width="1024" height="1024" loading="lazy" decoding="async">
+          </div>
+          <div class="news-jj__body">
+            <div class="news-jj__meta">
+              <span class="tag">DJ officiel</span>
+              <span class="badge-status badge-status--ok">Confirmé</span>
+            </div>
+            <h3 class="news-jj__title">Angelo <span class="gold-text italic-text">DJ</span></h3>
+            <p class="news-jj__text">DJ officiel du Gala de Confraternité des STIM — Édition 1.0, aux platines pour assurer l’ambiance musicale du samedi 19 décembre 2026 à 22h00.</p>
             <div class="news-jj__actions">
               <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
               <a class="btn btn--ghost" href="/j-y-serai.html">Créer mon affiche « J’y serai »</a>
