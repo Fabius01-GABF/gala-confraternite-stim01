@@ -186,77 +186,215 @@ function loadBgImage(src) {
   });
 }
 
+const MM_TO_PT = 72 / 25.4;
+
+export const PDF_LAYOUTS = Object.freeze({
+  "4": { count: 4, pageW: 210, pageH: 297, cols: 1, rows: 4, cardW: 132, cardH: 66, gapX: 0, gapY: 5, label: "4 cartes / page · A4 Portrait" },
+  "6": { count: 6, pageW: 297, pageH: 210, cols: 2, rows: 3, cardW: 122, cardH: 61, gapX: 8, gapY: 6, label: "6 cartes / page · A4 Paysage" },
+  "8": { count: 8, pageW: 210, pageH: 297, cols: 2, rows: 4, cardW: 92, cardH: 46, gapX: 6, gapY: 8, label: "8 cartes / page · A4 Portrait" },
+  "10": { count: 10, pageW: 210, pageH: 297, cols: 2, rows: 5, cardW: 92, cardH: 46, gapX: 6, gapY: 6, label: "10 cartes / page · A4 Portrait" },
+});
+
+async function renderInvitationCanvas() {
+  await Promise.allSettled([
+    document.fonts.load('400 30px "Bricolage Grotesque"'),
+    document.fonts.load('700 30px "Bricolage Grotesque"'),
+    document.fonts.ready,
+  ]);
+  const bgImg = await loadBgImage(BG_SRC);
+  const canvas = document.createElement("canvas");
+  canvas.width = EXPORT_W;
+  canvas.height = EXPORT_H;
+  const ctx = canvas.getContext("2d");
+
+  ctx.drawImage(bgImg, 0, 0, EXPORT_W, EXPORT_H);
+
+  const boxLeft = 0.368 * EXPORT_W;
+  const boxWidth = 0.546 * EXPORT_W;
+  const cx = boxLeft + boxWidth / 2;
+  let y = 0.398 * EXPORT_H;
+
+  const vals = getInputs();
+  const specs = [
+    { text: vals.p1, size: 0.0156 * EXPORT_W, lineH: 1.28, italic: false, baseBold: true, gap: 0.0235 * EXPORT_W },
+    { text: vals.p2, size: 0.0148 * EXPORT_W, lineH: 1.36, italic: true, baseBold: false, gap: 0.0205 * EXPORT_W },
+    { text: vals.p3, size: 0.0148 * EXPORT_W, lineH: 1.36, italic: true, baseBold: false, gap: 0.0205 * EXPORT_W },
+    { text: vals.p4, size: 0.0148 * EXPORT_W, lineH: 1.36, italic: true, baseBold: false, gap: 0 },
+  ];
+
+  ctx.fillStyle = "#fff4df";
+  ctx.textBaseline = "top";
+  ctx.textAlign = "left";
+
+  for (const spec of specs) {
+    const lines = wrapRichLines(ctx, spec.text, boxWidth, spec.size, spec.italic, spec.baseBold);
+    const stepY = spec.size * spec.lineH;
+    for (const line of lines) {
+      let x = cx - line.width / 2;
+      for (const tok of line.tokens) {
+        ctx.font = buildFont(spec.italic, tok.bold, spec.size);
+        ctx.fillText(tok.text, x, y);
+        x += ctx.measureText(tok.text).width;
+      }
+      y += stepY;
+    }
+    y += spec.gap;
+  }
+
+  const slug = (vals.p1 || "invite")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 40) || "invite";
+
+  return { canvas, slug };
+}
+
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/**
+ * Assemble un document PDF 1.4 A4 intégrant N copies vectoriellement positionnées du JPEG HD avec traits de coupe.
+ */
+export function buildA4MultiCardPdf(jpegBytes, layoutKey = "6") {
+  const cfg = PDF_LAYOUTS[String(layoutKey)] || PDF_LAYOUTS["6"];
+  const pageWPt = (cfg.pageW * MM_TO_PT).toFixed(2);
+  const pageHPt = (cfg.pageH * MM_TO_PT).toFixed(2);
+  const totalW = cfg.cols * cfg.cardW + (cfg.cols - 1) * cfg.gapX;
+  const totalH = cfg.rows * cfg.cardH + (cfg.rows - 1) * cfg.gapY;
+  const startX = (cfg.pageW - totalW) / 2;
+  const startTop = (cfg.pageH - totalH) / 2;
+  const wPt = cfg.cardW * MM_TO_PT;
+  const hPt = cfg.cardH * MM_TO_PT;
+  const tick = 2.6 * MM_TO_PT;
+  const pad = 0.7 * MM_TO_PT;
+
+  const ops = [];
+  for (let r = 0; r < cfg.rows; r++) {
+    for (let c = 0; c < cfg.cols; c++) {
+      const xMm = startX + c * (cfg.cardW + cfg.gapX);
+      const bottomMm = cfg.pageH - (startTop + (r + 1) * cfg.cardH + r * cfg.gapY);
+      const x = xMm * MM_TO_PT;
+      const y = bottomMm * MM_TO_PT;
+      const x2 = x + wPt;
+      const y2 = y + hPt;
+
+      ops.push(`q ${wPt.toFixed(2)} 0 0 ${hPt.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm /Im1 Do Q`);
+      ops.push(
+        `q 0.55 0.55 0.55 RG 0.35 w ` +
+        `${(x - pad - tick).toFixed(2)} ${y.toFixed(2)} m ${(x - pad).toFixed(2)} ${y.toFixed(2)} l ` +
+        `${x.toFixed(2)} ${(y - pad - tick).toFixed(2)} m ${x.toFixed(2)} ${(y - pad).toFixed(2)} l ` +
+        `${(x2 + pad).toFixed(2)} ${y.toFixed(2)} m ${(x2 + pad + tick).toFixed(2)} ${y.toFixed(2)} l ` +
+        `${x2.toFixed(2)} ${(y - pad - tick).toFixed(2)} m ${x2.toFixed(2)} ${(y - pad).toFixed(2)} l ` +
+        `${(x - pad - tick).toFixed(2)} ${y2.toFixed(2)} m ${(x - pad).toFixed(2)} ${y2.toFixed(2)} l ` +
+        `${x.toFixed(2)} ${(y2 + pad).toFixed(2)} m ${x.toFixed(2)} ${(y2 + pad + tick).toFixed(2)} l ` +
+        `${(x2 + pad).toFixed(2)} ${y2.toFixed(2)} m ${(x2 + pad + tick).toFixed(2)} ${y2.toFixed(2)} l ` +
+        `${x2.toFixed(2)} ${(y2 + pad).toFixed(2)} m ${x2.toFixed(2)} ${(y2 + pad + tick).toFixed(2)} l S Q`
+      );
+    }
+  }
+
+  const enc = new TextEncoder();
+  const contentBytes = enc.encode(ops.join("\n"));
+  const parts = [];
+  const offsets = [0];
+  let len = 0;
+
+  const pushBytes = (u8) => {
+    parts.push(u8);
+    len += u8.length;
+  };
+  const pushText = (txt) => pushBytes(enc.encode(txt));
+
+  pushText("%PDF-1.4\n");
+  pushBytes(new Uint8Array([0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]));
+
+  const objStart = () => offsets.push(len);
+
+  objStart();
+  pushText("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+  objStart();
+  pushText("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+
+  objStart();
+  pushText(
+    `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWPt} ${pageHPt}] ` +
+    `/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`
+  );
+
+  objStart();
+  pushText(
+    `4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${EXPORT_W} /Height ${EXPORT_H} ` +
+    `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`
+  );
+  pushBytes(jpegBytes);
+  pushText("\nendstream\nendobj\n");
+
+  objStart();
+  pushText(`5 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+  pushBytes(contentBytes);
+  pushText("\nendstream\nendobj\n");
+
+  const xrefPos = len;
+  pushText(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+  for (let i = 1; i < offsets.length; i++) {
+    pushText(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
+  }
+  pushText(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`);
+
+  const out = new Uint8Array(len);
+  let pos = 0;
+  for (const p of parts) {
+    out.set(p, pos);
+    pos += p.length;
+  }
+  return out;
+}
+
 async function exportInvitationPng() {
   setStatus("Génération de l’invitation HD…");
   try {
-    await Promise.allSettled([
-      document.fonts.load('400 30px "Bricolage Grotesque"'),
-      document.fonts.load('700 30px "Bricolage Grotesque"'),
-      document.fonts.ready,
-    ]);
-    const bgImg = await loadBgImage(BG_SRC);
-    const canvas = document.createElement("canvas");
-    canvas.width = EXPORT_W;
-    canvas.height = EXPORT_H;
-    const ctx = canvas.getContext("2d");
-
-    ctx.drawImage(bgImg, 0, 0, EXPORT_W, EXPORT_H);
-
-    const boxLeft = 0.368 * EXPORT_W;
-    const boxWidth = 0.546 * EXPORT_W;
-    const cx = boxLeft + boxWidth / 2;
-    let y = 0.398 * EXPORT_H;
-
-    const vals = getInputs();
-    const specs = [
-      { text: vals.p1, size: 0.0156 * EXPORT_W, lineH: 1.28, italic: false, baseBold: true, gap: 0.0235 * EXPORT_W },
-      { text: vals.p2, size: 0.0148 * EXPORT_W, lineH: 1.36, italic: true, baseBold: false, gap: 0.0205 * EXPORT_W },
-      { text: vals.p3, size: 0.0148 * EXPORT_W, lineH: 1.36, italic: true, baseBold: false, gap: 0.0205 * EXPORT_W },
-      { text: vals.p4, size: 0.0148 * EXPORT_W, lineH: 1.36, italic: true, baseBold: false, gap: 0 },
-    ];
-
-    ctx.fillStyle = "#fff4df";
-    ctx.textBaseline = "top";
-    ctx.textAlign = "left";
-
-    for (const spec of specs) {
-      const lines = wrapRichLines(ctx, spec.text, boxWidth, spec.size, spec.italic, spec.baseBold);
-      const stepY = spec.size * spec.lineH;
-      for (const line of lines) {
-        let x = cx - line.width / 2;
-        for (const tok of line.tokens) {
-          ctx.font = buildFont(spec.italic, tok.bold, spec.size);
-          ctx.fillText(tok.text, x, y);
-          x += ctx.measureText(tok.text).width;
-        }
-        y += stepY;
-      }
-      y += spec.gap;
-    }
-
-    const slug = (vals.p1 || "invite")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "")
-      .slice(0, 40) || "invite";
-
+    const { canvas, slug } = await renderInvitationCanvas();
     canvas.toBlob((blob) => {
       if (!blob) {
         setStatus("Export PNG impossible sur ce navigateur.", "error");
         return;
       }
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `invitation-${slug}.png`;
-      a.click();
-      URL.revokeObjectURL(url);
+      triggerDownload(blob, `invitation-${slug}.png`);
       setStatus("Invitation HD téléchargée (2048 × 1024 PNG).", "ok");
     }, "image/png");
   } catch (err) {
     setStatus(err?.message || "Erreur lors de l’export de l’invitation.", "error");
+  }
+}
+
+async function exportInvitationPdf() {
+  const layoutKey = $("#inv-pdf-layout")?.value || "6";
+  const cfg = PDF_LAYOUTS[layoutKey] || PDF_LAYOUTS["6"];
+  setStatus(`Génération de la planche A4 (${cfg.count} cartes)…`);
+  try {
+    const { canvas, slug } = await renderInvitationCanvas();
+    const jpegBlob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.94));
+    if (!jpegBlob) {
+      setStatus("Export PDF impossible sur ce navigateur.", "error");
+      return;
+    }
+    const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
+    const pdfBytes = buildA4MultiCardPdf(jpegBytes, layoutKey);
+    const pdfBlob = new Blob([pdfBytes], { type: "application/pdf" });
+    triggerDownload(pdfBlob, `planche-invitations-${cfg.count}x-A4-${slug}.pdf`);
+    setStatus(`Planche PDF A4 téléchargée (${cfg.count} cartes / page).`, "ok");
+  } catch (err) {
+    setStatus(err?.message || "Erreur lors de la génération du PDF.", "error");
   }
 }
 
@@ -320,4 +458,5 @@ export function initInvitation() {
   });
 
   $("#inv-download")?.addEventListener("click", exportInvitationPng);
+  $("#inv-download-pdf")?.addEventListener("click", exportInvitationPdf);
 }
