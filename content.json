@@ -252,7 +252,7 @@
         "title": "Animations et clôture",
         "description": "Spectacles, musique et fin de soirée.",
         "revealAtDaysLeft": 11,
-        "revealedDescription": "Animation assurée par Marc Aurel, mix par Angelo DJ, spectacles, musique et fin de soirée.",
+        "revealedDescription": "Animation assurée par Marc Aurel, mix par Angelo’s DJ, spectacles, musique et fin de soirée.",
         "status": "bientot",
         "category": "Spectacle"
       }
@@ -557,7 +557,7 @@
     "status": "a_venir",
     "items": [
       {
-        "src": "/assets/affiches/FULL.jpg?v=2",
+        "src": "/assets/affiches/FULL.jpg?v=3",
         "alt": "Affiche officielle du Gala de Confraternité des STIM",
         "caption": "Affiche officielle"
       },
@@ -578,13 +578,13 @@
         "revealAtDaysLeft": 11
       },
       {
-        "src": "/assets/affiches/DJ_ANGELO.jpg",
-        "alt": "Affiche officielle du DJ officiel Angelo DJ pour le Gala de Confraternité des STIM",
-        "caption": "DJ officiel — Angelo DJ"
+        "src": "/assets/affiches/DJ_.jpg",
+        "alt": "Affiche officielle du DJ officiel Angelo’s DJ pour le Gala de Confraternité des STIM",
+        "caption": "DJ officiel — Angelo’s DJ"
       },
       {
-        "src": "/assets/affiches/DEVINEZ_OU_LIEU.jpg",
-        "alt": "Affiche teasing du lieu : Hôtel des Princes, Amazone Hôtel ou Princesse Hôtel",
+        "src": "/assets/affiches/DEVINEZ_LIEU.jpg",
+        "alt": "Affiche teasing du lieu : Hôtel des Princes, Résidence Miracle Hôtel ou Princesse Hôtel",
         "caption": "Lieu — Devinez où !"
       },
       {
@@ -635,13 +635,13 @@
       },
       {
         "date": "Annonce officielle",
-        "title": "Angelo DJ aux platines du Gala",
-        "excerpt": "Le comité confirme Angelo DJ comme DJ officiel pour animer et faire vibrer la soirée du samedi 19 décembre 2026 à 22h00."
+        "title": "Angelo’s DJ aux platines du Gala",
+        "excerpt": "Le comité confirme Angelo’s DJ comme DJ officiel pour animer et faire vibrer la soirée du samedi 19 décembre 2026 à 22h00."
       },
       {
         "date": "Teasing lieu",
         "title": "Devinez où aura lieu le Gala !",
-        "excerpt": "Hôtel des Princes, Amazone Hôtel ou Princesse Hôtel ? Le lieu officiel de l’Édition 1.0 sera révélé très prochainement."
+        "excerpt": "Hôtel des Princes, Résidence Miracle Hôtel ou Princesse Hôtel ? Le lieu officiel de l’Édition 1.0 sera révélé très prochainement."
       }
     ]
   },
@@ -650,7 +650,7 @@
       "title": "Affiche officielle",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/FULL.jpg?v=2",
+      "href": "/assets/affiches/FULL.jpg?v=3",
       "description": "Visuel officiel de l’Édition 1.0."
     },
     {
@@ -713,7 +713,7 @@
       "title": "Affiche J’y serai",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/J_Y_SERAI.jpg?v=6",
+      "href": "/assets/affiches/J_Y_SERAI.jpg?v=7",
       "description": "Modèle utilisé par le générateur d’affiche."
     },
     {
@@ -725,17 +725,17 @@
       "revealAtDaysLeft": 11
     },
     {
-      "title": "DJ officiel — Angelo DJ",
+      "title": "DJ officiel — Angelo’s DJ",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/DJ_ANGELO.jpg",
-      "description": "Affiche officielle présentant le DJ du gala, Angelo DJ."
+      "href": "/assets/affiches/DJ_.jpg",
+      "description": "Affiche officielle présentant le DJ du gala, Angelo’s DJ."
     },
     {
       "title": "Teasing lieu — Devinez où !",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/DEVINEZ_OU_LIEU.jpg",
+      "href": "/assets/affiches/DEVINEZ_LIEU.jpg",
       "description": "Affiche teasing présentant les 3 lieux pressentis pour le gala."
     }
   ],

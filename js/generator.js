@@ -1,4 +1,4 @@
-const TEMPLATE_SRC = "/assets/affiches/J_Y_SERAI.jpg?v=6";
+const TEMPLATE_SRC = "/assets/affiches/J_Y_SERAI.jpg?v=7";
 const SIZE = 1080;
 const ZONE = Object.freeze({ x: 306, y: 388, w: 506, h: 534, scanH: 579, shadeStartY: 680 });
 const GOLD_BOX = Object.freeze({ x: 565, y: 777, w: 360, h: 50, cx: 745, cy: 802, padX: 16 });
