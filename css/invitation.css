@@ -200,6 +200,35 @@
   font-weight: 600;
 }
 
+.inv-tpl-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.inv-tpl-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--beige);
+  cursor: pointer;
+}
+
+.inv-tpl-opt input {
+  accent-color: var(--or);
+}
+
+.inv-tpl-opt:has(input:checked) {
+  border-color: var(--or);
+  color: var(--blanc);
+  background: rgba(245, 166, 35, 0.08);
+}
+
 .inv-fields {
   display: grid;
   gap: 0.9rem;

@@ -1,4 +1,18 @@
-const BG_SRC = "/assets/affiches/invitation-vierge.jpg";
+export const CARD_TEMPLATES = Object.freeze({
+  v1: {
+    id: "v1",
+    label: "Modèle 1 · Invitation cursive",
+    src: "/assets/affiches/invitation-vierge.jpg",
+    overlayTopPct: 39.8,
+  },
+  v2: {
+    id: "v2",
+    label: "Modèle 2 · INVITATION SPÉCIALE",
+    src: "/assets/affiches/invitation-vierge-v2.jpg",
+    overlayTopPct: 37.5,
+  },
+});
+
 const AUTH_KEY = "gala-stim-inv-auth";
 const AUTH_HASH = "798134ac218d0f4d43c20d10541f2f3d62377b933be070537f98987336c3ff9a";
 const EXPORT_W = 2048;
@@ -222,13 +236,27 @@ export function computeProportionalA4Layout(cardWidthCm = 12, orient = "auto") {
   return landscape.count > portrait.count ? landscape : portrait;
 }
 
+function getSelectedTemplate() {
+  const checked = document.querySelector('input[name="invTemplate"]:checked')?.value || "v1";
+  return CARD_TEMPLATES[checked] || CARD_TEMPLATES.v1;
+}
+
+function syncTemplate() {
+  const tpl = getSelectedTemplate();
+  const img = $("#inv-bg-img");
+  const overlay = $(".inv-overlay");
+  if (img && !img.getAttribute("src")?.endsWith(tpl.src)) img.src = tpl.src;
+  if (overlay) overlay.style.top = `${tpl.overlayTopPct}%`;
+}
+
 async function renderInvitationCanvas() {
+  const tpl = getSelectedTemplate();
   await Promise.allSettled([
     document.fonts.load('400 30px "Bricolage Grotesque"'),
     document.fonts.load('700 30px "Bricolage Grotesque"'),
     document.fonts.ready,
   ]);
-  const bgImg = await loadBgImage(BG_SRC);
+  const bgImg = await loadBgImage(tpl.src);
   const canvas = document.createElement("canvas");
   canvas.width = EXPORT_W;
   canvas.height = EXPORT_H;
@@ -239,7 +267,7 @@ async function renderInvitationCanvas() {
   const boxLeft = 0.368 * EXPORT_W;
   const boxWidth = 0.546 * EXPORT_W;
   const cx = boxLeft + boxWidth / 2;
-  let y = 0.398 * EXPORT_H;
+  let y = (tpl.overlayTopPct / 100) * EXPORT_H;
 
   const vals = getInputs();
   const specs = [
@@ -513,5 +541,12 @@ export function initInvitation() {
   $("#inv-download-pdf")?.addEventListener("click", exportInvitationPdf);
   $("#inv-card-width")?.addEventListener("input", syncPdfSummary);
   $("#inv-pdf-orient")?.addEventListener("change", syncPdfSummary);
+  document.querySelectorAll('input[name="invTemplate"]').forEach((r) =>
+    r.addEventListener("change", () => {
+      syncTemplate();
+      setStatus(`${getSelectedTemplate().label} sélectionné.`, "ok");
+    })
+  );
+  syncTemplate();
   syncPdfSummary();
 }

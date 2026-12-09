@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/pages.css">
-  <link rel="stylesheet" href="/css/invitation.css?v=4">
+  <link rel="stylesheet" href="/css/invitation.css?v=5">
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"></div>
@@ -80,7 +80,21 @@
             <aside class="inv-panel">
               <div>
                 <p class="eyebrow" style="margin-bottom:.25rem">Personnalisation</p>
-                <h2 class="inv-panel__title">Textes de l’invitation</h2>
+                <h2 class="inv-panel__title">Textes &amp; modèle de l’invitation</h2>
+              </div>
+
+              <div class="field">
+                <label>Modèle de carte</label>
+                <div class="inv-tpl-row" role="radiogroup" aria-label="Choix du modèle de carte">
+                  <label class="inv-tpl-opt">
+                    <input type="radio" name="invTemplate" value="v1" checked>
+                    <span>Modèle 1 · Cursive</span>
+                  </label>
+                  <label class="inv-tpl-opt">
+                    <input type="radio" name="invTemplate" value="v2">
+                    <span>Modèle 2 · Classique</span>
+                  </label>
+                </div>
               </div>
 
               <div class="inv-fields">
@@ -142,7 +156,7 @@
 
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { initInvitation } from "/js/invitation.js?v=4";
+    import { initInvitation } from "/js/invitation.js?v=5";
     const content = await loadContent();
     mountShell(content);
     initInvitation();
