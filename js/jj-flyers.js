@@ -30,7 +30,7 @@ export function getActiveJjFlyer(targetDate = "2026-12-19", nowMs = Date.now()) 
   if (!JJ_AVAILABLE_DAYS.includes(daysLeft)) return null;
   return {
     day: daysLeft,
-    src: `/assets/jj_flyers/JJ-${daysLeft}.jpg?v=4`,
+    src: `/assets/jj_flyers/JJ-${daysLeft}.jpg?v=5`,
     caption: `Compte à rebours J-${daysLeft}`,
     alt: `Affiche compte à rebours J-${daysLeft} du Gala de Confraternité des STIM`
   };
@@ -45,7 +45,7 @@ export function getClosedJjFlyers(targetDate = "2026-12-19", nowMs = Date.now())
     .filter((d) => d > daysLeft)
     .map((d) => ({
       day: d,
-      src: `/assets/jj_flyers/JJ-${d}.jpg?v=4`,
+      src: `/assets/jj_flyers/JJ-${d}.jpg?v=5`,
       caption: `Compte à rebours J-${d}`,
       alt: `Affiche compte à rebours J-${d} du Gala de Confraternité des STIM`
     }));

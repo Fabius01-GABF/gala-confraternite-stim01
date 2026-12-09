@@ -1,5 +1,5 @@
 import { icon, buildTicketCardHtml } from "./main.js";
-import { getBeninDaysLeft, resolveProgramDescription } from "./jj-flyers.js?v=4";
+import { getBeninDaysLeft, resolveProgramDescription } from "./jj-flyers.js?v=5";
 
 function fmt(n) { return String(n).padStart(2, "0"); }
 
