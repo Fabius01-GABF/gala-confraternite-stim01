@@ -8,19 +8,24 @@ function passPrice(pass) {
   return pass.priceLabel || (pass.price ? new Intl.NumberFormat("fr-FR").format(pass.price) + " F CFA" : "");
 }
 
+function passOldPrice(pass) {
+  return pass.oldPriceLabel || (pass.oldPrice ? new Intl.NumberFormat("fr-FR").format(pass.oldPrice) + " F CFA" : "");
+}
+
 function buildRows(passes) {
   return passes.map((pass) => {
     const color = ["simple", "binome", "groupe"].includes(pass.id) ? pass.id : "simple";
     const href = `/billetterie.html?pass=${encodeURIComponent(pass.id)}`;
     const art = passArtwork(pass);
     const price = passPrice(pass);
+    const oldPrice = passOldPrice(pass);
     return `
       <div class="ft-ticket-row ft-ticket-row--${color}">
         <div class="ft-ticket-row__left">
           <img class="ft-ticket-row__thumb" src="${art}" alt="${pass.name}" width="42" height="54" loading="lazy">
           <div>
             <span class="ft-ticket-row__name">${pass.name}</span>
-            <span class="ft-ticket-row__price">${price} · ${pass.people || ""}</span>
+            <span class="ft-ticket-row__price">${price}${oldPrice ? ` <s class="ft-ticket-row__old-price">${oldPrice}</s>` : ""} · ${pass.people || ""}</span>
           </div>
         </div>
         <span class="ft-ticket-row__perf" aria-hidden="true"></span>

@@ -36,6 +36,7 @@ export function buildTicketCardHtml(pass, actionHtml) {
   const code = pass.codeAffiche || pass.name;
   const art = pass.image || pass.ticketImage || "/assets/webp/ticket-solo.webp";
   const price = pass.priceLabel || `${pass.price.toLocaleString("fr-FR")} F CFA`;
+  const oldPrice = pass.oldPriceLabel || (pass.oldPrice ? `${pass.oldPrice.toLocaleString("fr-FR")} F CFA` : "");
   const list = (pass.includes || [])
     .map((item) => `<li>${icon("check")}<span>${item}</span></li>`)
     .join("");
@@ -50,7 +51,7 @@ export function buildTicketCardHtml(pass, actionHtml) {
       </div>
       <div class="tcard__top">
         <h3 class="tcard__name">${pass.name}</h3>
-        <div class="tcard__price">${price}</div>
+        <div class="tcard__price">${price}${oldPrice ? ` <s class="tcard__old-price">${oldPrice}</s>` : ""}</div>
         <div class="tcard__people">${pass.people || ""}</div>
       </div>
       <div class="tcard__perforation" aria-hidden="true"><div class="tcard__perforation-line"></div></div>

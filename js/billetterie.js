@@ -38,7 +38,7 @@ function renderQty(content) {
   const root = $("#qty-list");
   root.innerHTML = getPasses(content).map(p => `
     <div class="qty-row" data-pass="${p.id}" data-price="${p.price}">
-      <div><div class="qty-name">${p.name}</div><div class="qty-meta">${p.people} · ${p.priceLabel}</div></div>
+      <div><div class="qty-name">${p.name}</div><div class="qty-meta">${p.people} · ${p.priceLabel}${p.oldPriceLabel ? ` <s class="qty-old-price">${p.oldPriceLabel}</s>` : ""}</div></div>
       <div class="qty-ctrl">
         <button class="qty-btn" type="button" data-qty="-1" aria-label="Retirer un ${p.name}">−</button>
         <span class="qty-val" aria-live="polite">0</span>

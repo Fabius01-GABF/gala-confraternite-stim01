@@ -72,6 +72,7 @@
 .ft-ticket-row:hover .ft-ticket-row__thumb { transform: rotate(-6deg) scale(1.06); }
 .ft-ticket-row__name { display:block; font-size:.88rem; font-weight:700; color:var(--blanc); }
 .ft-ticket-row__price { display:block; font-size:.72rem; font-weight:700; color:var(--or-clair); }
+.ft-ticket-row__old-price { color:var(--muted); font-weight:500; opacity:.85; text-decoration:line-through; margin-left:.25rem; }
 .ft-ticket-row__perf { width:1px; align-self:stretch; border-left:1.5px dashed rgba(245,166,35,.35); }
 .ft-ticket-row .btn { flex-shrink:0; }
 

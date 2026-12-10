@@ -36,7 +36,8 @@
 .tcard__top { padding:1.5rem 1.5rem 1.25rem; display:flex; flex-direction:column; gap:.5rem; }
 .tcard__name{font-size:1.25rem;font-weight:600;margin:0;color:var(--blanc)}
 .tcard__people{font-size:.875rem;color:var(--beige);margin:0}
-.tcard__price{font-size:clamp(1.75rem,3.5vw,2.25rem);font-weight:600;line-height:1.1;color:var(--blanc)}
+.tcard__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.55rem;font-size:clamp(1.75rem,3.5vw,2.25rem);font-weight:600;line-height:1.1;color:var(--blanc)}
+.tcard__old-price{font-size:.5em;font-weight:500;color:var(--muted);opacity:.85;text-decoration:line-through;text-decoration-thickness:1.5px;white-space:nowrap}
 .tcard__perforation { position:relative; height:24px; display:flex; align-items:center; padding-inline:1rem; }
 .tcard__perforation::before,.tcard__perforation::after{
   content:""; position:absolute; top:50%; width:22px; height:22px; border-radius:50%;
@@ -63,6 +64,7 @@
 .qty-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--line-soft); }
 .qty-row:last-child{border-bottom:0}
 .qty-name{font-weight:700}.qty-meta{font-size:.82rem;color:var(--muted)}
+.qty-old-price{color:var(--muted);opacity:.8;text-decoration:line-through;margin-left:.35rem;font-size:.92em}
 .qty-ctrl { display:inline-flex; align-items:center; gap:.5rem; }
 .qty-btn { width:40px; height:40px; border-radius:10px; border:1px solid var(--line-soft); color:var(--blanc); font-size:1.2rem; line-height:1; }
 .qty-btn:hover{border-color:var(--or); color:var(--or-clair)}

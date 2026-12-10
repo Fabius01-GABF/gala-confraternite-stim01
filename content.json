@@ -3,7 +3,7 @@
     "siteName": "Gala de Confraternité des STIM, Édition 1.0",
     "signature": "Tous STIM, une même soirée.",
     "edition": "Édition 1.0",
-    "description": "Le premier Gala de Confraternité des STIM réunit les étudiants des STIM du centre universitaire d’Abomey le 19 décembre 2026. Dress code traditionnel. Pass dès 6 000 F CFA. Crée ton affiche « J’y serai ».",
+    "description": "Le premier Gala de Confraternité des STIM réunit les étudiants des STIM du centre universitaire d’Abomey le 19 décembre 2026. Dress code traditionnel. Pass dès 4 000 F CFA. Crée ton affiche « J’y serai ».",
     "locale": "fr-BJ",
     "domain": "https://gala-stim.example",
     "ogImage": "/assets/affiches/FULL.jpg",
@@ -187,7 +187,7 @@
     },
     {
       "label": "Pass",
-      "value": "Dès 6 000 F CFA",
+      "value": "Dès 4 000 F CFA",
       "note": "Simple, binôme, groupe",
       "icon": "ticket",
       "href": "/billetterie.html"
@@ -263,9 +263,11 @@
       "id": "simple",
       "codeAffiche": "PASS SOLO",
       "name": "Pass simple",
-      "price": 6000,
+      "price": 4000,
       "currency": "XOF",
-      "priceLabel": "6 000 F CFA",
+      "priceLabel": "4 000 F CFA",
+      "oldPrice": 6000,
+      "oldPriceLabel": "6 000 F CFA",
       "color": "gold",
       "people": "1 personne",
       "includes": [
@@ -280,9 +282,11 @@
       "id": "binome",
       "codeAffiche": "PASS BINÔME",
       "name": "Pass binôme",
-      "price": 10000,
+      "price": 7000,
       "currency": "XOF",
-      "priceLabel": "10 000 F CFA",
+      "priceLabel": "7 000 F CFA",
+      "oldPrice": 10000,
+      "oldPriceLabel": "10 000 F CFA",
       "color": "red",
       "people": "2 personnes",
       "includes": [
@@ -297,9 +301,11 @@
       "id": "groupe",
       "codeAffiche": "PASS GROUPE",
       "name": "Pass groupe",
-      "price": 55000,
+      "price": 40000,
       "currency": "XOF",
-      "priceLabel": "55 000 F CFA",
+      "priceLabel": "40 000 F CFA",
+      "oldPrice": 55000,
+      "oldPriceLabel": "55 000 F CFA",
       "color": "green",
       "people": "10 personnes",
       "includes": [
@@ -750,7 +756,7 @@
     },
     {
       "q": "Que couvre le pass groupe ?",
-      "a": "Le pass groupe offre un accès pour 10 personnes à 55 000 F CFA. Il permet notamment de disposer d’une table réservée afin de vivre pleinement le gala entre amis."
+      "a": "Le pass groupe offre un accès pour 10 personnes à 40 000 F CFA. Il permet notamment de disposer d’une table réservée afin de vivre pleinement le gala entre amis."
     },
     {
       "q": "Puis-je offrir ou transférer mon ticket ?",
