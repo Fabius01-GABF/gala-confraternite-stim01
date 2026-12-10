@@ -109,6 +109,7 @@
 }
 .hero__grid { display: grid; gap: 2.5rem; align-items: center; }
 @media (min-width: 960px) { .hero__grid { grid-template-columns: 1.05fr 0.95fr; gap: 3rem; } }
+.page-home:not(.is-loaded) .promo-banner,
 .page-home:not(.is-loaded) .hero__eyebrow,
 .page-home:not(.is-loaded) .hero__title .line,
 .page-home:not(.is-loaded) .hero__signature,

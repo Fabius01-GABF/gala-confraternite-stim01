@@ -187,6 +187,51 @@ textarea.input { min-height: 130px; resize: vertical; }
 
 .notice { padding:1rem; border-radius:12px; font-size:.9rem; border:1px solid var(--line-soft); background:rgba(255,255,255,.02); color:var(--beige); }
 .notice--warn { border-color:rgba(245,166,35,.35); background:rgba(245,166,35,.05); }
+.promo-banner {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.55rem 0.75rem;
+  max-width: 100%; margin-bottom: 1rem; padding: 0.55rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 166, 35, 0.55);
+  background: linear-gradient(90deg, rgba(245, 166, 35, 0.16), rgba(44, 18, 11, 0.72));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  color: var(--beige); font-size: 0.86rem; line-height: 1.35;
+  animation: heroEnter .65s var(--ease) both;
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.promo-banner:hover {
+  transform: translateY(-2px);
+  border-color: var(--or-clair);
+  box-shadow: 0 12px 28px rgba(245, 166, 35, 0.2);
+}
+.promo-banner__badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.22rem 0.6rem; border-radius: 999px;
+  background: linear-gradient(90deg, var(--or-clair), var(--or));
+  color: var(--bordeaux); font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+}
+.promo-banner__badge::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--bordeaux); animation: statusPulse 2.2s ease-out infinite;
+}
+.promo-banner__text { color: var(--beige); }
+.promo-banner__text strong { color: var(--or-clair); font-weight: 600; }
+.promo-banner__cta {
+  display: inline-flex; align-items: center; gap: 0.25rem;
+  color: var(--or-clair); font-weight: 600; font-size: 0.82rem; white-space: nowrap;
+  margin-left: auto;
+}
+.promo-note {
+  display: flex; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap;
+  margin-bottom: 1.75rem; padding: 0.95rem 1.15rem;
+  border-color: rgba(245, 166, 35, 0.5);
+  background: linear-gradient(90deg, rgba(245, 166, 35, 0.12), rgba(245, 166, 35, 0.03));
+}
+.promo-note strong { color: var(--or-clair); font-weight: 600; }
+@media (max-width: 560px) {
+  .promo-banner { width: 100%; font-size: 0.82rem; padding: 0.6rem 0.75rem; }
+  .promo-banner__cta { margin-left: 0; }
+}
 .gen-status { min-height: 1.4em; font-size: 0.85rem; color: var(--beige); }
 .gen-status.is-error { color: #ff8a80; }
 .gen-status.is-ok { color: #8fe07a; }
