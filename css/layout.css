@@ -240,6 +240,7 @@
 }
 .footer-bottom a { color: rgba(217,185,166,0.8); }
 .footer-bottom a:hover { color: var(--or-clair); }
+.footer-credit a { font-weight: 600; text-decoration: underline; text-decoration-color: rgba(245,166,35,0.45); text-underline-offset: 3px; }
 .footer-credit { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; }
 .footer-heart {
   width: 15px; height: 15px; flex: 0 0 15px; display: inline-block;
