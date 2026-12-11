@@ -1,4 +1,4 @@
-const TEMPLATE_SRC = "/assets/affiches/invitation-vierge.jpg?v=2";
+const TEMPLATE_SRC = "/assets/affiches/invitation-vierge.jpg?v=3";
 const OVERLAY_TOP_PCT = 36.2;
 
 const AUTH_KEY = "gala-stim-inv-auth";
@@ -255,6 +255,10 @@ async function renderInvitationCanvas() {
   ];
 
   ctx.fillStyle = "#ffffff";
+  ctx.shadowColor = "rgba(10, 2, 1, 0.55)";
+  ctx.shadowBlur = 6;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 2;
   ctx.textBaseline = "top";
   ctx.textAlign = "left";
 
@@ -272,6 +276,7 @@ async function renderInvitationCanvas() {
     }
     y += spec.gap;
   }
+  ctx.shadowColor = "transparent";
 
   const slug = (vals.p1 || "invite")
     .toLowerCase()

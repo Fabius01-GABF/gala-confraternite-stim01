@@ -134,6 +134,7 @@
   align-items: center;
   text-align: center;
   color: #ffffff;
+  text-shadow: 0 2px 6px rgba(10, 2, 1, 0.55);
   font-family: "Bricolage Grotesque", var(--font-sans);
   pointer-events: none;
   user-select: none;

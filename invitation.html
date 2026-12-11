@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/pages.css">
-  <link rel="stylesheet" href="/css/invitation.css?v=6">
+  <link rel="stylesheet" href="/css/invitation.css?v=7">
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"></div>
@@ -63,7 +63,7 @@
           <div class="inv-layout">
             <div class="inv-preview">
               <div class="inv-card" id="inv-preview-card" aria-label="Aperçu en direct de la carte d’invitation">
-                <img class="inv-card__bg" id="inv-bg-img" src="/assets/affiches/invitation-vierge.jpg?v=2" alt="Modèle vierge de la carte d’invitation du Gala de Confraternité des STIM" width="1024" height="512">
+                <img class="inv-card__bg" id="inv-bg-img" src="/assets/affiches/invitation-vierge.jpg?v=3" alt="Modèle vierge de la carte d’invitation du Gala de Confraternité des STIM" width="2560" height="1280">
                 <div class="inv-overlay" aria-live="polite">
                   <p class="inv-p1" id="inv-out-1"></p>
                   <p class="inv-p2" id="inv-out-2"></p>
@@ -142,7 +142,7 @@
 
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { initInvitation } from "/js/invitation.js?v=6";
+    import { initInvitation } from "/js/invitation.js?v=7";
     const content = await loadContent();
     mountShell(content);
     initInvitation();
