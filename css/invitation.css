@@ -125,15 +125,15 @@
 
 .inv-overlay {
   position: absolute;
-  left: 36.8%;
-  width: 54.6%;
-  top: 39.8%;
+  left: 32.4%;
+  width: 61.4%;
+  top: 36.2%;
   bottom: 5%;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  color: #fff4df;
+  color: #ffffff;
   font-family: "Bricolage Grotesque", var(--font-sans);
   pointer-events: none;
   user-select: none;
@@ -150,21 +150,25 @@
 }
 
 .inv-p1 {
-  font-size: 1.56cqw;
+  font-size: 1.85cqw;
   font-weight: 700;
-  font-style: normal;
+  font-style: italic;
   line-height: 1.28;
-  margin-bottom: 2.35cqw;
+  margin-bottom: 2.3cqw;
 }
 
 .inv-p2,
 .inv-p3,
 .inv-p4 {
-  font-size: 1.48cqw;
+  font-size: 1.74cqw;
   font-weight: 400;
-  font-style: italic;
+  font-style: normal;
   line-height: 1.36;
-  margin-bottom: 2.05cqw;
+  margin-bottom: 1.75cqw;
+}
+
+.inv-p3 {
+  margin-bottom: 1.85cqw;
 }
 
 .inv-p4 {
@@ -198,35 +202,6 @@
 .inv-panel__title {
   font-size: 1.05rem;
   font-weight: 600;
-}
-
-.inv-tpl-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.6rem;
-}
-
-.inv-tpl-opt {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--line-soft);
-  border-radius: 10px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--beige);
-  cursor: pointer;
-}
-
-.inv-tpl-opt input {
-  accent-color: var(--or);
-}
-
-.inv-tpl-opt:has(input:checked) {
-  border-color: var(--or);
-  color: var(--blanc);
-  background: rgba(245, 166, 35, 0.08);
 }
 
 .inv-fields {

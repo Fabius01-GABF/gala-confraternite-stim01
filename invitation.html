@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/pages.css">
-  <link rel="stylesheet" href="/css/invitation.css?v=5">
+  <link rel="stylesheet" href="/css/invitation.css?v=6">
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"></div>
@@ -55,7 +55,7 @@
           <div class="inv-toolbar">
             <div style="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap">
               <span class="badge-status badge-status--ok">Session admin active</span>
-              <span class="muted" style="font-size:.86rem">Modèle officiel 2:1 · Export PNG HD 2048 × 1024</span>
+              <span class="muted" style="font-size:.86rem">Modèle officiel 2:1 · Export PNG HD 2560 × 1280</span>
             </div>
             <button class="btn btn--ghost btn--sm" type="button" id="inv-lock-btn">Verrouiller</button>
           </div>
@@ -63,7 +63,7 @@
           <div class="inv-layout">
             <div class="inv-preview">
               <div class="inv-card" id="inv-preview-card" aria-label="Aperçu en direct de la carte d’invitation">
-                <img class="inv-card__bg" id="inv-bg-img" src="/assets/affiches/invitation-vierge.jpg" alt="Modèle vierge de la carte d’invitation du Gala de Confraternité des STIM" width="1024" height="512">
+                <img class="inv-card__bg" id="inv-bg-img" src="/assets/affiches/invitation-vierge.jpg?v=2" alt="Modèle vierge de la carte d’invitation du Gala de Confraternité des STIM" width="1024" height="512">
                 <div class="inv-overlay" aria-live="polite">
                   <p class="inv-p1" id="inv-out-1"></p>
                   <p class="inv-p2" id="inv-out-2"></p>
@@ -80,38 +80,24 @@
             <aside class="inv-panel">
               <div>
                 <p class="eyebrow" style="margin-bottom:.25rem">Personnalisation</p>
-                <h2 class="inv-panel__title">Textes &amp; modèle de l’invitation</h2>
-              </div>
-
-              <div class="field">
-                <label>Modèle de carte</label>
-                <div class="inv-tpl-row" role="radiogroup" aria-label="Choix du modèle de carte">
-                  <label class="inv-tpl-opt">
-                    <input type="radio" name="invTemplate" value="v1" checked>
-                    <span>Modèle 1 · Cursive</span>
-                  </label>
-                  <label class="inv-tpl-opt">
-                    <input type="radio" name="invTemplate" value="v2">
-                    <span>Modèle 2 · Classique</span>
-                  </label>
-                </div>
+                <h2 class="inv-panel__title">Textes de l’invitation</h2>
               </div>
 
               <div class="inv-fields">
                 <div class="field">
-                  <label for="inv-p1">1. Destinataire (gras et droit)</label>
+                  <label for="inv-p1">1. Destinataire (gras et italique)</label>
                   <input class="input" id="inv-p1" type="text">
                 </div>
                 <div class="field">
-                  <label for="inv-p2">2. Corps de l’invitation (italique)</label>
+                  <label for="inv-p2">2. Corps de l’invitation</label>
                   <textarea class="input" id="inv-p2"></textarea>
                 </div>
                 <div class="field">
-                  <label for="inv-p3">3. Date, lieu et dress code (italique)</label>
+                  <label for="inv-p3">3. Date, lieu et dress code</label>
                   <textarea class="input" id="inv-p3"></textarea>
                 </div>
                 <div class="field">
-                  <label for="inv-p4">4. Formule de clôture (italique)</label>
+                  <label for="inv-p4">4. Formule de clôture</label>
                   <textarea class="input" id="inv-p4"></textarea>
                 </div>
               </div>
@@ -156,7 +142,7 @@
 
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { initInvitation } from "/js/invitation.js?v=5";
+    import { initInvitation } from "/js/invitation.js?v=6";
     const content = await loadContent();
     mountShell(content);
     initInvitation();

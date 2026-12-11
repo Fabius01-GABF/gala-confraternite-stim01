@@ -1,28 +1,16 @@
-export const CARD_TEMPLATES = Object.freeze({
-  v1: {
-    id: "v1",
-    label: "Modèle 1 · Invitation cursive",
-    src: "/assets/affiches/invitation-vierge.jpg",
-    overlayTopPct: 39.8,
-  },
-  v2: {
-    id: "v2",
-    label: "Modèle 2 · INVITATION SPÉCIALE",
-    src: "/assets/affiches/invitation-vierge-v2.jpg",
-    overlayTopPct: 37.5,
-  },
-});
+const TEMPLATE_SRC = "/assets/affiches/invitation-vierge.jpg?v=2";
+const OVERLAY_TOP_PCT = 36.2;
 
 const AUTH_KEY = "gala-stim-inv-auth";
 const AUTH_HASH = "798134ac218d0f4d43c20d10541f2f3d62377b933be070537f98987336c3ff9a";
-const EXPORT_W = 2048;
-const EXPORT_H = 1024;
+const EXPORT_W = 2560;
+const EXPORT_H = 1280;
 
 export const DEFAULT_FIELDS = Object.freeze({
   p1: "Aux Présidents des Bureaux BSFE,",
-  p2: "Les **Bureaux de Sections Fédérales d'Entités** ont l'honneur de vous convier au Gala de Confraternité des STIM, Édition 1.0, première rencontre officielle qui rassemble, dans une même soirée, les étudiants des STIM du centre universitaire d'Abomey.",
+  p2: "Les **Bureaux de Sections Fédérales d’Entités** ont l’honneur de vous convier au Gala de Confraternité des STIM, Édition 1, première rencontre officielle qui rassemble, dans une même soirée, les étudiants des STIM du centre universitaire d’Abomey.",
   p3: "La soirée se tiendra le **samedi 19 décembre 2026**. Lieu et heure : à confirmer par le comité. Dress code traditionnel",
-  p4: "Votre présence distinguée contribuera à rehausser l'éclat de cette première édition.",
+  p4: "Votre présence distinguée contribuera à rehausser l’éclat de cette première édition.",
 });
 
 const $ = (s) => document.querySelector(s);
@@ -236,48 +224,37 @@ export function computeProportionalA4Layout(cardWidthCm = 12, orient = "auto") {
   return landscape.count > portrait.count ? landscape : portrait;
 }
 
-function getSelectedTemplate() {
-  const checked = document.querySelector('input[name="invTemplate"]:checked')?.value || "v1";
-  return CARD_TEMPLATES[checked] || CARD_TEMPLATES.v1;
-}
-
-function syncTemplate() {
-  const tpl = getSelectedTemplate();
-  const img = $("#inv-bg-img");
-  const overlay = $(".inv-overlay");
-  if (img && !img.getAttribute("src")?.endsWith(tpl.src)) img.src = tpl.src;
-  if (overlay) overlay.style.top = `${tpl.overlayTopPct}%`;
-}
-
 async function renderInvitationCanvas() {
-  const tpl = getSelectedTemplate();
   await Promise.allSettled([
-    document.fonts.load('400 30px "Bricolage Grotesque"'),
-    document.fonts.load('700 30px "Bricolage Grotesque"'),
+    document.fonts.load('400 45px "Bricolage Grotesque"'),
+    document.fonts.load('700 48px "Bricolage Grotesque"'),
+    document.fonts.load('italic 700 48px "Bricolage Grotesque"'),
     document.fonts.ready,
   ]);
-  const bgImg = await loadBgImage(tpl.src);
+  const bgImg = await loadBgImage(TEMPLATE_SRC);
   const canvas = document.createElement("canvas");
   canvas.width = EXPORT_W;
   canvas.height = EXPORT_H;
   const ctx = canvas.getContext("2d");
 
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
   ctx.drawImage(bgImg, 0, 0, EXPORT_W, EXPORT_H);
 
-  const boxLeft = 0.368 * EXPORT_W;
-  const boxWidth = 0.546 * EXPORT_W;
+  const boxLeft = 0.324 * EXPORT_W;
+  const boxWidth = 0.614 * EXPORT_W;
   const cx = boxLeft + boxWidth / 2;
-  let y = (tpl.overlayTopPct / 100) * EXPORT_H;
+  let y = (OVERLAY_TOP_PCT / 100) * EXPORT_H;
 
   const vals = getInputs();
   const specs = [
-    { text: vals.p1, size: 0.0156 * EXPORT_W, lineH: 1.28, italic: false, baseBold: true, gap: 0.0235 * EXPORT_W },
-    { text: vals.p2, size: 0.0148 * EXPORT_W, lineH: 1.36, italic: true, baseBold: false, gap: 0.0205 * EXPORT_W },
-    { text: vals.p3, size: 0.0148 * EXPORT_W, lineH: 1.36, italic: true, baseBold: false, gap: 0.0205 * EXPORT_W },
-    { text: vals.p4, size: 0.0148 * EXPORT_W, lineH: 1.36, italic: true, baseBold: false, gap: 0 },
+    { text: vals.p1, size: 0.0185 * EXPORT_W, lineH: 1.28, italic: true, baseBold: true, gap: 0.023 * EXPORT_W },
+    { text: vals.p2, size: 0.0174 * EXPORT_W, lineH: 1.36, italic: false, baseBold: false, gap: 0.0175 * EXPORT_W },
+    { text: vals.p3, size: 0.0174 * EXPORT_W, lineH: 1.36, italic: false, baseBold: false, gap: 0.0185 * EXPORT_W },
+    { text: vals.p4, size: 0.0174 * EXPORT_W, lineH: 1.36, italic: false, baseBold: false, gap: 0 },
   ];
 
-  ctx.fillStyle = "#fff4df";
+  ctx.fillStyle = "#ffffff";
   ctx.textBaseline = "top";
   ctx.textAlign = "left";
 
@@ -427,7 +404,7 @@ async function exportInvitationPng() {
         return;
       }
       triggerDownload(blob, `invitation-${slug}.png`);
-      setStatus("Invitation HD téléchargée (2048 × 1024 PNG).", "ok");
+      setStatus("Invitation HD téléchargée (2560 × 1280 PNG).", "ok");
     }, "image/png");
   } catch (err) {
     setStatus(err?.message || "Erreur lors de l’export de l’invitation.", "error");
@@ -463,7 +440,7 @@ async function exportInvitationPdf() {
   setStatus(`Génération de la planche A4 (${cfg.count} cartes · ${(cfg.cardW / 10).toFixed(1)} × ${(cfg.cardH / 10).toFixed(1)} cm)…`);
   try {
     const { canvas, slug } = await renderInvitationCanvas();
-    const jpegBlob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.94));
+    const jpegBlob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.98));
     if (!jpegBlob) {
       setStatus("Export PDF impossible sur ce navigateur.", "error");
       return;
@@ -541,12 +518,5 @@ export function initInvitation() {
   $("#inv-download-pdf")?.addEventListener("click", exportInvitationPdf);
   $("#inv-card-width")?.addEventListener("input", syncPdfSummary);
   $("#inv-pdf-orient")?.addEventListener("change", syncPdfSummary);
-  document.querySelectorAll('input[name="invTemplate"]').forEach((r) =>
-    r.addEventListener("change", () => {
-      syncTemplate();
-      setStatus(`${getSelectedTemplate().label} sélectionné.`, "ok");
-    })
-  );
-  syncTemplate();
   syncPdfSummary();
 }
