@@ -19,12 +19,12 @@
     "timeLabel": "22h00",
     "timeStatus": "confirme",
     "location": {
-      "name": "Lieu à venir",
-      "status": "a_venir",
-      "address": "Adresse à confirmer",
-      "city": "Bénin",
-      "note": "Le lieu du gala sera annoncé très prochainement. Laisse ton contact pour être prévenu en premier.",
-      "mapQuery": ""
+      "name": "Princesse Hôtel",
+      "status": "confirme",
+      "address": "Abomey",
+      "city": "Abomey, Bénin",
+      "note": "Le Gala de Confraternité des STIM — Édition 1.0 se tiendra à Princesse Hôtel le samedi 19 décembre 2026 à partir de 22h00.",
+      "mapQuery": "Princesse Hotel Abomey"
     },
     "dressCode": "Traditionnel",
     "organizers": "Les Bureaux de Sections Fédérales d’Entités",
@@ -174,8 +174,8 @@
     },
     {
       "label": "Lieu",
-      "value": "À venir",
-      "note": "Annonce prochaine",
+      "value": "Princesse Hôtel",
+      "note": "À partir de 22h00",
       "icon": "location",
       "href": "/lieu.html"
     },
@@ -564,7 +564,7 @@
     "status": "a_venir",
     "items": [
       {
-        "src": "/assets/affiches/FULL.jpg?v=3",
+        "src": "/assets/affiches/FULL.jpg?v=4",
         "alt": "Affiche officielle du Gala de Confraternité des STIM",
         "caption": "Affiche officielle"
       },
@@ -579,13 +579,13 @@
         "caption": "Billetterie"
       },
       {
-        "src": "/assets/affiches/ANIMATEUR_MARC_AUREL.jpg?v=2",
+        "src": "/assets/affiches/ANIMATEUR_OFFICIEL_.jpg",
         "alt": "Affiche de l’animateur officiel Marc Aurel pour le Gala de Confraternité des STIM",
         "caption": "Animateur officiel — Marc Aurel",
         "revealAtDaysLeft": 11
       },
       {
-        "src": "/assets/affiches/DJ_.jpg",
+        "src": "/assets/affiches/DJ_FLYER.jpg",
         "alt": "Affiche officielle du DJ officiel Angelo’s DJ pour le Gala de Confraternité des STIM",
         "caption": "DJ officiel — Angelo’s DJ"
       },
@@ -646,9 +646,9 @@
         "excerpt": "Le comité confirme Angelo’s DJ comme DJ officiel pour animer et faire vibrer la soirée du samedi 19 décembre 2026 à 22h00."
       },
       {
-        "date": "Teasing lieu",
-        "title": "Devinez où aura lieu le Gala !",
-        "excerpt": "Hôtel des Princes, Résidence Miracle Hôtel ou Princesse Hôtel ? Le lieu officiel de l’Édition 1.0 sera révélé très prochainement."
+        "date": "Lieu officiel",
+        "title": "Princesse Hôtel retenu pour l’Édition 1.0",
+        "excerpt": "Le lieu officiel du Gala de Confraternité des STIM est confirmé : rendez-vous à Princesse Hôtel le samedi 19 décembre 2026 à partir de 22h00."
       }
     ]
   },
@@ -657,7 +657,7 @@
       "title": "Affiche officielle",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/FULL.jpg?v=3",
+      "href": "/assets/affiches/FULL.jpg?v=4",
       "description": "Visuel officiel de l’Édition 1.0."
     },
     {
@@ -727,7 +727,7 @@
       "title": "Animateur officiel — Marc Aurel",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/ANIMATEUR_MARC_AUREL.jpg?v=2",
+      "href": "/assets/affiches/ANIMATEUR_OFFICIEL_.jpg",
       "description": "Affiche officielle présentant l’animateur du gala, Marc Aurel.",
       "revealAtDaysLeft": 11
     },
@@ -735,7 +735,7 @@
       "title": "DJ officiel — Angelo’s DJ",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/DJ_.jpg",
+      "href": "/assets/affiches/DJ_FLYER.jpg",
       "description": "Affiche officielle présentant le DJ du gala, Angelo’s DJ."
     },
     {
@@ -769,7 +769,7 @@
     },
     {
       "q": "Où se déroule le gala ?",
-      "a": "Le lieu sera annoncé prochainement. Inscris-toi aux alertes pour être informé dès la confirmation."
+      "a": "Le Gala de Confraternité des STIM — Édition 1.0 se déroule à Princesse Hôtel le samedi 19 décembre 2026 à partir de 22h00."
     },
     {
       "q": "Comment obtenir mon affiche personnalisée ?",
