@@ -564,7 +564,7 @@
     "status": "a_venir",
     "items": [
       {
-        "src": "/assets/affiches/FULL.jpg?v=4",
+        "src": "/assets/affiches/FULL.jpg?v=5",
         "alt": "Affiche officielle du Gala de Confraternité des STIM",
         "caption": "Affiche officielle"
       },
@@ -657,7 +657,7 @@
       "title": "Affiche officielle",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/FULL.jpg?v=4",
+      "href": "/assets/affiches/FULL.jpg?v=5",
       "description": "Visuel officiel de l’Édition 1.0."
     },
     {
@@ -720,7 +720,7 @@
       "title": "Affiche J’y serai",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/J_Y_SERAI.jpg?v=7",
+      "href": "/assets/affiches/J_Y_SERAI.jpg?v=8",
       "description": "Modèle utilisé par le générateur d’affiche."
     },
     {
