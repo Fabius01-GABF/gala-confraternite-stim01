@@ -113,7 +113,7 @@ function headerHTML(content, currentPath) {
       <div class="mobile-menu__cta">
         <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
         <a class="btn btn--ghost" href="/j-y-serai.html">Créer mon affiche « J’y serai »</a>
-        <p class="mobile-menu__meta">${content.event.dateLabel} · ${content.event.timeLabel || "22h00"} · Dress code traditionnel</p>
+        <p class="mobile-menu__meta">${content.event.dateLabel} · ${content.event.timeLabel || "21h00"} · Dress code traditionnel</p>
       </div>
     </div>
   </div>`;
@@ -137,7 +137,7 @@ function footerHTML(content) {
           <p class="footer-brand__quote">${content.footer.note}</p>
           <p class="footer-brand__org">${content.event.organizers}</p>
           <div class="footer-chips">
-            <span class="footer-chip">19 déc. 2026 · 22h00</span>
+            <span class="footer-chip">19 déc. 2026 · ${content.event.timeLabel || "21h00"}</span>
             <span class="footer-chip">Dress code : ${content.event.dressCode || "Traditionnel"}</span>
           </div>
           <div class="footer-brand__actions">

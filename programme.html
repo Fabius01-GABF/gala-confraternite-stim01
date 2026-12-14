@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://gala-stim.example/assets/affiches/FULL.jpg">
   <meta name="theme-color" content="#1E0804">
   <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css">
-<script type="application/ld+json" data-seo>{"@context":"https://schema.org","@type":"Event","name":"Gala de Confraternit? des STIM, ?dition 1.0","description":"Le premier Gala de Confraternité des STIM réunit les étudiants des STIM du centre universitaire d’Abomey le 19 décembre 2026. Dress code traditionnel. Pass dès 4 000 F CFA. Crée ton affiche « J’y serai ».","startDate":"2026-12-19T22:00:00+01:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Princesse Hôtel","address":{"@type":"PostalAddress","addressCountry":"BJ","addressLocality":"Abomey, B?nin"}},"image":["https://gala-stim.example/assets/affiches/FULL.jpg"],"organizer":{"@type":"Organization","name":"Les Bureaux de Sections Fédérales d’Entités"},"offers":[{"@type":"Offer","name":"Pass simple","price":"4000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=simple","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Pass bin?me","price":"7000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=binome","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Pass groupe","price":"40000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=groupe","availability":"https://schema.org/InStock"}]}</script>
+<script type="application/ld+json" data-seo>{"@context":"https://schema.org","@type":"Event","name":"Gala de Confraternit? des STIM, ?dition 1.0","description":"Le premier Gala de Confraternité des STIM réunit les étudiants des STIM du centre universitaire d’Abomey le 19 décembre 2026. Dress code traditionnel. Pass dès 4 000 F CFA. Crée ton affiche « J’y serai ».","startDate":"2026-12-19T21:00:00+01:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Princesse Hôtel","address":{"@type":"PostalAddress","addressCountry":"BJ","addressLocality":"Abomey, B?nin"}},"image":["https://gala-stim.example/assets/affiches/FULL.jpg"],"organizer":{"@type":"Organization","name":"Les Bureaux de Sections Fédérales d’Entités"},"offers":[{"@type":"Offer","name":"Pass simple","price":"4000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=simple","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Pass bin?me","price":"7000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=binome","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Pass groupe","price":"40000","priceCurrency":"XOF","url":"https://gala-stim.example/billetterie.html?pass=groupe","availability":"https://schema.org/InStock"}]}</script>
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"></div>
@@ -51,7 +51,7 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { getBeninDaysLeft, resolveProgramDescription } from "/js/jj-flyers.js?v=6";
+    import { getBeninDaysLeft, resolveProgramDescription } from "/js/jj-flyers.js?v=7";
     const content = await loadContent(); mountShell(content);
     const items = content.program?.items || [];
     document.getElementById('program-timeline').innerHTML = items.map(it => `
@@ -72,7 +72,7 @@
       document.getElementById('host-showcase').innerHTML = `
         <article class="news-jj">
           <div class="news-jj__media">
-            <img src="/assets/affiches/ANIMATEUR_OFFICIEL_.jpg" alt="Affiche officielle de l’animateur Marc Aurel pour le Gala de Confraternité des STIM" width="1080" height="1080" loading="lazy" decoding="async">
+            <img src="/assets/affiches/ANIMATEUR_OFFICIEL_.jpg?v=2" alt="Affiche officielle de l’animateur Marc Aurel pour le Gala de Confraternité des STIM" width="1080" height="1080" loading="lazy" decoding="async">
           </div>
           <div class="news-jj__body">
             <div class="news-jj__meta">
@@ -80,7 +80,7 @@
               <span class="badge-status badge-status--ok">Confirmé</span>
             </div>
             <h3 class="news-jj__title">Marc <span class="gold-text italic-text">Aurel</span></h3>
-            <p class="news-jj__text">Maître de cérémonie et animateur officiel du Gala de Confraternité des STIM — Édition 1.0, le samedi 19 décembre 2026 à 22h00 (dress code traditionnel).</p>
+            <p class="news-jj__text">Maître de cérémonie et animateur officiel du Gala de Confraternité des STIM — Édition 1.0, le samedi 19 décembre 2026 à 21h00 (dress code traditionnel).</p>
             <div class="news-jj__actions">
               <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
               <a class="btn btn--ghost" href="/j-y-serai.html">Créer mon affiche « J’y serai »</a>
@@ -89,7 +89,7 @@
         </article>
         <article class="news-jj">
           <div class="news-jj__media">
-            <img src="/assets/affiches/DJ_FLYER.jpg" alt="Affiche officielle du DJ Angelo’s DJ pour le Gala de Confraternité des STIM" width="1080" height="1080" loading="lazy" decoding="async">
+            <img src="/assets/affiches/DJ_FLYER.jpg?v=2" alt="Affiche officielle du DJ Angelo’s DJ pour le Gala de Confraternité des STIM" width="1080" height="1080" loading="lazy" decoding="async">
           </div>
           <div class="news-jj__body">
             <div class="news-jj__meta">
@@ -97,7 +97,7 @@
               <span class="badge-status badge-status--ok">Confirmé</span>
             </div>
             <h3 class="news-jj__title">Angelo’s <span class="gold-text italic-text">DJ</span></h3>
-            <p class="news-jj__text">DJ officiel du Gala de Confraternité des STIM — Édition 1.0, aux platines pour assurer l’ambiance musicale du samedi 19 décembre 2026 à 22h00.</p>
+            <p class="news-jj__text">DJ officiel du Gala de Confraternité des STIM — Édition 1.0, aux platines pour assurer l’ambiance musicale du samedi 19 décembre 2026 à 21h00.</p>
             <div class="news-jj__actions">
               <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
               <a class="btn btn--ghost" href="/j-y-serai.html">Créer mon affiche « J’y serai »</a>

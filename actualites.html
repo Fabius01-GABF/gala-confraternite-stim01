@@ -44,31 +44,31 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { getActiveJjFlyer, formatBeninDate, filterScheduledItems } from "/js/jj-flyers.js?v=6";
+    import { getActiveJjFlyer, formatBeninDate, filterScheduledItems } from "/js/jj-flyers.js?v=7";
     const content = await loadContent(); mountShell(content);
 
     function buildJjReminder(days) {
       if (days === 1) {
         return {
           title: `Demain, c’est le <span class="gold-text italic-text">grand soir</span> !`,
-          text: "J-1 avant le Gala de Confraternité des STIM à Princesse Hôtel (samedi 19 décembre 2026 à partir de 22h00). Prépare ta tenue traditionnelle, finalise la remise de ton pass sur WhatsApp et partage ton affiche « J’y serai » avant l’ouverture."
+          text: "J-1 avant le Gala de Confraternité des STIM à Princesse Hôtel (samedi 19 décembre 2026 à partir de 21h00). Prépare ta tenue traditionnelle, finalise la remise de ton pass sur WhatsApp et partage ton affiche « J’y serai » avant l’ouverture."
         };
       }
       if (days <= 5) {
         return {
           title: `Plus que <span class="gold-text italic-text">${days} jours</span> avant le Gala !`,
-          text: "Le compte à rebours s’accélère : rendez-vous à Princesse Hôtel le samedi 19 décembre 2026 à partir de 22h00 pour célébrer les STIM du centre universitaire d’Abomey en tenue traditionnelle. Si tu n’as pas encore ton pass, passe commande dès maintenant sur WhatsApp."
+          text: "Le compte à rebours s’accélère : rendez-vous à Princesse Hôtel le samedi 19 décembre 2026 à partir de 21h00 pour célébrer les STIM du centre universitaire d’Abomey en tenue traditionnelle. Si tu n’as pas encore ton pass, passe commande dès maintenant sur WhatsApp."
         };
       }
       if (days <= 10) {
         return {
           title: `<span class="gold-text italic-text">J-${days}</span> avant la soirée des STIM`,
-          text: "L’échéance approche ! Petit rappel : le Gala de Confraternité des STIM aura lieu à Princesse Hôtel le samedi 19 décembre 2026 à partir de 22h00. Pense à réserver ton pass (simple, binôme ou groupe) et à créer ton affiche personnalisée « J’y serai »."
+          text: "L’échéance approche ! Petit rappel : le Gala de Confraternité des STIM aura lieu à Princesse Hôtel le samedi 19 décembre 2026 à partir de 21h00. Pense à réserver ton pass (simple, binôme ou groupe) et à créer ton affiche personnalisée « J’y serai »."
         };
       }
       return {
         title: `Compte à rebours : <span class="gold-text italic-text">J-${days}</span>`,
-        text: `Encore ${days} jours avant le grand rendez-vous des étudiants des STIM du centre universitaire d’Abomey ! Rendez-vous à Princesse Hôtel le samedi 19 décembre 2026 à partir de 22h00 en tenue traditionnelle. Réserve ton pass dès aujourd’hui ou réalise ton affiche « J’y serai ».`
+        text: `Encore ${days} jours avant le grand rendez-vous des étudiants des STIM du centre universitaire d’Abomey ! Rendez-vous à Princesse Hôtel le samedi 19 décembre 2026 à partir de 21h00 en tenue traditionnelle. Réserve ton pass dès aujourd’hui ou réalise ton affiche « J’y serai ».`
       };
     }
 

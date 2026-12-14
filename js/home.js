@@ -1,5 +1,5 @@
 import { icon, buildTicketCardHtml } from "./main.js";
-import { getBeninDaysLeft, resolveProgramDescription } from "./jj-flyers.js?v=6";
+import { getBeninDaysLeft, resolveProgramDescription } from "./jj-flyers.js?v=7";
 
 function fmt(n) { return String(n).padStart(2, "0"); }
 
@@ -8,7 +8,7 @@ export function initCountdown(targetDate) {
   if (!root || !targetDate) return;
   root.classList.add("countdown--enhanced");
 
-  const isoTarget = String(targetDate).includes("T") ? String(targetDate) : `${targetDate}T22:00:00+01:00`;
+  const isoTarget = String(targetDate).includes("T") ? String(targetDate) : `${targetDate}T21:00:00+01:00`;
   const target = new Date(isoTarget).getTime();
   if (!Number.isFinite(target)) return;
 
@@ -258,7 +258,7 @@ export async function initHome(content) {
   renderInstitutions(content);
   renderSponsors(content);
   renderFaq(content);
-  initCountdown(content.event?.countdownTarget || content.event?.date || "2026-12-19T22:00:00+01:00");
+  initCountdown(content.event?.countdownTarget || content.event?.date || "2026-12-19T21:00:00+01:00");
   initAnchorSpy();
   const passSection = document.querySelector("#pass .container") || document.getElementById("pass");
   if (passSection) {

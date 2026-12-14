@@ -1,4 +1,4 @@
-export const JJ_AVAILABLE_DAYS = Object.freeze([7, 6, 5, 4, 3, 2]);
+export const JJ_AVAILABLE_DAYS = Object.freeze([6, 5, 4, 3, 2, 1]);
 
 /**
  * Calcule le nombre de jours calendaires restants jusqu'au gala (fuseau horaire Bénin UTC+1).
@@ -30,7 +30,7 @@ export function getActiveJjFlyer(targetDate = "2026-12-19", nowMs = Date.now()) 
   if (!JJ_AVAILABLE_DAYS.includes(daysLeft)) return null;
   return {
     day: daysLeft,
-    src: `/assets/jj_flyers/JJ-${daysLeft}.jpg?v=6`,
+    src: `/assets/jj_flyers/JJ-${daysLeft}.jpg?v=7`,
     caption: `Compte à rebours J-${daysLeft}`,
     alt: `Affiche compte à rebours J-${daysLeft} du Gala de Confraternité des STIM`
   };
@@ -45,7 +45,7 @@ export function getClosedJjFlyers(targetDate = "2026-12-19", nowMs = Date.now())
     .filter((d) => d > daysLeft)
     .map((d) => ({
       day: d,
-      src: `/assets/jj_flyers/JJ-${d}.jpg?v=6`,
+      src: `/assets/jj_flyers/JJ-${d}.jpg?v=7`,
       caption: `Compte à rebours J-${d}`,
       alt: `Affiche compte à rebours J-${d} du Gala de Confraternité des STIM`
     }));
