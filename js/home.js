@@ -1,5 +1,5 @@
 import { icon, buildTicketCardHtml } from "./main.js";
-import { getBeninDaysLeft, resolveProgramDescription } from "./jj-flyers.js?v=7";
+import { getBeninDaysLeft, resolveProgramDescription, resolveProgramData } from "./jj-flyers.js?v=8";
 
 function fmt(n) { return String(n).padStart(2, "0"); }
 
@@ -126,11 +126,18 @@ function renderAbout(content) {
 function renderProgram(content) {
   const grid = document.getElementById("program-grid");
   if (!grid) return;
-  const items = content.program?.items || [];
+  const prog = resolveProgramData(content.program, content.event?.date);
+  const items = prog.items || [];
   const hostReady = getBeninDaysLeft(content.event?.date) <= 11;
+  const titleEl = document.getElementById("home-program-title");
+  const leadEl = document.getElementById("home-program-lead");
+  if (prog.revealed) {
+    if (titleEl) titleEl.innerHTML = `Les temps forts de la <span class="gold-text">journée</span>`;
+    if (leadEl && prog.intro) leadEl.textContent = prog.intro;
+  }
   const ctaWrap = grid.parentElement?.querySelector(".section-cta");
   if (hostReady && ctaWrap && !ctaWrap.querySelector("[data-host-cta]")) {
-    ctaWrap.insertAdjacentHTML("beforeend", `<a class="btn btn--ghost" href="/programme.html#invites" data-host-cta>Artiste, animateur &amp; DJ</a>`);
+    ctaWrap.insertAdjacentHTML("beforeend", `<a class="btn btn--ghost" href="/programme.html#invites" data-host-cta>${prog.revealed ? "Artiste, animateur &amp; DJ" : "Animateur &amp; invités"}</a>`);
   }
   grid.innerHTML = items.map((it) => `
     <article class="program-card">

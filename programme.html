@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Programme — Gala des STIM</title>
-  <meta name="description" content="Programme officiel du Gala de Confraternit? des STIM (19 d?cembre 2026) : Palais de Djim?, Match de gala et Soir?e ? Princesse H?tel avec Marc Aurel, Angelo's DJ et Adjao.">
+  <meta name="description" content="Le programme du Gala de Confraternit? des STIM sera annonc? progressivement.">
   
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://gala-stim.example/programme.html">
@@ -13,12 +13,12 @@
   <meta property="og:locale" content="fr_BJ">
   <meta property="og:site_name" content="Gala de Confraternit? des STIM">
   <meta property="og:title" content="Programme ? Gala des STIM">
-  <meta property="og:description" content="Programme officiel du Gala de Confraternit? des STIM (19 d?cembre 2026) : Palais de Djim?, Match de gala et Soir?e ? Princesse H?tel.">
+  <meta property="og:description" content="Le programme du Gala de Confraternit? des STIM sera annonc? progressivement.">
   <meta property="og:url" content="https://gala-stim.example/programme.html">
   <meta property="og:image" content="https://gala-stim.example/assets/affiches/FULL.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Programme ? Gala des STIM">
-  <meta name="twitter:description" content="Programme officiel du Gala de Confraternit? des STIM (19 d?cembre 2026) : Palais de Djim?, Match de gala et Soir?e ? Princesse H?tel.">
+  <meta name="twitter:description" content="Le programme du Gala de Confraternit? des STIM sera annonc? progressivement.">
   <meta name="twitter:image" content="https://gala-stim.example/assets/affiches/FULL.jpg">
   <meta name="theme-color" content="#1E0804">
   <link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/content.css">
@@ -28,21 +28,22 @@
   <div class="site-bg" aria-hidden="true"></div>
   <div data-mount-header></div>
   <main id="main">
-    <section class="page-hero motif-filigrane"><div class="container"><p class="eyebrow">Programme · Samedi 19 décembre 2026</p><h1>Les 3 points clés de la <span class="gold-text">journée</span></h1><p class="lead">Visite touristique au Palais de Djimè (08h–11h), match de gala Étudiants vs Enseignants (15h–17h) et grande soirée à Princesse Hôtel (21h à l’aube).</p></div></section>
+    <section class="page-hero motif-filigrane"><div class="container"><p class="eyebrow" id="prog-hero-eyebrow">Programme</p><h1 id="prog-hero-title">Le déroulé de la <span class="gold-text">soirée</span></h1><p class="lead" id="prog-hero-lead">Le programme sera annoncé progressivement. Aucune heure n’est inventée : chaque temps fort sera confirmé par le comité.</p></div></section>
 
     <section class="section"><div class="container">
-      <div class="split" style="align-items:start;gap:2rem">
-        <div>
+      <div id="prog-layout">
+        <div id="prog-poster-col" hidden>
           <div class="poster-preview">
-            <img src="/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg" alt="Affiche officielle : 3 points clés de la Journée du Gala — Palais de Djimè, Match de gala et Soirée à Princesse Hôtel" width="1024" height="1024" loading="lazy" decoding="async">
+            <img id="prog-poster-img" src="/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg" alt="Affiche officielle : 3 points clés de la Journée du Gala — Palais de Djimè, Match de gala et Soirée à Princesse Hôtel" width="1024" height="1024" loading="lazy" decoding="async">
           </div>
         </div>
         <div>
-          <div class="notice notice--warn" style="margin-bottom:1.25rem"><strong>Programme confirmé · 19 décembre 2026.</strong> Trois rendez-vous majeurs rythment la journée et la soirée du Gala.</div>
+          <div class="notice notice--warn" id="prog-notice" style="margin-bottom:1.5rem"><strong>Programme en cours de confirmation.</strong> Les horaires et intervenants seront publiés dès validation.</div>
           <div class="timeline" id="program-timeline"></div>
-          <div class="section-cta" style="margin-top:1.75rem;display:flex;gap:.75rem;flex-wrap:wrap">
+          <div class="section-cta" style="margin-top:2rem;display:flex;gap:.75rem;flex-wrap:wrap">
+            <span class="btn btn--ghost" id="prog-cal-btn" aria-disabled="true" style="opacity:.55;pointer-events:none">Ajouter au calendrier (à confirmer)</span>
             <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
-            <a class="btn btn--ghost" href="/lieu.html">Voir les lieux</a>
+            <a class="btn btn--ghost" id="prog-lieu-btn" href="/lieu.html" hidden>Voir les lieux</a>
           </div>
         </div>
       </div>
@@ -60,9 +61,26 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { getBeninDaysLeft, resolveProgramDescription } from "/js/jj-flyers.js?v=7";
+    import { getBeninDaysLeft, resolveProgramDescription, resolveProgramData } from "/js/jj-flyers.js?v=8";
     const content = await loadContent(); mountShell(content);
-    const items = content.program?.items || [];
+    const daysLeft = getBeninDaysLeft(content.event?.date);
+    const prog = resolveProgramData(content.program, content.event?.date);
+    const items = prog.items || [];
+
+    if (prog.revealed) {
+      document.getElementById('prog-hero-eyebrow').textContent = 'Programme · Samedi 19 décembre 2026';
+      document.getElementById('prog-hero-title').innerHTML = 'Les 3 points clés de la <span class="gold-text">journée</span>';
+      document.getElementById('prog-hero-lead').textContent = prog.intro;
+      const layout = document.getElementById('prog-layout');
+      layout.classList.add('split');
+      layout.style.alignItems = 'start';
+      layout.style.gap = '2rem';
+      document.getElementById('prog-poster-col').hidden = false;
+      document.getElementById('prog-notice').innerHTML = '<strong>Programme confirmé · 19 décembre 2026.</strong> Trois rendez-vous majeurs rythment la journée et la soirée du Gala.';
+      document.getElementById('prog-cal-btn').hidden = true;
+      document.getElementById('prog-lieu-btn').hidden = false;
+    }
+
     document.getElementById('program-timeline').innerHTML = items.map(it => `
       <article class="timeline__item${it.image ? ' timeline__item--with-img' : ''}">
         ${it.image ? `<div class="timeline__thumb"><img src="${it.image}" alt="${it.title}" loading="lazy" decoding="async"></div>` : ''}
@@ -77,11 +95,8 @@
         </div>
       </article>`).join('');
 
-    if (getBeninDaysLeft(content.event?.date) <= 11) {
-      document.getElementById('invites-eyebrow').textContent = 'Artiste, animateur & DJ';
-      document.getElementById('invites-lead').textContent = 'Découvrez l’artiste invité Adjao, l’animateur officiel Marc Aurel et le DJ officiel Angelo’s DJ confirmés pour l’Édition 1.0.';
-      document.getElementById('invites-second-title').textContent = 'Autres intervenants & artistes';
-      document.getElementById('host-showcase').innerHTML = `
+    if (daysLeft <= 11) {
+      const adjaoCard = daysLeft <= 2 ? `
         <article class="news-jj">
           <div class="news-jj__media">
             <img src="/assets/affiches/ARTISTE_ADJAO.jpg" alt="Affiche officielle de l’artiste invité Adjao pour le Gala de Confraternité des STIM" width="1024" height="1024" loading="lazy" decoding="async">
@@ -98,7 +113,13 @@
               <a class="btn btn--ghost" href="/j-y-serai.html">Créer mon affiche « J’y serai »</a>
             </div>
           </div>
-        </article>
+        </article>` : '';
+      document.getElementById('invites-eyebrow').textContent = daysLeft <= 2 ? 'Artiste, animateur & DJ' : 'Invités & animation';
+      document.getElementById('invites-lead').textContent = daysLeft <= 2
+        ? 'Découvrez l’artiste invité Adjao, l’animateur officiel Marc Aurel et le DJ officiel Angelo’s DJ confirmés pour l’Édition 1.0.'
+        : 'Découvrez l’animateur officiel et le DJ officiel confirmés pour l’Édition 1.0 ; les invités d’honneur et autres intervenants seront annoncés progressivement.';
+      document.getElementById('invites-second-title').textContent = 'Autres intervenants & artistes';
+      document.getElementById('host-showcase').innerHTML = `${adjaoCard}
         <article class="news-jj">
           <div class="news-jj__media">
             <img src="/assets/affiches/ANIMATEUR_OFFICIEL_.jpg?v=2" alt="Affiche officielle de l’animateur Marc Aurel pour le Gala de Confraternité des STIM" width="1080" height="1080" loading="lazy" decoding="async">

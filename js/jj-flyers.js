@@ -72,6 +72,21 @@ export function resolveProgramDescription(item, targetDate = "2026-12-19", nowMs
 }
 
 /**
+ * Résout le programme complet (version par défaut ou révélée à partir de J-scheduledAtDaysLeft).
+ */
+export function resolveProgramData(program = {}, targetDate = "2026-12-19", nowMs = Date.now()) {
+  const daysLeft = getBeninDaysLeft(targetDate, nowMs);
+  const threshold = program?.scheduledAtDaysLeft;
+  const revealed = threshold != null && daysLeft <= Number(threshold) && Array.isArray(program?.scheduledItems);
+  return {
+    revealed,
+    intro: revealed ? (program.scheduledIntro || program.intro || "") : (program.intro || ""),
+    poster: revealed ? (program.scheduledPoster || null) : null,
+    items: revealed ? program.scheduledItems : (program.items || []),
+  };
+}
+
+/**
  * Fusionne les flyers JJ- clôturés dans la liste d'éléments de la galerie sans doublon.
  */
 export function mergeClosedJjIntoGallery(baseItems = [], targetDate = "2026-12-19", nowMs = Date.now()) {
