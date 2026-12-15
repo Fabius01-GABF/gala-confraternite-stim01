@@ -9,7 +9,12 @@
 .kv__row { display:flex; justify-content:space-between; gap:1rem; padding:.8rem 0; border-bottom:1px solid var(--line-soft); font-size:.93rem; }
 .kv__row span:first-child { color: var(--muted); }
 .timeline { display:grid; gap:1rem; }
-.timeline__item { display:grid; gap:.5rem; padding:1.25rem; border:1px solid var(--line-soft); border-radius:12px; background:rgba(255,255,255,.02); }
+.timeline__item { display:grid; gap:.65rem; padding:1.25rem; border:1px solid var(--line-soft); border-radius:12px; background:rgba(255,255,255,.02); }
+.timeline__item--with-img { grid-template-columns: 1fr; align-items: center; }
+@media(min-width:620px){ .timeline__item--with-img { grid-template-columns: 168px 1fr; gap: 1.15rem; } }
+.timeline__thumb { aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; border: 1px solid var(--line-soft); background: var(--bg-soft); }
+.timeline__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.timeline__body { display: grid; gap: .45rem; }
 .timeline__time { font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--or); }
 .timeline__title { font-size:1.1rem; font-weight:700; }
 .timeline__desc { color:var(--muted); font-size:.92rem; }

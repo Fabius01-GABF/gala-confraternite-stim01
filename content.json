@@ -219,43 +219,39 @@
     "stimDefinition": "Sciences, Technologies, Ingénierie et Mathématiques"
   },
   "program": {
-    "status": "a_venir",
+    "status": "confirme",
     "title": "Programme",
-    "intro": "Le déroulé de la soirée sera annoncé progressivement. Inscris-toi aux alertes pour être prévenu dès la publication.",
+    "intro": "Les 3 points clés de la journée du samedi 19 décembre 2026 : visite touristique au Palais de Djimè, match de gala et grande soirée à Princesse Hôtel.",
+    "poster": "/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg",
     "items": [
       {
         "id": "p1",
-        "time": "À confirmer",
-        "title": "Accueil des participants",
-        "description": "Arrivée, installation et premiers échanges.",
-        "status": "bientot",
-        "category": "Accueil"
+        "time": "08h00 – 11h00",
+        "title": "Visite touristique au Palais de Djimè",
+        "description": "Découverte culturelle et patrimoniale au Palais Royal de Djimè en ouverture de la journée du gala.",
+        "image": "/assets/images/palais-djime.webp",
+        "status": "confirme",
+        "category": "Matinée"
       },
       {
         "id": "p2",
-        "time": "À confirmer",
-        "title": "Cérémonie d’ouverture",
-        "description": "Ouverture officielle de l’Édition 1.0.",
-        "status": "bientot",
-        "category": "Cérémonie"
+        "time": "15h00 – 17h00",
+        "title": "Match de gala : Étudiants vs Enseignants",
+        "description": "Rencontre sportive amicale de confraternité opposant les étudiants aux enseignants des STIM.",
+        "image": "/assets/images/match-gala-terrain.jpg",
+        "status": "confirme",
+        "category": "Sport"
       },
       {
         "id": "p3",
-        "time": "À confirmer",
-        "title": "Temps de convivialité",
-        "description": "Dîner, rencontres et moments de partage.",
-        "status": "bientot",
-        "category": "Dîner"
-      },
-      {
-        "id": "p4",
-        "time": "À confirmer",
-        "title": "Animations et clôture",
-        "description": "Spectacles, musique et fin de soirée.",
+        "time": "21h00 à l’aube",
+        "title": "Soirée de gala à Princesse Hôtel",
+        "description": "Grande soirée en tenue traditionnelle à Princesse Hôtel.",
         "revealAtDaysLeft": 11,
-        "revealedDescription": "Animation assurée par Marc Aurel, mix par Angelo’s DJ, spectacles, musique et fin de soirée.",
-        "status": "bientot",
-        "category": "Spectacle"
+        "revealedDescription": "Soirée en tenue traditionnelle à Princesse Hôtel : animation par Marc Aurel, mix d’Angelo’s DJ et showcase de l’artiste invité Adjao jusqu’à l’aube.",
+        "image": "/assets/images/princesse-hotel.webp",
+        "status": "confirme",
+        "category": "Soirée"
       }
     ]
   },
@@ -574,6 +570,16 @@
         "caption": "Billetterie"
       },
       {
+        "src": "/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg",
+        "alt": "Affiche officielle — 3 points clés de la Journée du Gala",
+        "caption": "Programme — 3 points clés de la journée"
+      },
+      {
+        "src": "/assets/affiches/ARTISTE_ADJAO.jpg",
+        "alt": "Affiche officielle de l’artiste invité Adjao pour le Gala de Confraternité des STIM",
+        "caption": "Artiste invité — Adjao"
+      },
+      {
         "src": "/assets/affiches/ANIMATEUR_OFFICIEL_.jpg?v=2",
         "alt": "Affiche de l’animateur officiel Marc Aurel pour le Gala de Confraternité des STIM",
         "caption": "Animateur officiel — Marc Aurel",
@@ -583,6 +589,21 @@
         "src": "/assets/affiches/DJ_FLYER.jpg?v=2",
         "alt": "Affiche officielle du DJ officiel Angelo’s DJ pour le Gala de Confraternité des STIM",
         "caption": "DJ officiel — Angelo’s DJ"
+      },
+      {
+        "src": "/assets/images/palais-djime.webp",
+        "alt": "Palais Royal de Djimè — visite touristique du 19 décembre (08h–11h)",
+        "caption": "Palais de Djimè (08h–11h)"
+      },
+      {
+        "src": "/assets/images/match-gala-terrain.jpg",
+        "alt": "Terrain du match de gala Étudiants vs Enseignants (15h–17h)",
+        "caption": "Match de gala : Étudiants vs Enseignants"
+      },
+      {
+        "src": "/assets/images/princesse-hotel.webp",
+        "alt": "Princesse Hôtel à Abomey — lieu de la soirée de gala (dès 21h)",
+        "caption": "Princesse Hôtel — Soirée de gala"
       },
       {
         "src": "/assets/affiches/DEVINEZ_LIEU.jpg",
@@ -629,6 +650,16 @@
   "news": {
     "status": "actif",
     "items": [
+      {
+        "date": "Programme officiel",
+        "title": "Les 3 points clés de la Journée du Gala",
+        "excerpt": "Samedi 19 décembre : visite touristique au Palais de Djimè (08h–11h), match de gala Étudiants vs Enseignants (15h–17h) et soirée à Princesse Hôtel (21h à l’aube)."
+      },
+      {
+        "date": "Artiste invité",
+        "title": "Adjao en showcase officiel au Gala",
+        "excerpt": "L’artiste invité Adjao rejoint la programmation du Gala de Confraternité des STIM — rendez-vous à Princesse Hôtel le samedi 19 décembre à partir de 21h00."
+      },
       {
         "date": "Annonce officielle",
         "title": "Marc Aurel, animateur officiel du Gala",
@@ -710,6 +741,20 @@
       "size": "À confirmer",
       "href": "/assets/affiches/J_Y_SERAI.jpg?v=9",
       "description": "Modèle utilisé par le générateur d’affiche."
+    },
+    {
+      "title": "Programme — 3 points clés de la Journée",
+      "format": "JPG",
+      "size": "À confirmer",
+      "href": "/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg",
+      "description": "Affiche récapitulative : visite au Palais de Djimè (08h–11h), match de gala (15h–17h) et soirée à Princesse Hôtel (21h à l’aube)."
+    },
+    {
+      "title": "Artiste invité — Adjao",
+      "format": "JPG",
+      "size": "À confirmer",
+      "href": "/assets/affiches/ARTISTE_ADJAO.jpg",
+      "description": "Affiche officielle annonçant l’artiste invité Adjao pour le Gala."
     },
     {
       "title": "Animateur officiel — Marc Aurel",
