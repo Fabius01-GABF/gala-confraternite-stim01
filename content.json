@@ -259,14 +259,14 @@
       }
     ],
     "scheduledAtDaysLeft": 2,
-    "scheduledIntro": "Les 3 points clés de la journée du samedi 19 décembre 2026 : visite touristique au Palais de Djimè, match de gala et grande soirée à Princesse Hôtel.",
-    "scheduledPoster": "/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg",
+    "scheduledIntro": "Les 3 points clés de la journée du samedi 19 décembre 2026 : visite touristique, match de gala et grande soirée à Princesse Hôtel.",
+    "scheduledPoster": "/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg?v=2",
     "scheduledItems": [
       {
         "id": "p1",
-        "time": "08h00 – 11h00",
-        "title": "Visite touristique au Palais de Djimè",
-        "description": "Découverte culturelle et patrimoniale au Palais Royal de Djimè en ouverture de la journée du gala.",
+        "time": "07h00 – 12h00",
+        "title": "Visite touristique",
+        "description": "Découverte culturelle et patrimoniale en ouverture de la journée du gala.",
         "image": "/assets/images/palais-djime.webp",
         "status": "confirme",
         "category": "Matinée"
@@ -606,7 +606,7 @@
         "caption": "Billetterie"
       },
       {
-        "src": "/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg",
+        "src": "/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg?v=2",
         "alt": "Affiche officielle — 3 points clés de la Journée du Gala",
         "caption": "Programme — 3 points clés de la journée",
         "revealAtDaysLeft": 2
@@ -630,8 +630,8 @@
       },
       {
         "src": "/assets/images/palais-djime.webp",
-        "alt": "Palais Royal de Djimè — visite touristique du 19 décembre (08h–11h)",
-        "caption": "Palais de Djimè (08h–11h)",
+        "alt": "Site de la visite touristique du 19 décembre (07h–12h)",
+        "caption": "Visite touristique (07h–12h)",
         "revealAtDaysLeft": 2
       },
       {
@@ -694,7 +694,7 @@
       {
         "date": "Programme officiel",
         "title": "Les 3 points clés de la Journée du Gala",
-        "excerpt": "Samedi 19 décembre : visite touristique au Palais de Djimè (08h–11h), match de gala Étudiants vs Enseignants (15h–17h) et soirée à Princesse Hôtel (21h à l’aube).",
+        "excerpt": "Samedi 19 décembre : visite touristique (07h–12h), match de gala Étudiants vs Enseignants (15h–17h) et soirée à Princesse Hôtel (21h à l’aube).",
         "revealAtDaysLeft": 2
       },
       {
@@ -789,8 +789,8 @@
       "title": "Programme — 3 points clés de la Journée",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg",
-      "description": "Affiche récapitulative : visite au Palais de Djimè (08h–11h), match de gala (15h–17h) et soirée à Princesse Hôtel (21h à l’aube).",
+      "href": "/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg?v=2",
+      "description": "Affiche récapitulative : visite touristique (07h–12h), match de gala (15h–17h) et soirée à Princesse Hôtel (21h à l’aube).",
       "revealAtDaysLeft": 2
     },
     {
