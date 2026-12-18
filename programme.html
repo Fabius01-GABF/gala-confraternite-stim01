@@ -34,7 +34,7 @@
       <div id="prog-layout">
         <div id="prog-poster-col" hidden>
           <div class="poster-preview">
-            <img id="prog-poster-img" src="/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg?v=2" alt="Affiche officielle : 3 points clés de la Journée du Gala — Visite touristique (07h–12h), Match de gala et Soirée de gala" width="1024" height="1024" loading="lazy" decoding="async">
+            <img id="prog-poster-img" src="/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg?v=3" alt="Affiche officielle : 3 points clés de la Journée du Gala — Visite touristique : l’ensemble des palais de fonction des rois d’Abomey (07h–12h), Match de gala (15h–17h) et Soirée de gala (21h à l’aube)" width="1024" height="1024" loading="lazy" decoding="async">
           </div>
         </div>
         <div>
@@ -114,12 +114,30 @@
             </div>
           </div>
         </article>` : '';
-      document.getElementById('invites-eyebrow').textContent = daysLeft <= 2 ? 'Artiste, animateur & DJ' : 'Invités & animation';
+      document.getElementById('invites-eyebrow').textContent = daysLeft <= 2 ? 'Artistes, animateur & DJ' : 'Invités & animation';
       document.getElementById('invites-lead').textContent = daysLeft <= 2
-        ? 'Découvrez l’artiste invité Adjao, l’animateur officiel Marc Aurel et le DJ officiel Angelo’s DJ confirmés pour l’Édition 1.0.'
+        ? 'Découvrez les artistes invités Adjao et Borisson Le Baron, l’animateur officiel Marc Aurel et le DJ officiel Angelo’s DJ confirmés pour l’Édition 1.0.'
         : 'Découvrez l’animateur officiel et le DJ officiel confirmés pour l’Édition 1.0 ; les invités d’honneur et autres intervenants seront annoncés progressivement.';
       document.getElementById('invites-second-title').textContent = 'Autres intervenants & artistes';
       document.getElementById('host-showcase').innerHTML = `${adjaoCard}
+        ${daysLeft <= 2 ? `
+        <article class="news-jj">
+          <div class="news-jj__media">
+            <img src="/assets/affiches/ARTISTE_BORISSON_LE_BARON.jpg" alt="Affiche officielle de l’artiste invité Borisson Le Baron pour le Gala de Confraternité des STIM" width="1024" height="1024" loading="lazy" decoding="async">
+          </div>
+          <div class="news-jj__body">
+            <div class="news-jj__meta">
+              <span class="tag">Artiste invité</span>
+              <span class="badge-status badge-status--ok">Confirmé</span>
+            </div>
+            <h3 class="news-jj__title">It’s <span class="gold-text italic-text">Borisson Le Baron</span></h3>
+            <p class="news-jj__text">Artiste invité officiel du Gala de Confraternité des STIM — Édition 1.0, sur scène le samedi 19 décembre 2026 à Princesse Hôtel à partir de 21h00.</p>
+            <div class="news-jj__actions">
+              <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
+              <a class="btn btn--ghost" href="/j-y-serai.html">Créer mon affiche « J’y serai »</a>
+            </div>
+          </div>
+        </article>` : ''}
         <article class="news-jj">
           <div class="news-jj__media">
             <img src="/assets/affiches/ANIMATEUR_OFFICIEL_.jpg?v=2" alt="Affiche officielle de l’animateur Marc Aurel pour le Gala de Confraternité des STIM" width="1080" height="1080" loading="lazy" decoding="async">

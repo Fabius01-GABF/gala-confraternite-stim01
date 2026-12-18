@@ -259,14 +259,14 @@
       }
     ],
     "scheduledAtDaysLeft": 2,
-    "scheduledIntro": "Les 3 points clés de la journée du samedi 19 décembre 2026 : visite touristique, match de gala et grande soirée à Princesse Hôtel.",
-    "scheduledPoster": "/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg?v=2",
+    "scheduledIntro": "Les 3 points clés de la journée du samedi 19 décembre 2026 : visite touristique : l’ensemble des palais de fonction des rois d’Abomey, match de gala et grande soirée à Princesse Hôtel.",
+    "scheduledPoster": "/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg?v=3",
     "scheduledItems": [
       {
         "id": "p1",
         "time": "07h00 – 12h00",
-        "title": "Visite touristique",
-        "description": "Découverte culturelle et patrimoniale en ouverture de la journée du gala.",
+        "title": "Visite touristique : l’ensemble des palais de fonction des rois d’Abomey",
+        "description": "Découverte culturelle et patrimoniale de l’ensemble des palais de fonction des rois d’Abomey en ouverture de la journée du gala.",
         "image": "/assets/images/palais-djime.webp",
         "status": "confirme",
         "category": "Matinée"
@@ -274,8 +274,8 @@
       {
         "id": "p2",
         "time": "15h00 – 17h00",
-        "title": "Match de gala : Étudiants vs Enseignants",
-        "description": "Rencontre sportive amicale de confraternité opposant les étudiants aux enseignants des STIM.",
+        "title": "Match de gala",
+        "description": "Rencontre sportive amicale de confraternité des STIM.",
         "image": "/assets/images/match-gala-terrain.jpg",
         "status": "confirme",
         "category": "Sport"
@@ -284,7 +284,7 @@
         "id": "p3",
         "time": "21h00 à l’aube",
         "title": "Soirée de gala à Princesse Hôtel",
-        "description": "Soirée en tenue traditionnelle à Princesse Hôtel : animation par Marc Aurel, mix d’Angelo’s DJ et showcase de l’artiste invité Adjao jusqu’à l’aube.",
+        "description": "Soirée en tenue traditionnelle à Princesse Hôtel : animation par Marc Aurel, mix d’Angelo’s DJ et performances des artistes invités Adjao et Borisson Le Baron jusqu’à l’aube.",
         "image": "/assets/images/princesse-hotel.webp",
         "status": "confirme",
         "category": "Soirée"
@@ -606,7 +606,7 @@
         "caption": "Billetterie"
       },
       {
-        "src": "/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg?v=2",
+        "src": "/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg?v=3",
         "alt": "Affiche officielle — 3 points clés de la Journée du Gala",
         "caption": "Programme — 3 points clés de la journée",
         "revealAtDaysLeft": 2
@@ -615,6 +615,12 @@
         "src": "/assets/affiches/ARTISTE_ADJAO.jpg",
         "alt": "Affiche officielle de l’artiste invité Adjao pour le Gala de Confraternité des STIM",
         "caption": "Artiste invité — Adjao",
+        "revealAtDaysLeft": 2
+      },
+      {
+        "src": "/assets/affiches/ARTISTE_BORISSON_LE_BARON.jpg",
+        "alt": "Affiche officielle de l’artiste invité Borisson Le Baron pour le Gala de Confraternité des STIM",
+        "caption": "Artiste invité — Borisson Le Baron",
         "revealAtDaysLeft": 2
       },
       {
@@ -630,14 +636,14 @@
       },
       {
         "src": "/assets/images/palais-djime.webp",
-        "alt": "Site de la visite touristique du 19 décembre (07h–12h)",
-        "caption": "Visite touristique (07h–12h)",
+        "alt": "Ensemble des palais de fonction des rois d’Abomey — visite touristique du 19 décembre (07h–12h)",
+        "caption": "Palais de fonction des rois d’Abomey (07h–12h)",
         "revealAtDaysLeft": 2
       },
       {
         "src": "/assets/images/match-gala-terrain.jpg",
-        "alt": "Terrain du match de gala Étudiants vs Enseignants (15h–17h)",
-        "caption": "Match de gala : Étudiants vs Enseignants",
+        "alt": "Terrain du match de gala (15h–17h)",
+        "caption": "Match de gala (15h–17h)",
         "revealAtDaysLeft": 2
       },
       {
@@ -694,13 +700,19 @@
       {
         "date": "Programme officiel",
         "title": "Les 3 points clés de la Journée du Gala",
-        "excerpt": "Samedi 19 décembre : visite touristique (07h–12h), match de gala Étudiants vs Enseignants (15h–17h) et soirée à Princesse Hôtel (21h à l’aube).",
+        "excerpt": "Samedi 19 décembre : visite touristique (l’ensemble des palais de fonction des rois d’Abomey, 07h–12h), match de gala (15h–17h) et soirée à Princesse Hôtel (21h à l’aube).",
         "revealAtDaysLeft": 2
       },
       {
         "date": "Artiste invité",
         "title": "Adjao en showcase officiel au Gala",
         "excerpt": "L’artiste invité Adjao rejoint la programmation du Gala de Confraternité des STIM — rendez-vous à Princesse Hôtel le samedi 19 décembre à partir de 21h00.",
+        "revealAtDaysLeft": 2
+      },
+      {
+        "date": "Artiste invité",
+        "title": "Borisson Le Baron en showcase officiel au Gala",
+        "excerpt": "L’artiste invité Borisson Le Baron rejoint l’affiche du Gala de Confraternité des STIM — rendez-vous à Princesse Hôtel le samedi 19 décembre à partir de 21h00.",
         "revealAtDaysLeft": 2
       },
       {
@@ -789,8 +801,8 @@
       "title": "Programme — 3 points clés de la Journée",
       "format": "JPG",
       "size": "À confirmer",
-      "href": "/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg?v=2",
-      "description": "Affiche récapitulative : visite touristique (07h–12h), match de gala (15h–17h) et soirée à Princesse Hôtel (21h à l’aube).",
+      "href": "/assets/affiches/JOURNEE_GALA_POINTS_CLES.jpg?v=3",
+      "description": "Affiche récapitulative : visite touristique des palais de fonction des rois d’Abomey (07h–12h), match de gala (15h–17h) et soirée à Princesse Hôtel (21h à l’aube).",
       "revealAtDaysLeft": 2
     },
     {
@@ -799,6 +811,14 @@
       "size": "À confirmer",
       "href": "/assets/affiches/ARTISTE_ADJAO.jpg",
       "description": "Affiche officielle annonçant l’artiste invité Adjao pour le Gala.",
+      "revealAtDaysLeft": 2
+    },
+    {
+      "title": "Artiste invité — Borisson Le Baron",
+      "format": "JPG",
+      "size": "À confirmer",
+      "href": "/assets/affiches/ARTISTE_BORISSON_LE_BARON.jpg",
+      "description": "Affiche officielle annonçant l’artiste invité Borisson Le Baron pour le Gala.",
       "revealAtDaysLeft": 2
     },
     {

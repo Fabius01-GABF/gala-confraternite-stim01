@@ -137,7 +137,7 @@ function renderProgram(content) {
   }
   const ctaWrap = grid.parentElement?.querySelector(".section-cta");
   if (hostReady && ctaWrap && !ctaWrap.querySelector("[data-host-cta]")) {
-    ctaWrap.insertAdjacentHTML("beforeend", `<a class="btn btn--ghost" href="/programme.html#invites" data-host-cta>${prog.revealed ? "Artiste, animateur &amp; DJ" : "Animateur &amp; invités"}</a>`);
+    ctaWrap.insertAdjacentHTML("beforeend", `<a class="btn btn--ghost" href="/programme.html#invites" data-host-cta>${prog.revealed ? "Artistes, animateur &amp; DJ" : "Animateur &amp; invités"}</a>`);
   }
   grid.innerHTML = items.map((it) => `
     <article class="program-card">
