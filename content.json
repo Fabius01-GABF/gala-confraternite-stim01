@@ -21,10 +21,12 @@
     "location": {
       "name": "Princesse Hôtel",
       "status": "confirme",
-      "address": "Abomey",
+      "address": "Itinéraire depuis Carrefour Sogbo-Aliho",
       "city": "Abomey, Bénin",
-      "note": "Le Gala de Confraternité des STIM — Édition 1.0 se tiendra à Princesse Hôtel le samedi 19 décembre 2026 à partir de 21h00.",
-      "mapQuery": "Princesse Hotel Abomey"
+      "note": "Le Gala de Confraternité des STIM — Édition 1.0 se tiendra à Princesse Hôtel (itinéraire depuis Carrefour Sogbo-Aliho) le samedi 19 décembre 2026 à partir de 21h00.",
+      "mapQuery": "Princesse Hotel Abomey",
+      "mapUrl": "https://maps.app.goo.gl/pT91j5J3cQMEFHgEA",
+      "mapLabel": "Itinéraire Carrefour Sogbo-Aliho → Princesse Hôtel"
     },
     "dressCode": "Traditionnel",
     "organizers": "Les Bureaux de Sections Fédérales d’Entités",
@@ -175,7 +177,7 @@
     {
       "label": "Lieu",
       "value": "Princesse Hôtel",
-      "note": "À partir de 21h00",
+      "note": "Carrefour Sogbo-Aliho · 21h00",
       "icon": "location",
       "href": "/lieu.html"
     },
@@ -867,7 +869,7 @@
     },
     {
       "q": "Où se déroule le gala ?",
-      "a": "Le Gala de Confraternité des STIM — Édition 1.0 se déroule à Princesse Hôtel le samedi 19 décembre 2026 à partir de 21h00."
+      "a": "Le Gala de Confraternité des STIM — Édition 1.0 se déroule à Princesse Hôtel (itinéraire depuis Carrefour Sogbo-Aliho, Abomey) le samedi 19 décembre 2026 à partir de 21h00."
     },
     {
       "q": "Comment obtenir mon affiche personnalisée ?",
