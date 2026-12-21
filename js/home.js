@@ -385,6 +385,20 @@ function applyPostGalaHome(content) {
     spCallText.textContent = "Merci aux sponsors de l’Édition 1.0 ! Vous souhaitez associer votre marque à la prochaine édition du Gala des STIM ?";
   }
 
+  const contactBanner = document.querySelector("#contact-teaser .cta-banner");
+  if (contactBanner) {
+    const cSub = contactBanner.querySelector(".muted");
+    const cActions = contactBanner.querySelector(".cta-banner__actions");
+    if (cSub) {
+      cSub.textContent = "Le formulaire en ligne est clôturé ; contactez directement le comité sur WhatsApp ou par téléphone.";
+    }
+    if (cActions) {
+      cActions.innerHTML = `
+        <a class="btn btn--primary" href="${content.event?.whatsapp || "https://wa.me/2290162382449"}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn btn--ghost" href="${content.event?.contactPhoneHref || "tel:+2290162382449"}">Appeler le comité</a>`;
+    }
+  }
+
   const finalCta = document.querySelector(".final-cta__inner");
   if (finalCta) {
     const fH2 = finalCta.querySelector("h2");

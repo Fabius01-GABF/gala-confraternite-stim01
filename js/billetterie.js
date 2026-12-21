@@ -224,7 +224,7 @@ export function initBilletterie(content) {
           <div style="margin-top:1.25rem;display:flex;gap:.75rem;flex-wrap:wrap">
             <a class="btn btn--primary" href="/galerie.html">Voir la galerie</a>
             <a class="btn btn--ghost" href="/actualites.html">Bilan &amp; actualités</a>
-            <a class="btn btn--ghost" href="/contact.html">Contacter le comité</a>
+            <a class="btn btn--ghost" href="https://wa.me/2290162382449" target="_blank" rel="noopener noreferrer">Contacter le comité (WhatsApp)</a>
           </div>
         </div>`;
     }

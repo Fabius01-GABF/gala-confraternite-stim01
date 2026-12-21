@@ -53,13 +53,35 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-import { bindSimpleForm, validateEmail, validatePhone } from "/js/forms.js";
+    import { isPostGala } from "/js/jj-flyers.js?v=9";
+    import { bindSimpleForm, validateEmail, validatePhone } from "/js/forms.js";
     const content = await loadContent(); mountShell(content);
-bindSimpleForm(document.getElementById('contact-form'), {
-      required: ['name','email','subject','message'],
-      validators: { email: validateEmail, phone: validatePhone },
-      subject: 'Contact site Gala STIM'
-    });
+    if (isPostGala(content.event?.date)) {
+      const lead = document.querySelector('.page-hero .lead');
+      if (lead) {
+        lead.textContent = "L’Édition 1.0 s’est tenue le 19 décembre 2026. Le formulaire en ligne est clôturé — le comité reste joignable sur WhatsApp ou par téléphone.";
+      }
+      const panel = document.querySelector('.form-panel');
+      if (panel) {
+        panel.outerHTML = `
+          <div class="card">
+            <span class="badge-status badge-status--soon" style="width:fit-content;margin-bottom:.75rem">Formulaire fermé</span>
+            <h2 class="h3">Le formulaire de contact en ligne est clôturé</h2>
+            <p class="card__text" style="margin-top:.65rem">Suite à la clôture du Gala de Confraternité des STIM — Édition 1.0, l’envoi de messages par formulaire est désactivé. Pour partager des souvenirs ou préparer la prochaine édition, contactez directement le comité via WhatsApp ou téléphone.</p>
+            <div style="margin-top:1.35rem;display:flex;gap:.75rem;flex-wrap:wrap">
+              <a class="btn btn--primary" href="https://wa.me/2290162382449" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a>
+              <a class="btn btn--ghost" href="/galerie.html">Voir la galerie</a>
+              <a class="btn btn--ghost" href="/actualites.html">Actualités</a>
+            </div>
+          </div>`;
+      }
+    } else {
+      bindSimpleForm(document.getElementById('contact-form'), {
+        required: ['name','email','subject','message'],
+        validators: { email: validateEmail, phone: validatePhone },
+        subject: 'Contact site Gala STIM'
+      });
+    }
   </script>
 </body>
 </html>

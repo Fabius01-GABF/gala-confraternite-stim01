@@ -182,7 +182,7 @@ function footerHTML(content) {
           <h3>Contact</h3>
           <ul>
             <li><a href="${content.event.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-            <li><a href="/contact.html">Formulaire de contact</a></li>
+            ${postGala ? `<li><a href="${content.event.contactPhoneHref || "tel:+2290162382449"}">Téléphone</a></li>` : `<li><a href="/contact.html">Formulaire de contact</a></li>`}
             <li><a href="/mentions-legales.html">Mentions légales</a></li>
             <li><a href="/confidentialite.html">Confidentialité</a></li>
           </ul>
