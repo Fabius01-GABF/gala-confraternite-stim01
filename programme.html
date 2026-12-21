@@ -61,8 +61,9 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { getBeninDaysLeft, resolveProgramDescription, resolveProgramData } from "/js/jj-flyers.js?v=8";
+    import { getBeninDaysLeft, isPostGala, resolveProgramDescription, resolveProgramData } from "/js/jj-flyers.js?v=9";
     const content = await loadContent(); mountShell(content);
+    const postGala = isPostGala(content.event?.date);
     const daysLeft = getBeninDaysLeft(content.event?.date);
     const prog = resolveProgramData(content.program, content.event?.date);
     const items = prog.items || [];
@@ -172,6 +173,16 @@
             </div>
           </div>
         </article>`;
+    }
+    if (postGala) {
+      document.querySelectorAll('#main a[href="/billetterie.html"]').forEach((a) => {
+        a.href = '/galerie.html';
+        a.textContent = 'Voir la galerie';
+      });
+      const progNotice = document.getElementById('prog-notice');
+      if (progNotice) {
+        progNotice.innerHTML = '<strong>Rétrospective · 19 décembre 2026.</strong> Trois grands temps forts ont rythmé la journée et la soirée de l’Édition 1.0.';
+      }
     }
   </script>
 </body>

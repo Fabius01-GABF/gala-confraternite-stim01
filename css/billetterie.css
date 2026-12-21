@@ -18,6 +18,8 @@
   font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
 }
 .tcard__status { padding:.15rem .55rem; border-radius:999px; background:rgba(30,8,4,.85); color:#fff; font-size:.7rem; font-weight:600; letter-spacing:0; text-transform:none; }
+.tcard.is-closed .tcard__status { background:rgba(52,18,12,.92); color:var(--beige); border:1px solid rgba(255,255,255,.18); }
+.tcard.is-closed .tcard__artwork { animation:none; filter:saturate(.85) drop-shadow(0 14px 20px rgba(0,0,0,.35)); }
 .tcard__stage {
   position:relative; display:flex; align-items:center; justify-content:center;
   padding:1rem 1rem 0; min-height:210px;

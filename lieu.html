@@ -94,8 +94,14 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { getBeninDaysLeft } from "/js/jj-flyers.js?v=8";
+    import { getBeninDaysLeft, isPostGala } from "/js/jj-flyers.js?v=9";
     const content = await loadContent(); mountShell(content);
+    if (isPostGala(content.event?.date)) {
+      document.querySelectorAll('#main a[href="/billetterie.html"]').forEach((a) => {
+        a.href = '/galerie.html';
+        a.textContent = 'Voir la galerie';
+      });
+    }
     if (getBeninDaysLeft(content.event?.date) <= 2) {
       const mainImg = document.getElementById('lieu-main-img');
       if (mainImg) {

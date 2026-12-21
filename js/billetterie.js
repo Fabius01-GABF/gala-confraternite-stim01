@@ -1,5 +1,6 @@
 import { CONFIG, whatsappLink } from "../config.js";
 import { buildTicketCardHtml } from "./main.js";
+import { isPostGala } from "./jj-flyers.js?v=9";
 
 const fmt = (n) => new Intl.NumberFormat("fr-FR").format(n) + " F CFA";
 const $ = (s, r=document) => r.querySelector(s);
@@ -18,11 +19,20 @@ function total(content) {
   return getPasses(content).reduce((sum,p) => sum + (qty[p.id]||0) * p.price, 0);
 }
 
-function renderCards(content) {
+function renderCards(content, postGala = false) {
   const root = $("#ticket-cards");
   root.innerHTML = getPasses(content)
-    .map((p) => buildTicketCardHtml(p, `<button class="btn btn--primary" type="button" data-choose="${p.id}">Prendre ${p.name}</button>`))
+    .map((p) =>
+      buildTicketCardHtml(
+        p,
+        postGala
+          ? `<span class="btn btn--ghost" aria-disabled="true" style="opacity:.6;pointer-events:none">Billetterie clôturée</span>`
+          : `<button class="btn btn--primary" type="button" data-choose="${p.id}">Prendre ${p.name}</button>`,
+        { closed: postGala }
+      )
+    )
     .join("");
+  if (postGala) return;
   root.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-choose]");
     if (!btn) return;
@@ -191,7 +201,35 @@ function bindFlow(content) {
 }
 
 export function initBilletterie(content) {
-  renderCards(content);
+  const postGala = isPostGala(content?.event?.date);
+  renderCards(content, postGala);
+  if (postGala) {
+    const heroLead = $(".page-hero .lead");
+    if (heroLead) {
+      heroLead.textContent = "La billetterie de l’Édition 1.0 est clôturée depuis le 19 décembre 2026. Retrouvez le récapitulatif des pass et les souvenirs de la soirée.";
+    }
+    const promo = $(".promo-note");
+    if (promo) {
+      promo.classList.remove("notice--warn");
+      promo.classList.add("notice--ok");
+      promo.innerHTML = `<span class="promo-banner__badge">Billetterie clôturée</span><span><strong>Édition 1.0 terminée :</strong> les ventes de tickets sont fermées. Merci à toutes celles et ceux qui ont participé à la soirée du 19 décembre !</span>`;
+    }
+    const flow = $("#flow");
+    if (flow) {
+      flow.outerHTML = `
+        <div class="card" style="margin-top:2rem;max-width:780px">
+          <span class="badge-status badge-status--soon" style="width:fit-content;margin-bottom:.75rem">Édition 1.0 clôturée</span>
+          <h2 class="h3">Les réservations en ligne sont fermées</h2>
+          <p class="card__text" style="margin-top:.5rem">L’Édition 1.0 du Gala de Confraternité des STIM a eu lieu le samedi 19 décembre 2026 à Princesse Hôtel. Retrouvez les affiches et bientôt les photos souvenirs dans la galerie, ou contactez le comité pour préparer l’Édition 2.0.</p>
+          <div style="margin-top:1.25rem;display:flex;gap:.75rem;flex-wrap:wrap">
+            <a class="btn btn--primary" href="/galerie.html">Voir la galerie</a>
+            <a class="btn btn--ghost" href="/actualites.html">Bilan &amp; actualités</a>
+            <a class="btn btn--ghost" href="/contact.html">Contacter le comité</a>
+          </div>
+        </div>`;
+    }
+    return;
+  }
   renderQty(content);
   updateSummary(content);
   bindFlow(content);

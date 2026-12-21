@@ -1,4 +1,5 @@
 import { icon } from "./main.js";
+import { isPostGala } from "./jj-flyers.js?v=9";
 
 function passArtwork(pass) {
   return pass.image || pass.ticketImage || "/assets/webp/ticket-solo.webp";
@@ -35,6 +36,7 @@ function buildRows(passes) {
 }
 
 export function mountFloatingTickets(content, opts = {}) {
+  if (isPostGala(content?.event?.date)) return;
   const target = opts.target ? (typeof opts.target === "string" ? document.querySelector(opts.target) : opts.target) : null;
   const inBilletterieSection = !!(target && target.closest && target.closest("#pass, #billetterie, [data-billetterie-section]"));
   if (!inBilletterieSection) return;

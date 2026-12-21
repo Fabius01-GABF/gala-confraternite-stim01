@@ -1,5 +1,5 @@
 import { icon, buildTicketCardHtml } from "./main.js";
-import { getBeninDaysLeft, resolveProgramDescription, resolveProgramData } from "./jj-flyers.js?v=8";
+import { getBeninDaysLeft, isPostGala, resolveProgramDescription, resolveProgramData } from "./jj-flyers.js?v=9";
 
 function fmt(n) { return String(n).padStart(2, "0"); }
 
@@ -44,6 +44,7 @@ export function initCountdown(targetDate) {
       // Compare in Benin time (UTC+1) so midnight transitions match the event timezone.
       const todayBenin = new Date(now + 3600000).toISOString().slice(0, 10);
       root.classList.add("is-ended");
+      root.closest("[data-reveal]")?.classList.add("is-visible");
       root.innerHTML = `<p class="countdown__message">${todayBenin === targetDay ? "C’est aujourd’hui. Tous STIM, une même soirée." : "L’Édition 1.0 a eu lieu. Merci d’avoir été là."}</p>`;
       return 0;
     }
@@ -76,7 +77,17 @@ export function initCountdown(targetDate) {
 function renderMarquee(content) {
   const track = document.getElementById("marquee-track");
   if (!track) return;
-  const items = content.marquee?.items || [];
+  const postGala = isPostGala(content.event?.date);
+  const items = postGala
+    ? [
+        "Merci à tous pour cette magnifique Édition 1.0 !",
+        "Gala de Confraternité des STIM",
+        "19 décembre 2026 · Princesse Hôtel",
+        "Retour en images dans la galerie",
+        "Rendez-vous à la prochaine édition",
+        "Tous STIM, une même soirée.",
+      ]
+    : content.marquee?.items || [];
   const chunk = items.map((t) => `<span class="marquee__item">${t}</span>`).join("");
   track.innerHTML = chunk + chunk;
 }
@@ -84,15 +95,35 @@ function renderMarquee(content) {
 function renderAnchorNav(content) {
   const root = document.getElementById("anchor-nav");
   if (!root) return;
+  const postGala = isPostGala(content.event?.date);
+  const ctaHref = postGala ? "/galerie.html" : "/billetterie.html";
+  const ctaLabel = postGala ? "Voir la galerie" : "Prendre mon pass";
   root.innerHTML = (content.homeAnchors || []).map((a) =>
     `<a class="anchor-nav__link" href="${a.href}"><span>${a.num}</span>${a.label}</a>`
-  ).join("") + `<a class="anchor-nav__cta btn btn--primary btn--sm" href="/billetterie.html">Prendre mon pass</a>`;
+  ).join("") + `<a class="anchor-nav__cta btn btn--primary btn--sm" href="${ctaHref}">${ctaLabel}</a>`;
 }
 
 function renderFacts(content) {
   const grid = document.getElementById("facts-grid");
   if (!grid) return;
-  grid.innerHTML = (content.facts || []).map((f) => `
+  const postGala = isPostGala(content.event?.date);
+  const facts = (content.facts || []).map((f) => {
+    if (!postGala) return f;
+    if (f.label === "Pass") {
+      return {
+        label: "Édition 1.0",
+        value: "Clôturée avec succès",
+        note: "Voir la galerie & souvenirs",
+        icon: "ticket",
+        href: "/galerie.html",
+      };
+    }
+    if (f.label === "Lieu") {
+      return { ...f, note: "Abomey · Samedi 19 déc. 2026" };
+    }
+    return f;
+  });
+  grid.innerHTML = facts.map((f) => `
     <div class="fact">
       ${icon(f.icon)}
       <div>
@@ -155,8 +186,17 @@ function renderProgram(content) {
 function renderPasses(content) {
   const grid = document.getElementById("pass-grid");
   if (!grid) return;
+  const postGala = isPostGala(content.event?.date);
   grid.innerHTML = (content.passes || [])
-    .map((p) => buildTicketCardHtml(p, `<a class="btn btn--primary" href="/billetterie.html?pass=${encodeURIComponent(p.id)}">Choisir ${p.name}</a>`))
+    .map((p) =>
+      buildTicketCardHtml(
+        p,
+        postGala
+          ? `<span class="btn btn--ghost" aria-disabled="true" style="opacity:.6;pointer-events:none">Billetterie clôturée</span>`
+          : `<a class="btn btn--primary" href="/billetterie.html?pass=${encodeURIComponent(p.id)}">Choisir ${p.name}</a>`,
+        { closed: postGala }
+      )
+    )
     .join("");
 }
 
@@ -255,7 +295,93 @@ function initAnchorSpy() {
   sections.forEach((s) => io.observe(s));
 }
 
+function applyPostGalaHome(content) {
+  if (!isPostGala(content.event?.date)) return;
+
+  const promo = document.querySelector(".hero .promo-banner");
+  if (promo) {
+    promo.setAttribute("href", "/galerie.html");
+    promo.innerHTML = `
+      <span class="promo-banner__badge">Édition 1.0 · Clôturée</span>
+      <span class="promo-banner__text">Merci d’avoir illuminé la soirée du <strong>19 décembre</strong> à Princesse Hôtel !</span>
+      <span class="promo-banner__cta">Voir la galerie →</span>`;
+  }
+
+  const heroLead = document.querySelector(".hero__lead");
+  if (heroLead) {
+    heroLead.textContent = "Merci à tous les étudiants des STIM du centre universitaire d’Abomey, artistes, animateurs et partenaires qui ont fait de cette Édition 1.0 une soirée inoubliable.";
+  }
+
+  const heroActions = document.querySelector(".hero .hero__actions");
+  if (heroActions) {
+    heroActions.innerHTML = `
+      <a class="btn btn--primary" href="/galerie.html">Voir la galerie</a>
+      <a class="btn btn--ghost" href="/actualites.html">Bilan &amp; remerciements</a>`;
+  }
+
+  const aboutTitle = document.querySelector("#a-propos h2");
+  if (aboutTitle) aboutTitle.innerHTML = `Une première soirée qui a rassemblé les <span class="gold-text">STIM</span>`;
+  const aboutLead = document.querySelector("#a-propos .lead");
+  if (aboutLead) {
+    aboutLead.textContent = "Le Gala de Confraternité des STIM a rassemblé, le 19 décembre 2026 à Princesse Hôtel, les étudiants des STIM du centre universitaire d’Abomey autour de la fraternité et de l’élégance traditionnelle.";
+  }
+
+  const progTitle = document.getElementById("home-program-title");
+  if (progTitle) progTitle.innerHTML = `Les temps forts de <span class="gold-text">l’Édition 1.0</span>`;
+  const progLead = document.getElementById("home-program-lead");
+  if (progLead) {
+    progLead.textContent = "Revivez les trois grands rendez-vous qui ont rythmé la journée et la soirée du samedi 19 décembre 2026.";
+  }
+
+  const passTitle = document.querySelector("#pass .section__head h2");
+  if (passTitle) passTitle.innerHTML = `Billetterie <span class="gold-text">clôturée</span>`;
+  const passLead = document.querySelector("#pass .section__head .lead");
+  if (passLead) {
+    passLead.textContent = "Les réservations pour l’Édition 1.0 sont désormais terminées. Voici le récapitulatif des trois formules qui étaient proposées.";
+  }
+  const passNotice = document.querySelector("#pass .promo-note");
+  if (passNotice) {
+    passNotice.classList.remove("notice--warn");
+    passNotice.classList.add("notice--ok");
+    passNotice.innerHTML = `<span class="promo-banner__badge">Édition 1.0 terminée</span><span><strong>Billetterie clôturée :</strong> merci à toutes celles et ceux qui ont réservé leur pass ! Les meilleurs moments arrivent bientôt dans la galerie.</span>`;
+  }
+
+  const ticketLead = document.querySelector("#ton-ticket .lead");
+  if (ticketLead) ticketLead.textContent = "Rappel du parcours de billetterie utilisé lors de l’Édition 1.0.";
+
+  const jysTitle = document.querySelector("#j-y-serai h2");
+  if (jysTitle) jysTitle.innerHTML = `Crée ton affiche souvenir <span class="gold-text">« J’y serai »</span>`;
+  const jysLead = document.querySelector("#j-y-serai .lead");
+  if (jysLead) {
+    jysLead.textContent = "Tu peux toujours générer ton affiche souvenir Édition 1.0 avec ta photo, ton nom et nos couleurs traditionnelles.";
+  }
+
+  const spTitle = document.querySelector("#sponsors .section__head h2");
+  if (spTitle) spTitle.innerHTML = `Ils ont soutenu la <span class="gold-text">première édition</span>`;
+  const spCallTitle = document.querySelector("#sponsors .sponsor-call h3");
+  if (spCallTitle) spCallTitle.textContent = "Partenaires pour la prochaine édition";
+  const spCallText = document.querySelector("#sponsors .sponsor-call .muted");
+  if (spCallText) {
+    spCallText.textContent = "Merci aux sponsors de l’Édition 1.0 ! Vous souhaitez associer votre marque à la prochaine édition du Gala des STIM ?";
+  }
+
+  const finalCta = document.querySelector(".final-cta__inner");
+  if (finalCta) {
+    const fH2 = finalCta.querySelector("h2");
+    const fLead = finalCta.querySelector(".lead");
+    const fBtns = finalCta.querySelector(".hero__actions");
+    if (fH2) fH2.innerHTML = `Merci d’avoir <span class="gold-text">été là !</span>`;
+    if (fLead) fLead.textContent = "Retrouvez toutes les affiches officielles, la rétrospective complète et bientôt les photos souvenirs de cette Édition 1.0.";
+    if (fBtns) {
+      fBtns.innerHTML = `
+        <a class="btn btn--primary" href="/galerie.html">Voir la galerie</a>
+        <a class="btn btn--ghost" href="/actualites.html">Lire les actualités</a>`;
+    }
+  }
+}
+
 export async function initHome(content) {
+  applyPostGalaHome(content);
   renderMarquee(content);
   renderAnchorNav(content);
   renderFacts(content);

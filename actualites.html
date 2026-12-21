@@ -44,8 +44,9 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { getActiveJjFlyer, formatBeninDate, filterScheduledItems } from "/js/jj-flyers.js?v=8";
+    import { getActiveJjFlyer, formatBeninDate, filterScheduledItems, isPostGala } from "/js/jj-flyers.js?v=9";
     const content = await loadContent(); mountShell(content);
+    const postGala = isPostGala(content.event?.date);
 
     function buildJjReminder(days) {
       if (days === 1) {
@@ -76,7 +77,27 @@
     const activeJj = getActiveJjFlyer(content.event?.date);
     const parts = [];
 
-    if (activeJj) {
+    if (postGala) {
+      parts.push(`
+        <article class="news-jj" data-post-gala>
+          <div class="news-jj__media">
+            <img src="/assets/affiches/FULL.jpg?v=6" alt="Affiche officielle de l’Édition 1.0 du Gala de Confraternité des STIM" width="1080" height="1080">
+          </div>
+          <div class="news-jj__body">
+            <div class="news-jj__meta">
+              <span class="tag">Après-Gala · Édition 1.0</span>
+              <span class="badge-status badge-status--ok">Événement clôturé</span>
+            </div>
+            <h2 class="news-jj__title">Merci à tous pour cette <span class="gold-text italic-text">Édition 1.0</span> !</h2>
+            <p class="news-jj__text">Le Gala de Confraternité des STIM s’est tenu le samedi 19 décembre 2026 à Princesse Hôtel. Un immense merci aux étudiants des entités STIM, aux artistes Adjao et Borisson Le Baron, à l’animateur Marc Aurel, à Angelo’s DJ, ainsi qu’à nos sponsors et partenaires. Les photos souvenirs arrivent très bientôt dans la galerie.</p>
+            <div class="news-jj__actions">
+              <a class="btn btn--primary" href="/galerie.html">Voir la galerie</a>
+              <a class="btn btn--ghost" href="/programme.html">Revoir le programme</a>
+            </div>
+          </div>
+        </article>
+      `);
+    } else if (activeJj) {
       const msg = buildJjReminder(activeJj.day);
       parts.push(`
         <article class="news-jj" data-jj-day="${activeJj.day}">
@@ -101,6 +122,9 @@
 
     const items = filterScheduledItems(content.news?.items || [], content.event?.date);
     if (items.length) {
+      if (postGala) {
+        parts.push(`<h2 class="h3" style="margin:2.25rem 0 1rem">Archives des annonces · <span class="gold-text">Édition 1.0</span></h2>`);
+      }
       parts.push(`<div class="list-cards">${items.map(n=>`<article class="card"><p class="eyebrow">${n.date||''}</p><h2 class="card__title">${n.title}</h2><p class="card__text">${n.excerpt||''}</p></article>`).join('')}</div>`);
     }
 

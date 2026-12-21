@@ -13,6 +13,13 @@ export function getBeninDaysLeft(targetDate = "2026-12-19", nowMs = Date.now()) 
 }
 
 /**
+ * Indique si la date du gala est dépassée (mode après-gala dès J+1, heure du Bénin).
+ */
+export function isPostGala(targetDate = "2026-12-19", nowMs = Date.now()) {
+  return getBeninDaysLeft(targetDate, nowMs) < 0;
+}
+
+/**
  * Formate la date courante au fuseau horaire du Bénin.
  */
 export function formatBeninDate(nowMs = Date.now()) {

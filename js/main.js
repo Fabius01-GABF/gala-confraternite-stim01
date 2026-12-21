@@ -1,5 +1,6 @@
 import { CONFIG } from "../config.js";
 import { bootMusic, mountMusicPlayer } from "./music.js";
+import { isPostGala } from "./jj-flyers.js?v=9";
 
 bootMusic();
 
@@ -32,7 +33,7 @@ const ICONS = {
 export function icon(name) { return ICONS[name] || ""; }
 
 /** Construit la carte ticket perforee avec visuel flottant (utilisee sur #pass et billetterie). */
-export function buildTicketCardHtml(pass, actionHtml) {
+export function buildTicketCardHtml(pass, actionHtml, { closed = false } = {}) {
   const code = pass.codeAffiche || pass.name;
   const art = pass.image || pass.ticketImage || "/assets/webp/ticket-solo.webp";
   const price = pass.priceLabel || `${pass.price.toLocaleString("fr-FR")} F CFA`;
@@ -41,10 +42,10 @@ export function buildTicketCardHtml(pass, actionHtml) {
     .map((item) => `<li>${icon("check")}<span>${item}</span></li>`)
     .join("");
   return `
-    <article class="tcard tcard--${pass.id}" data-pass-id="${pass.id}">
+    <article class="tcard tcard--${pass.id}${closed ? " is-closed" : ""}" data-pass-id="${pass.id}">
       <header class="tcard__band">
         <span class="tcard__code">${code}</span>
-        <span class="tcard__status">Disponible</span>
+        <span class="tcard__status">${closed ? "Clôturé" : "Disponible"}</span>
       </header>
       <div class="tcard__stage">
         <img class="tcard__artwork" src="${art}" alt="Visuel ${pass.name}" loading="lazy" width="220" height="280">
@@ -63,6 +64,10 @@ export function buildTicketCardHtml(pass, actionHtml) {
 }
 
 function headerHTML(content, currentPath) {
+  const postGala = isPostGala(content?.event?.date);
+  const ctaHref = postGala ? "/galerie.html" : "/billetterie.html";
+  const ctaLabel = postGala ? "Voir la galerie" : "Prendre mon pass";
+  const secondLabel = postGala ? "Affiche souvenir « J’y serai »" : "Créer mon affiche « J’y serai »";
   const nav = content.navigation.slice(0, 7);
   const navLinks = nav.map((item) => {
     const current = currentPath.endsWith(item.href) ? ' aria-current="page"' : "";
@@ -82,7 +87,7 @@ function headerHTML(content, currentPath) {
       </a>
       <nav class="nav" aria-label="Navigation principale">${navLinks}</nav>
       <div class="header-actions">
-        <a class="btn btn--primary btn--sm header-cta" href="/billetterie.html">Prendre mon pass</a>
+        <a class="btn btn--primary btn--sm header-cta" href="${ctaHref}">${ctaLabel}</a>
         <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
           ${icon("menu")}
         </button>
@@ -111,8 +116,8 @@ function headerHTML(content, currentPath) {
         }).join("")}
       </nav>
       <div class="mobile-menu__cta">
-        <a class="btn btn--primary" href="/billetterie.html">Prendre mon pass</a>
-        <a class="btn btn--ghost" href="/j-y-serai.html">Créer mon affiche « J’y serai »</a>
+        <a class="btn btn--primary" href="${ctaHref}">${ctaLabel}</a>
+        <a class="btn btn--ghost" href="/j-y-serai.html">${secondLabel}</a>
         <p class="mobile-menu__meta">${content.event.dateLabel} · ${content.event.timeLabel || "21h00"} · Dress code traditionnel</p>
       </div>
     </div>
@@ -121,6 +126,11 @@ function headerHTML(content, currentPath) {
 
 function footerHTML(content) {
   const year = new Date().getFullYear();
+  const postGala = isPostGala(content?.event?.date);
+  const footerPrimaryHref = postGala ? "/galerie.html" : "/billetterie.html";
+  const footerPrimaryLabel = postGala ? "Voir la galerie" : "Prendre mon pass";
+  const footerSecHref = postGala ? "/actualites.html" : "/j-y-serai.html";
+  const footerSecLabel = postGala ? "Actualités" : "J’y serai";
   return `
   <footer class="site-footer">
     <div class="container">
@@ -141,8 +151,8 @@ function footerHTML(content) {
             <span class="footer-chip">Dress code : ${content.event.dressCode || "Traditionnel"}</span>
           </div>
           <div class="footer-brand__actions">
-            <a class="btn btn--primary btn--sm" href="/billetterie.html">Prendre mon pass</a>
-            <a class="btn btn--ghost btn--sm" href="/j-y-serai.html">J’y serai</a>
+            <a class="btn btn--primary btn--sm" href="${footerPrimaryHref}">${footerPrimaryLabel}</a>
+            <a class="btn btn--ghost btn--sm" href="${footerSecHref}">${footerSecLabel}</a>
           </div>
         </div>
         <div class="footer-col">

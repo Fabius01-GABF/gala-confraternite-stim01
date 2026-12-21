@@ -221,7 +221,7 @@
   transition: transform .25s ease, text-shadow .25s ease;
 }
 .countdown__label { display: block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.45rem; }
-.countdown__message { font-weight: 600; color: var(--or-clair); font-size: 1.1rem; padding: 0.75rem 1rem; text-align: center; }
+.countdown__message { font-weight: 600; color: var(--or-clair); font-size: 1.05rem; padding: 0.9rem 1.5rem; text-align: center; border: 1px solid rgba(245,166,35,.32); border-radius: 999px; background: rgba(245,166,35,.07); }
 .countdown--enhanced .countdown__unit.is-tick .countdown__value { animation: countdownTick .45s cubic-bezier(.2,.8,.2,1); }
 .countdown--enhanced .countdown__unit.is-tick { border-color: rgba(245,166,35,.45); box-shadow: 0 16px 36px rgba(245,166,35,.14), inset 0 1px 0 rgba(255,255,255,.12); }
 @keyframes countdownFloat {

@@ -52,10 +52,25 @@
   <div data-mount-footer></div>
   <script type="module">
     import { loadContent, mountShell } from "/js/main.js";
-    import { mergeClosedJjIntoGallery } from "/js/jj-flyers.js?v=8";
+    import { mergeClosedJjIntoGallery, isPostGala } from "/js/jj-flyers.js?v=9";
     const content = await loadContent(); mountShell(content);
-    const items = mergeClosedJjIntoGallery(content.gallery?.items || [], content.event?.date);
+    const postGala = isPostGala(content.event?.date);
     const grid = document.getElementById('gallery-grid');
+    if (postGala) {
+      const heroLead = document.querySelector('.page-hero .lead');
+      if (heroLead) {
+        heroLead.textContent = "Retour sur les visuels officiels, le compte à rebours et les temps forts de l’Édition 1.0. Les photos souvenirs de la soirée du 19 décembre seront ajoutées ici très prochainement.";
+      }
+      grid.insertAdjacentHTML('beforebegin', `
+        <div class="notice notice--ok" style="margin-bottom:1.5rem">
+          <div>
+            <strong>Album souvenirs en préparation :</strong> les photos et vidéos officielles de la soirée du 19 décembre arrivent prochainement ici. En attendant, retrouve toutes les affiches officielles et la série complète du compte à rebours.
+          </div>
+          <a class="btn btn--ghost btn--sm" href="/contact.html" style="flex-shrink:0">Partager des photos</a>
+        </div>
+      `);
+    }
+    const items = mergeClosedJjIntoGallery(content.gallery?.items || [], content.event?.date);
     grid.innerHTML = items.map((it,i)=>`<button class="gallery-item" type="button" data-i="${i}"><img src="${it.src}" alt="${it.alt}" loading="lazy" decoding="async"><div class="gallery-item__cap">${it.caption||''}</div></button>`).join('');
     const lb = document.getElementById('lightbox'), img = document.getElementById('lightbox-img'), cap = document.getElementById('lightbox-cap');
     const close = ()=>{ lb.classList.remove('is-open'); lb.setAttribute('aria-hidden','true'); };
