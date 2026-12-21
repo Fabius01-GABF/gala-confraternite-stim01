@@ -598,6 +598,12 @@
     "status": "a_venir",
     "items": [
       {
+        "src": "/assets/affiches/MERCI_EDITION_1.jpg",
+        "alt": "Affiche officielle de remerciement du Gala de Confraternité des STIM — MERCI et À l’année prochaine",
+        "caption": "Remerciements — Merci & à l’année prochaine !",
+        "revealAtDaysLeft": -1
+      },
+      {
         "src": "/assets/affiches/FULL.jpg?v=6",
         "alt": "Affiche officielle du Gala de Confraternité des STIM",
         "caption": "Affiche officielle"
@@ -736,6 +742,14 @@
     ]
   },
   "downloads": [
+    {
+      "title": "Affiche officielle de remerciement — MERCI",
+      "format": "JPG",
+      "size": "À confirmer",
+      "href": "/assets/affiches/MERCI_EDITION_1.jpg",
+      "description": "Visuel officiel de remerciement après l’Édition 1.0 du Gala de Confraternité des STIM.",
+      "revealAtDaysLeft": -1
+    },
     {
       "title": "Affiche officielle",
       "format": "JPG",

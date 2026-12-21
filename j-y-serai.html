@@ -105,11 +105,38 @@
 
   <script type="module">
     import { loadContent, mountShell, initReveal } from "/js/main.js";
-import { initGenerator } from "/js/generator.js?v=9";
+    import { isPostGala } from "/js/jj-flyers.js?v=9";
+    import { initGenerator } from "/js/generator.js?v=9";
     const content = await loadContent();
     mountShell(content);
-initReveal();
-    initGenerator();
+    if (isPostGala(content.event?.date)) {
+      document.querySelector(".page-hero .eyebrow").textContent = "Édition 1.0 · Clôturée";
+      document.querySelector(".page-hero h1").innerHTML = `Merci pour <span class="gold-text">votre présence</span>`;
+      document.querySelector(".page-hero .lead").textContent = "Le générateur d’affiche « J’y serai » est désormais fermé suite à la clôture de l’Édition 1.0 le 19 décembre 2026.";
+      const genLayout = document.querySelector(".gen-layout");
+      if (genLayout) {
+        genLayout.outerHTML = `
+          <div class="split" style="align-items:center">
+            <div class="poster-preview">
+              <img src="/assets/affiches/MERCI_EDITION_1.jpg" alt="Affiche officielle de remerciement du Gala de Confraternité des STIM — MERCI" width="1080" height="1080">
+            </div>
+            <div class="card">
+              <span class="badge-status badge-status--soon" style="width:fit-content;margin-bottom:.75rem">Générateur clôturé</span>
+              <h2 class="h3">La création d’affiches « J’y serai » est terminée</h2>
+              <p class="card__text" style="margin-top:.65rem">Merci à toutes celles et ceux qui ont personnalisé et partagé leur affiche « J’y serai » avant le gala ! L’Édition 1.0 a eu lieu le 19 décembre 2026 à Princesse Hôtel.</p>
+              <div style="margin-top:1.35rem;display:flex;gap:.75rem;flex-wrap:wrap">
+                <a class="btn btn--primary" href="/galerie.html">Voir la galerie</a>
+                <a class="btn btn--ghost" href="/assets/affiches/MERCI_EDITION_1.jpg" download>Télécharger l’affiche Merci</a>
+                <a class="btn btn--ghost" href="/index.html">Accueil</a>
+              </div>
+            </div>
+          </div>`;
+      }
+      initReveal();
+    } else {
+      initReveal();
+      initGenerator();
+    }
   </script>
 </body>
 </html>

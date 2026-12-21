@@ -2,8 +2,6 @@ import { CONFIG } from "../config.js";
 import { bootMusic, mountMusicPlayer } from "./music.js";
 import { isPostGala } from "./jj-flyers.js?v=9";
 
-bootMusic();
-
 export async function loadContent() {
   try {
     const res = await fetch(CONFIG.contentPath, { cache: "no-store" });
@@ -67,8 +65,10 @@ function headerHTML(content, currentPath) {
   const postGala = isPostGala(content?.event?.date);
   const ctaHref = postGala ? "/galerie.html" : "/billetterie.html";
   const ctaLabel = postGala ? "Voir la galerie" : "Prendre mon pass";
-  const secondLabel = postGala ? "Affiche souvenir « J’y serai »" : "Créer mon affiche « J’y serai »";
-  const nav = content.navigation.slice(0, 7);
+  const secondHref = postGala ? "/actualites.html" : "/j-y-serai.html";
+  const secondLabel = postGala ? "Bilan & remerciements" : "Créer mon affiche « J’y serai »";
+  const visibleNav = (content.navigation || []).filter((item) => !(postGala && item.id === "generator"));
+  const nav = visibleNav.slice(0, 7);
   const navLinks = nav.map((item) => {
     const current = currentPath.endsWith(item.href) ? ' aria-current="page"' : "";
     return `<a href="${item.href}"${current}>${item.label}</a>`;
@@ -104,7 +104,7 @@ function headerHTML(content, currentPath) {
         <button class="mobile-menu__close" type="button" data-menu-close aria-label="Fermer le menu">${icon("close")}</button>
       </div>
       <nav class="mobile-menu__nav" aria-label="Navigation mobile">
-        ${content.navigation.map((item, i) => {
+        ${visibleNav.map((item, i) => {
           const current = currentPath.endsWith(item.href) ? ' aria-current="page"' : "";
           return `<a href="${item.href}"${current}>
             <span class="mobile-menu__link-main">
@@ -117,7 +117,7 @@ function headerHTML(content, currentPath) {
       </nav>
       <div class="mobile-menu__cta">
         <a class="btn btn--primary" href="${ctaHref}">${ctaLabel}</a>
-        <a class="btn btn--ghost" href="/j-y-serai.html">${secondLabel}</a>
+        <a class="btn btn--ghost" href="${secondHref}">${secondLabel}</a>
         <p class="mobile-menu__meta">${content.event.dateLabel} · ${content.event.timeLabel || "21h00"} · Dress code traditionnel</p>
       </div>
     </div>
@@ -131,6 +131,9 @@ function footerHTML(content) {
   const footerPrimaryLabel = postGala ? "Voir la galerie" : "Prendre mon pass";
   const footerSecHref = postGala ? "/actualites.html" : "/j-y-serai.html";
   const footerSecLabel = postGala ? "Actualités" : "J’y serai";
+  const navFourthLink = postGala
+    ? `<li><a href="/programme.html#invites">Artistes &amp; DJ</a></li>`
+    : `<li><a href="/j-y-serai.html">J’y serai</a></li>`;
   return `
   <footer class="site-footer">
     <div class="container">
@@ -161,7 +164,7 @@ function footerHTML(content) {
             <li><a href="/a-propos.html">À propos</a></li>
             <li><a href="/programme.html">Programme</a></li>
             <li><a href="/billetterie.html">Billetterie</a></li>
-            <li><a href="/j-y-serai.html">J’y serai</a></li>
+            ${navFourthLink}
             <li><a href="/sponsors.html">Sponsors</a></li>
           </ul>
         </div>
@@ -322,7 +325,10 @@ export function mountShell(content) {
   initHeaderTypewriter();
   mountAmbientMotes();
   initCardSpotlight();
-  mountMusicPlayer();
+  if (!isPostGala(content?.event?.date)) {
+    bootMusic();
+    mountMusicPlayer();
+  }
 
   let progress = document.querySelector(".scroll-progress");
   if (!progress) {

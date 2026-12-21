@@ -179,6 +179,9 @@
         a.href = '/galerie.html';
         a.textContent = 'Voir la galerie';
       });
+      document.querySelectorAll('#main a[href="/j-y-serai.html"]').forEach((a) => a.remove());
+      const placeholderGrid = document.querySelector('#invites .info-grid--2');
+      if (placeholderGrid) placeholderGrid.remove();
       const progNotice = document.getElementById('prog-notice');
       if (progNotice) {
         progNotice.innerHTML = '<strong>Rétrospective · 19 décembre 2026.</strong> Trois grands temps forts ont rythmé la journée et la soirée de l’Édition 1.0.';

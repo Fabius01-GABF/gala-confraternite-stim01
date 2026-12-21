@@ -98,9 +98,10 @@ function renderAnchorNav(content) {
   const postGala = isPostGala(content.event?.date);
   const ctaHref = postGala ? "/galerie.html" : "/billetterie.html";
   const ctaLabel = postGala ? "Voir la galerie" : "Prendre mon pass";
-  root.innerHTML = (content.homeAnchors || []).map((a) =>
-    `<a class="anchor-nav__link" href="${a.href}"><span>${a.num}</span>${a.label}</a>`
-  ).join("") + `<a class="anchor-nav__cta btn btn--primary btn--sm" href="${ctaHref}">${ctaLabel}</a>`;
+  root.innerHTML = (content.homeAnchors || []).map((a) => {
+    const label = postGala && a.href === "#j-y-serai" ? "Merci" : a.label;
+    return `<a class="anchor-nav__link" href="${a.href}"><span>${a.num}</span>${label}</a>`;
+  }).join("") + `<a class="anchor-nav__cta btn btn--primary btn--sm" href="${ctaHref}">${ctaLabel}</a>`;
 }
 
 function renderFacts(content) {
@@ -349,11 +350,30 @@ function applyPostGalaHome(content) {
   const ticketLead = document.querySelector("#ton-ticket .lead");
   if (ticketLead) ticketLead.textContent = "Rappel du parcours de billetterie utilisé lors de l’Édition 1.0.";
 
-  const jysTitle = document.querySelector("#j-y-serai h2");
-  if (jysTitle) jysTitle.innerHTML = `Crée ton affiche souvenir <span class="gold-text">« J’y serai »</span>`;
-  const jysLead = document.querySelector("#j-y-serai .lead");
-  if (jysLead) {
-    jysLead.textContent = "Tu peux toujours générer ton affiche souvenir Édition 1.0 avec ta photo, ton nom et nos couleurs traditionnelles.";
+  const jysSection = document.getElementById("j-y-serai");
+  if (jysSection) {
+    const split = jysSection.querySelector(".split");
+    if (split) {
+      split.innerHTML = `
+        <div class="is-visible" data-reveal>
+          <p class="eyebrow">04 — Remerciements</p>
+          <h2>À tous ceux qui ont fait vibrer <span class="gold-text">cette soirée</span></h2>
+          <p class="lead" style="margin-top:1rem">Participants, partenaires, invités et équipes d’organisation : votre présence et votre soutien ont fait de ce gala un moment de partage, d’unité et de fierté pour toute la communauté des STIM. Du fond du cœur, <strong>merci</strong>.</p>
+          <ol class="steps" style="margin:1.5rem 0">
+            <li class="step"><span class="step__num">★</span><div><strong>Merci · Akpé · Echeoun · Kuché</strong><p class="muted" style="font-size:.9rem">Thank you everyone · Gracias a todos.</p></div></li>
+            <li class="step"><span class="step__num">★</span><div><strong>&amp; À l’année prochaine…</strong><p class="muted" style="font-size:.9rem">Cap vers l’Édition 2.0 du Gala de Confraternité des STIM.</p></div></li>
+          </ol>
+          <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+            <a class="btn btn--primary" href="/galerie.html">Voir la galerie</a>
+            <a class="btn btn--ghost" href="/assets/affiches/MERCI_EDITION_1.jpg" download>Télécharger l’affiche Merci</a>
+          </div>
+        </div>
+        <div class="is-visible" data-reveal>
+          <div class="poster-preview">
+            <img src="/assets/affiches/MERCI_EDITION_1.jpg" alt="Affiche officielle de remerciement du Gala de Confraternité des STIM — MERCI et À l’année prochaine" loading="lazy" decoding="async" width="1080" height="1080">
+          </div>
+        </div>`;
+    }
   }
 
   const spTitle = document.querySelector("#sponsors .section__head h2");
